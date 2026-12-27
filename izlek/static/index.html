@@ -98,6 +98,7 @@
           <button type="button" id="ask-retry">Yeniden dene</button>
         </div>
         <form id="ask">
+          <div id="attachments" role="group" aria-label="Soruya eklenen dosyalar" hidden></div>
           <textarea
             rows="1"
             maxlength="500"
@@ -110,9 +111,9 @@
             <button
               id="attach"
               type="button"
-              title="Belge ekle"
+              title="Fotoğraf veya PDF ekle"
               aria-label="Belge ekle"
-              data-icon="clip"
+              data-icon="plus"
             ></button>
             <label for="scope" class="scope" data-icon="layers"
               ><select id="scope" aria-label="Aranacak belge">
@@ -182,7 +183,8 @@
         <li>
           <b>Belgelerinizi ekleyin.</b>
           <p>
-            PDF, JPG veya PNG yükleyin ya da alana sürükleyin. Bir dosya en fazla 15 MB, bir PDF en fazla
+            + düğmesiyle PDF, JPG veya PNG ekleyin. Önizlemeye dokunarak dosyayı açabilir,
+            göndermeden önce × ile çalışma alanından kaldırabilirsiniz. Bir dosya en fazla 15 MB, bir PDF en fazla
             25 sayfa olabilir. Oturum sınırı 10 belge ve 50 MB.
           </p>
         </li>

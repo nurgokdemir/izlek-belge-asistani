@@ -10,7 +10,6 @@ const glyphs = {
   x: 'M6 6l12 12M6 18 18 6',
   help: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 4 2.8q-1 .5-1 2.2m0 3v.1',
   new: 'M20 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h6m7-2 4 4-10 10-5 1 1-5Z',
-  clip: 'm20 11-9 9a5.7 5.7 0 0 1-8-8l9-9a4 4 0 0 1 6 6l-9 9a2.1 2.1 0 0 1-3-3l8-8',
   layers: 'm12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5',
   up: 'M12 20V4m-7 7 7-7 7 7',
   down: 'm6 9 6 6 6-6',
@@ -54,7 +53,8 @@ function button(label, glyph, action, cls = '') {
   b.onclick = action;
   return b;
 }
-const state = { docs: [], turns: [], history: [], reading: null, asking: false, uploading: false };
+const state = { docs: [], turns: [], history: [], reading: null, asking: false, uploading: false,
+  sent: new Set(), removing: false };
 let timer;
 function notify(msg, error = false) {
   $('toast').textContent = msg;
@@ -142,16 +142,19 @@ async function checkModel(errorMessage) {
 }
 $('model-refresh').onclick = checkModel;
 function isLocked() {
-  return state.asking || state.uploading;
+  return state.asking || state.uploading || state.removing;
 }
 function controls() {
   const locked = isLocked(),
     n = state.docs.length;
   for (const key of ['begin', 'sample', 'upload', 'attach', 'reset', 'clear']) $(key).disabled = locked;
-  $('question').disabled = !n || locked;
+  $('question').disabled = state.asking;
+  $('question').placeholder = n || state.uploading ? 'Belgeleriniz hakkında bir soru sorun…' : 'Bir dosya ekleyin ve sorunuzu yazın…';
   $('scope').disabled = !n || locked;
+  $('scope').parentElement.hidden = n < 2;
   $('send').disabled = $('ask-retry').disabled = !n || locked || $('question').value.trim().length < 2;
-  document.querySelectorAll('.remove,#suggestions button').forEach((b) => (b.disabled = locked));
+  document.querySelectorAll('.remove,#suggestions button,#attachments .ready .detach')
+    .forEach((b) => (b.disabled = locked));
   document.querySelector('.length').textContent =
     $('question').value.length >= 425 ? $('question').value.length + '/500' : '';
 }
@@ -196,7 +199,7 @@ function mode() {
       (d) => d.example && (!$('scope').value || d.id === $('scope').value)
     )
       ? 'Bir öneri seçin veya kendi sorunuzu yazın.'
-      : 'Sorunuzu aşağıya yazın. Okunan metni görmek için belge adına tıklayın.';
+      : 'Önizlemeyi açmak için dosyaya dokunun veya aşağıya sorunuzu yazın.';
     if (state.docs.length === 1 && state.docs[0].digit) {
       $('headline').textContent = 'Okunan rakam ' + state.docs[0].digit_value;
       $('intro').textContent = 'El yazısı modeli tek bir rakam okudu. Belge adına tıklayarak fotoğrafla karşılaştırabilirsiniz.';
@@ -221,9 +224,65 @@ function resetContext() {
 function clearChat() {
   resetContext();
   state.turns = [];
+  state.sent.clear();
   $('chat').replaceChildren();
   $('question').value = '';
+  drawAttachments();
   mode();
+}
+function attachment(name, src, open, remove) {
+  const tile = el('div', '', 'attachment ' + (open ? 'ready' : 'pending'));
+  const pdf = name.toLowerCase().endsWith('.pdf');
+  const preview = button('', pdf ? 'doc' : 'img', open, 'thumbnail');
+  preview.title = name;
+  preview.setAttribute('aria-label', name + (open ? ' önizlemesini aç' : ' yükleniyor'));
+  preview.disabled = !open;
+  if (src) {
+    const image = el('img');
+    image.alt = '';
+    image.onerror = () => image.remove();
+    image.src = src;
+    preview.append(image);
+  }
+  if (pdf) preview.append(el('span', 'PDF', 'pdf-label'));
+  const close = button('', 'x', remove, 'detach');
+  close.title = 'Eki kaldır';
+  close.setAttribute('aria-label', name + ' ekini kaldır');
+  tile.append(preview, close);
+  return tile;
+}
+function drawAttachments() {
+  const strip = $('attachments');
+  const previous = new Map([...strip.querySelectorAll('.ready')].map((tile) => [tile.dataset.id, tile]));
+  const drafts = state.docs.filter((doc) =>
+    !state.sent.has(doc.id) && (!$('scope').value || doc.id === $('scope').value));
+  const tiles = drafts.map((doc) => {
+    if (previous.has(doc.id)) return previous.get(doc.id);
+    const tile = attachment(doc.name, '/api/documents/' + doc.id + '/pages/1?image=1',
+      () => read(doc.id, 1), () => removeAttachment(doc.id));
+    tile.dataset.id = doc.id;
+    return tile;
+  });
+  strip.replaceChildren(...tiles, ...strip.querySelectorAll('.pending'));
+  strip.hidden = !strip.childElementCount;
+}
+async function removeAttachment(id) {
+  if (isLocked() || state.sent.has(id)) return;
+  state.removing = true;
+  controls();
+  try {
+    await api('documents/' + id, 'DELETE');
+    // A draft has no references in prior answers. Preserve the chat and typed question.
+    ++refreshVersion;
+    state.docs = state.docs.filter((doc) => doc.id !== id);
+    resetContext();
+    drawDocuments();
+  } catch (e) {
+    notify(e.message, true);
+  } finally {
+    state.removing = false;
+    controls();
+  }
 }
 function drawDocuments() {
   const scope = $('scope'),
@@ -273,6 +332,7 @@ function drawDocuments() {
   mode();
 }
 function choose() {
+  drawAttachments();
   document
     .querySelectorAll('.file')
     .forEach((row) => row.classList.toggle('chosen', row.dataset.id === $('scope').value));
@@ -304,8 +364,27 @@ async function upload(files) {
   controls();
   const messages = [];
   let failed = false;
-  for (const [position, f] of files.entries()) {
+  const strip = $('attachments');
+  const hasDraft = !!strip.querySelector('.ready');
+  const queue = files.map((f) => {
     const name = f ? f.name : 'Kiyi-Atolyesi.pdf';
+    const url = f && f.size <= 15 * 1024 * 1024 && /\.(png|jpe?g)$/i.test(name)
+      ? URL.createObjectURL(f) : null;
+    const item = { f, name, url, cancelled: false, processed: false };
+    item.tile = attachment(name, url, null, () => {
+      item.cancelled = true;
+      item.tile.remove();
+      strip.hidden = !strip.childElementCount;
+    });
+    strip.append(item.tile);
+    return item;
+  });
+  strip.hidden = false;
+  strip.scrollLeft = strip.scrollWidth;
+  const added = [];
+  for (const [position, item] of queue.entries()) {
+    if (item.cancelled) continue;
+    const { f, name } = item;
     $('busy').hidden = false;
     $('busy').textContent = (files.length > 1 ? (position + 1) + '/' + files.length + ' · ' : '') + name + ' okunuyor…';
     try {
@@ -316,29 +395,46 @@ async function upload(files) {
             'Content-Type': 'application/octet-stream',
           })
         : await api('example', 'POST');
+      item.processed = true;
+      item.tile.querySelector('.detach').disabled = true;
+      if (item.cancelled) {
+        // Do not delete an older document when a duplicate upload is cancelled.
+        if (r.added) await api('documents/' + r.document.id, 'DELETE');
+        continue;
+      }
       if (!r.added) messages.push(name + ' zaten yüklü.');
-      else if (r.document.warnings.length) messages.push(name + ' için bazı sayfalar eksik okundu.');
+      else {
+        added.push(r.document.id);
+        if (r.document.warnings.length) messages.push(name + ' için bazı sayfalar eksik okundu.');
+      }
     } catch (e) {
+      item.tile.remove();
+      if (item.cancelled && !item.processed) continue;
       messages.push(name + ' — ' + e.message);
       failed = true;
     }
   }
   $('busy').hidden = true;
-  state.uploading = false;
-  if ($('scope').value) {
-    $('scope').value = '';
-    resetContext();
-  }
   try {
     await refresh();
+    if (added.length) {
+      $('scope').value = added.length === 1 && state.sent.size && !hasDraft ? added[0] : '';
+      resetContext();
+      choose();
+    }
   } catch (e) {
     messages.push(e.message);
     failed = true;
   } finally {
+    for (const item of queue) {
+      item.tile.remove();
+      if (item.url) URL.revokeObjectURL(item.url);
+    }
+    strip.hidden = !strip.childElementCount;
+    state.uploading = false;
     controls();
   }
   if (messages.length) notify(messages.join(' '), failed);
-  else if (files[0]) notify(files.length === 1 ? 'Belge hazır. Sorunuzu yazabilirsiniz.' : files.length + ' belge hazır.');
   if (state.docs.length && !failed) {
     drawer(false);
     if (window.innerWidth > 850) $('question').focus();
@@ -494,6 +590,16 @@ $('next').onclick = () => {
 };
 function renderTurn(question) {
   const article = el('article', '', 'turn');
+  const previews = $('attachments').querySelectorAll('.ready');
+  if (previews.length) {
+    const media = el('div', '', 'sent-attachments');
+    for (const tile of previews) {
+      tile.querySelector('.detach').remove();
+      media.append(tile);
+    }
+    $('attachments').hidden = true;
+    article.append(media);
+  }
   article.append(el('p', question, 'query'));
   const who = el('div', 'İzlek', 'speaker'),
     logo = el('img');
@@ -601,6 +707,7 @@ async function submit(q) {
     );
     const turn = { ...result, question };
     showAnswer(article, turn);
+    article.querySelectorAll('.attachment').forEach((tile) => state.sent.add(tile.dataset.id));
     state.turns.push(turn);
     if (turn.supported && turn.sources.length) {
       state.history.push({ question, answer: turn.answer.slice(0, 700) });
@@ -609,6 +716,7 @@ async function submit(q) {
     if ($('model').dataset.status !== 'ready' || $('model-name').textContent !== turn.model) checkModel();
   } catch (e) {
     article.remove();
+    drawAttachments();
     $('question').value = question;
     $('ask-error-message').textContent = e.message;
     $('ask-error').hidden = false;

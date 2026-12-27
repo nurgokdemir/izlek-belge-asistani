@@ -1,5 +1,9 @@
 # İzlek · Test ve doğrulama
 
+## Mesaj kutusunda dosya ekleme
+
+[Tarayıcı testi](scripts/attachments.cjs) ayrı bir Chromium oturumunda 390×844, 1440×900 ve 360×640 görünümlerini kullandı. [Kontroller geçti](docs/results/attachments.txt). **+** ile dosya seçimi, görüntünün büyütülmesi, **×** ile kaldırma, sıradaki dosyayı iptal etme, JPG ve PDF'yi birlikte ekleme, yapıştırma ve sürükleyip bırakma sınandı. İlk soru isteğinde deneme amacıyla HTTP 400 döndürüldü. İkinci denemede gerçek modelden yanıt alındı. Yeni eki kaldırınca yazılı soru, eski mesaj ve gönderilen görüntü korundu. Demo kaydı bu arayüz güncellemesinden öncedir.
+
 ## Konu sorularının doğrulanması
 
 27 Aralık güncellemesinde [97 otomatik test](docs/results/ollama-topics-unit.txt) ve [6 canlı soru](docs/results/ollama-topics.txt) geçti. Örnek PDF, taranmış PDF, JPG ve PNG üzerinde beş genel soruya kaynaklı başlık verildi. Belirli bir bütçeye ilişkin kanıtsız soru reddedildi. Bu koşular aşağıdaki önceki ölçümden ayrı yapıldı. Tekrar için sunucu açıkken `python scripts/live_topics.py` çalıştırın.
@@ -85,6 +89,7 @@ Tarayıcı testi için Node.js, Playwright ve Edge gerekir. Alternatif Chromium 
 ```sh
 npm install --no-save --package-lock=false playwright
 node scripts/browser.cjs http://localhost:8765/
+node scripts/attachments.cjs http://localhost:8765/
 ```
 
 `docs/results/ollama-*.txt` bu sürümün ölçümleridir. Diğer eski ölçüm dosyaları önceki sözcük ve MiniLM deneylerine aittir.

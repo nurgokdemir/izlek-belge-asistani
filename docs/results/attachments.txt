@@ -1,0 +1,5 @@
+OK plus, thumbnail, full preview, remove, keep question
+OK cancel queued file
+OK retry, sent image, real response
+OK paste, drop, consecutive additions
+OK multi file, PDF, keep conversation and sent preview at 360px

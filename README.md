@@ -53,7 +53,7 @@ docker compose exec ollama ollama pull nomic-embed-text
 1. **Örnekle dene** ile iki sayfalık etkinlik programını açın. “Öğrenci bileti ne kadar?” ve ardından “Peki ya tam bilet?” diye sorun. Kaynağı açıp ikinci sayfadaki 250 TL ve 450 TL satırlarını kontrol edin.
 2. “Öğle yemeğinde ne servis edilecek?” diye sorun. Programda menü bulunmadığı için kanıt yetersizliği mesajı beklenir.
 3. [Örneklerden](examples) `Field-Notes.png` dosyasını ekleyin. Belgeyi seçip “Where is the collection point?” diye sorun. Doğru nokta Pier 7, North Gate.
-4. Kendi belgenizi yükleyin. Belge adına tıklayarak **Okunan metin** ile görseli karşılaştırın. Birden fazla dosyada kapsamı seçin. İsterseniz soru ve yanıtları kaynaklarıyla indirin.
+4. Mesaj kutusundaki **+** ile fotoğraf veya PDF ekleyin. Önizlemeyi açıp **Okunan metin** ile görseli karşılaştırın. Göndermeden önce **×** ile eki çalışma alanından kaldırabilirsiniz. Bilgisayardaki asıl dosya korunur. Gönderilen ekler ilgili sorunun üstünde görünür. Birden fazla dosyada arama kapsamını seçebilirsiniz.
 
 ## Bir soru nasıl yanıtlanır?
 

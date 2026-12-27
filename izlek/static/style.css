@@ -514,6 +514,112 @@ footer {
   border-color: #5e8a76;
   box-shadow: 0 0 0 3px #25654912;
 }
+#attachments,
+.sent-attachments {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd9d0 transparent;
+}
+#attachments {
+  margin: -9px 0 4px;
+  padding: 10px 9px 9px 5px;
+}
+.attachment {
+  position: relative;
+  flex: none;
+}
+.thumbnail {
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  border: 1px solid #183e321f;
+  background: #f3f5f1;
+  color: var(--moss);
+  overflow: hidden;
+  position: relative;
+  padding: 0;
+}
+.thumbnail:disabled {
+  opacity: 1;
+}
+.thumbnail img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: white;
+}
+.thumbnail:hover:not(:disabled) {
+  box-shadow: 0 0 0 2px #558370;
+}
+.thumbnail .pdf-label {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  font: 800 10px/1.5 var(--ui);
+  letter-spacing: .04em;
+  border-radius: 5px;
+  padding: 1px 5px;
+  background: #964b36;
+  color: white;
+}
+.detach {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: #172923;
+  box-shadow: 0 1px 4px #122b2126;
+  padding: 0;
+  color: white;
+}
+.detach svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.5;
+}
+.detach:hover:not(:disabled) {
+  background: #475952;
+}
+.pending .thumbnail::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 11px);
+  top: calc(50% - 11px);
+  width: 18px;
+  height: 18px;
+  border: 2px solid white;
+  border-right-color: transparent;
+  border-radius: 50%;
+  box-shadow: 0 0 0 50px #10251f47;
+  background: #10251f47;
+  animation: spin 1s linear infinite;
+}
+.sent-attachments {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  padding: 5px;
+  margin: 0 -5px 5px auto;
+  gap: 8px;
+  overflow: visible;
+}
+.sent-attachments .thumbnail {
+  width: 106px;
+  height: 106px;
+}
+main:has(#attachments:not([hidden])) .art {
+  width: clamp(100px, 19vh, 182px);
+}
 #question {
   display: block;
   width: 100%;
@@ -544,7 +650,24 @@ footer {
   color: #4e6258;
 }
 #attach {
-  padding: 8px;
+  padding: 0;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #dde4dc;
+  background: #f7f9f6;
+  color: var(--pine);
+  border-radius: 50%;
+  margin-right: 4px;
+}
+#attach svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2;
+}
+#attach:hover:not(:disabled) {
+  background: #e4eee5;
+  border-color: #adc8b5;
 }
 .scope {
   gap: 6px;
@@ -1063,6 +1186,25 @@ mark {
   #ask {
     border-radius: 17px;
     padding: 12px 11px 10px;
+  }
+  #attachments {
+    margin-top: -6px;
+  }
+  .thumbnail {
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+  }
+  .sent-attachments .thumbnail {
+    width: 86px;
+    height: 86px;
+  }
+  .detach {
+    width: 27px;
+    height: 27px;
+  }
+  main:has(#attachments:not([hidden])) .art {
+    display: none;
   }
   #question {
     font-size: 16px;
