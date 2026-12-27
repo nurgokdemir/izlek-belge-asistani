@@ -20,7 +20,7 @@ GitHub'da çevrimdışı raporu indirip tarayıcıda açın. Üstteki üç düğ
 
 **Deney düzeni.** Windows x64, gerçek HTTP, Ollama, Qwen2.5 1.5B, nomic-embed-text ve Yalnız belge modu kullanıldı. Sorular boş geçmişle soruldu. 200 metin PDF, 50 taranmış PDF, 125 JPG ve 125 PNG, 10 şablondan üretildi. Görseller sentetik fotoğraf benzetimleridir. 250 belgenin dili Türkçe, 250'sinin İngilizce. Yanıt ve aynı sayfadaki birebir alıntı hedef değeri içermelidir. Bilgi yoksa standart ret ile boş kaynak listesi gerekir. Puanlama cümlenin bütün anlamını, çeviri kalitesini veya uzun metin yorumlamayı ölçmez. Bu deney tek seferde 500 dosya yüklemez. İlk ölçüm iki işçiyle yaklaşık 90 dakika sürdü. Diğer testler aynı makinede paralel yürüdüğünden süreler bağımsız gecikme ölçümü sayılmamalı.
 
-[Deneyi tekrarlama yönergesi](benchmarks/README.md) · [Belgeler, ham API yanıtları ve betikler](https://github.com/nurgokdemir/izlek-belge-asistani/releases/tag/v1.0.0)
+[Deneyi tekrarlama yönergesi](benchmarks/README.md) · [Belgeler, ham API yanıtları ve betikler](https://github.com/nurgokdemir/izlek-belge-asistani/releases/latest)
 
 ## Kurulum ve kabul testleri
 

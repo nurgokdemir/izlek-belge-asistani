@@ -1,0 +1,129 @@
+{
+  "application_revision": "8b0a21a",
+  "timezone": "Europe/Istanbul",
+  "files": [
+    "Kiyi-Atolyesi.pdf",
+    "Field-Notes.png"
+  ],
+  "endpoint": "/api/chat",
+  "settings": {
+    "num_gpu": 0,
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 240
+  },
+  "timed_operation": "izlek.grounded.answer with preselected sources and no history, one request per question and configuration",
+  "trials": [
+    {
+      "model": "qwen2.5:1.5b",
+      "think": "unset",
+      "question": "Öğrenci bileti ne kadar?",
+      "elapsed_seconds": 5.797,
+      "ollama_size_bytes": 1173136342,
+      "ollama_size_vram_bytes": 0,
+      "finished_local": "2026-12-27T23:48:17.424364",
+      "answer": "250 TL",
+      "supported": true,
+      "quotes": [
+        "Öğrenci bileti | 250 TL"
+      ]
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "think": "unset",
+      "question": "Öğle yemeğinde ne servis edilecek?",
+      "elapsed_seconds": 8.084,
+      "ollama_size_bytes": 1173136342,
+      "ollama_size_vram_bytes": 0,
+      "finished_local": "2026-12-27T23:48:25.512847",
+      "answer": "Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.",
+      "supported": false,
+      "quotes": []
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "think": "unset",
+      "question": "Where is the collection point?",
+      "elapsed_seconds": 2.83,
+      "ollama_size_bytes": 1173136342,
+      "ollama_size_vram_bytes": 0,
+      "finished_local": "2026-12-27T23:48:28.361466",
+      "answer": "Pier 7, North Gate",
+      "supported": true,
+      "quotes": [
+        "The collection point is Pier 7, North Gate."
+      ]
+    },
+    {
+      "model": "qwen3.5:4b",
+      "think": "unset",
+      "question": "Öğrenci bileti ne kadar?",
+      "elapsed_seconds": 62.38,
+      "ollama_size_bytes": 3146734631,
+      "ollama_size_vram_bytes": 0,
+      "finished_local": "2026-12-27T23:49:30.754503",
+      "error": "Yanıt uzunluk sınırını aştı. Daha kısa bir soru deneyin."
+    },
+    {
+      "model": "qwen3.5:4b",
+      "think": "unset",
+      "question": "Öğle yemeğinde ne servis edilecek?",
+      "elapsed_seconds": 73.819,
+      "ollama_size_bytes": 3146734631,
+      "ollama_size_vram_bytes": 0,
+      "finished_local": "2026-12-27T23:50:44.576643",
+      "error": "Yanıt uzunluk sınırını aştı. Daha kısa bir soru deneyin."
+    },
+    {
+      "model": "qwen3.5:4b",
+      "think": "unset",
+      "question": "Where is the collection point?",
+      "elapsed_seconds": 53.559,
+      "ollama_size_bytes": 3146734631,
+      "ollama_size_vram_bytes": 0,
+      "finished_local": "2026-12-27T23:51:38.138766",
+      "error": "Yanıt uzunluk sınırını aştı. Daha kısa bir soru deneyin."
+    },
+    {
+      "model": "qwen3.5:4b",
+      "think": false,
+      "question": "Öğrenci bileti ne kadar?",
+      "elapsed_seconds": 20.308,
+      "ollama_size_bytes": 3146734631,
+      "ollama_size_vram_bytes": 0,
+      "finished_local": "2026-12-27T23:52:12.330009",
+      "answer": "250 TL",
+      "supported": true,
+      "quotes": [
+        "Öğrenci bileti | 250 TL"
+      ]
+    },
+    {
+      "model": "qwen3.5:4b",
+      "think": false,
+      "question": "Öğle yemeğinde ne servis edilecek?",
+      "elapsed_seconds": 20.226,
+      "ollama_size_bytes": 3146734631,
+      "ollama_size_vram_bytes": 0,
+      "finished_local": "2026-12-27T23:52:32.558999",
+      "answer": "Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.",
+      "supported": false,
+      "quotes": []
+    },
+    {
+      "model": "qwen3.5:4b",
+      "think": false,
+      "question": "Where is the collection point?",
+      "elapsed_seconds": 11.775,
+      "ollama_size_bytes": 3146734631,
+      "ollama_size_vram_bytes": 0,
+      "finished_local": "2026-12-27T23:52:44.337134",
+      "answer": "Pier 7, North Gate",
+      "supported": true,
+      "quotes": [
+        "The collection point is Pier 7, North Gate."
+      ]
+    }
+  ]
+}

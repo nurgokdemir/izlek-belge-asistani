@@ -8,7 +8,7 @@ Bir PDF, JPG ya da PNG yükleyin ve Türkçe veya İngilizce sorun. Yanıtın al
 
 ## İlk kurulum
 
-[İzlek 1.0 sürüm sayfasından](https://github.com/nurgokdemir/izlek-belge-asistani/releases/tag/v1.0.0) Windows paketini, sesli demoyu ve test arşivini indirebilirsiniz. Bağlantı için özel depoya erişim gerekir.
+[İzlek sürüm sayfasından](https://github.com/nurgokdemir/izlek-belge-asistani/releases/latest) Windows paketini, sesli demoyu ve test arşivini indirebilirsiniz. Bağlantı için özel depoya erişim gerekir.
 
 Windows paketi ve kaynak kod ile çalıştırma seçenekleri aynı yerel [Ollama](https://ollama.com/download) hizmetini kullanır. Ollama'yı kurup açın. Terminalde modelleri bir kez indirin. `ollama list` çıktısında ikisi de varsa tekrar indirmeniz gerekmez.
 
