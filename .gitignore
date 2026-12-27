@@ -21,3 +21,11 @@ Thumbs.db
 models/minilm/
 node_modules/
 browser-results/
+benchmarks/docs/
+benchmarks/raw/
+benchmarks/release/
+benchmarks/report/
+benchmarks/run-info.json
+benchmarks/hashes.json
+benchmarks/diagnostic.json
+benchmarks/Izlek-*

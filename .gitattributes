@@ -7,3 +7,5 @@
 *.npz binary
 *.traineddata binary
 *-OFL.txt -whitespace
+*.cmd text eol=crlf
+*.csv -text

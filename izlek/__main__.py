@@ -18,7 +18,7 @@ def running(port):
         if response.status != 200 or response.read(32) != b"izlek-ready":
             return False
         connection.close()
-        connection = HTTPConnection("127.0.0.1", port, timeout=6)
+        connection = HTTPConnection("127.0.0.1", port, timeout=15)
         connection.request("GET", "/api/model")
         model = connection.getresponse()
         if model.status != 200:

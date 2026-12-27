@@ -57,7 +57,7 @@ class Ollama:
     def status(self):
         state = dict(ready=False, model=self.model, embedding=self.embedding, compose=self.host == "ollama")
         try:
-            models = self._call("tags", timeout=3).get("models", [])
+            models = self._call("tags", timeout=12).get("models", [])
             installed = {str(m.get("name", "")).removesuffix(":latest")
                          for m in models if isinstance(m, dict) and not m.get("remote_host")}
             missing = [name for name in (self.model, self.embedding)

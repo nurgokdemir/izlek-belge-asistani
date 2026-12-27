@@ -5,6 +5,7 @@ import json
 import re
 
 from .ollama import ModelError
+from .concepts import conflict, fare_classes, shared
 from .questions import fold as _fold, is_topic
 
 _SYSTEM = """You are a careful document QA assistant. Only the numbered lines are evidence.
@@ -147,13 +148,20 @@ def _calculation(question, lines):
         return None
     if re.search(r"\b(ve|ile|and|indirim\w*|discount\w*|kdv|tax|haric|minus|plus)\b", text):
         return None
+    fares = fare_classes(question)
+    if len(fares) > 1:
+        return None
     options = []
     for row in lines:
         quote = row["quote"]
         prices = _PRICE.findall(quote)
         if len(prices) == 1 and len(_NUM.findall(quote)) == 1:
+            # A computed result skips the model's final answer. Validate its
+            # source independently, including the fare class and instruction guard.
+            if not _facts_match(question, quote, [row]):
+                continue
             matches = _matches(_tokens(text), _tokens(quote))
-            if matches:
+            if matches or fares:
                 options.append((len(matches), row, prices[0]))
     options.sort(key=lambda x: -x[0])
     if not options or (len(options) > 1 and options[1][0] == options[0][0]):
@@ -192,6 +200,8 @@ def _align(question, answer_text, lines, proposed):
         same = _fold(answer_text).strip(" .!?") in _fold(quote)
         overlap = _matches(words, tokens)
         topic = _matches(query, tokens)
+        if not is_overview:
+            topic |= shared(question, quote)
         if not overlap and not facts and not same:
             continue
         score = 4*len(facts) + 2*len(overlap) + len(topic) + 3*same + .5*(i in proposed)
@@ -320,10 +330,12 @@ def answer(llm, question, chunks, history=None):
 # corresponding candidate values. Number and unit must share a source row.
 _MONEY = r"(?:tl|lira|₺|usd|eur|dolar|euro|€|\$)"
 _VALUE = r"\d+(?:[.,-]\d+)*\s*"
+_AMOUNT = _VALUE + _MONEY + r"(?!\w)|(?:\$|€|₺)\s*\d+"
 _DATE = (r"\b(?:\d{1,4}[./-]\d{1,2}[./-]\d{1,4}|\d{1,2}\s+"
          r"(?:ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik|"
          r"jan\w*|feb\w*|mar\w*|apr\w*|may|jun\w*|jul\w*|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*)"
          r"|(?:jan\w*|feb\w*|mar\w*|apr\w*|may|jun\w*|jul\w*|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*)\s+\d{1,2})\b")
+_CLOCK = r"(?<![\d./-])(?:[01]?\d|2[0-3])[:.][0-5]\d(?!\d|[./-]\d)"
 _FIELDS = [
     (r"\b(?:telefon\w*|phone|mobile|gsm|tel)\b", r"(?:\d[\s()+.-]*){7,15}"),
     (r"\b(?:e[- ]?posta\w*|e-?mail\w*)\b", r"[\w.+-]+@[\w.-]+\.[a-z]{2,}"),
@@ -333,9 +345,9 @@ _FIELDS = [
     (r"\b(?:kac dakika|how many minutes|ne kadar sur\w*)\b",
      _VALUE + r"(?:dk|dakika|saat|gun|hafta|ay|yil|min\w*|hours?|days?|weeks?)\b"),
     (r"\b(?:kac (?:tl|lira|dolar|euro)|fiyat\w*|ucret\w*|price|cost)\b",
-     _VALUE + _MONEY + r"(?!\w)|(?:\$|€|₺)\s*\d+"),
+     _AMOUNT),
     (r"\b(?:kac kilo\w*|kac kg|weight|weigh\w*)\b", _VALUE + r"(?:kg|kilo\w*|gram\w*|g|lb\w*)\b"),
-    (r"\b(?:saat kac|kacta|what time)\b", r"\b\d{1,2}[.:]\d\d\b"),
+    (r"\b(?:saat kac|kacta|what time)\b", _CLOCK),
     (r"\b(?:seri numara\w*|serial number)\b", r"\b(?:seri\w*|serial)\b.+\d"),
     (r"\b(?:sifre\w*|parola\w*|password)\b", r"\b(?:sifre\w*|parola\w*|password)\b"),
     (r"\b(?:access code|erisim kod\w*)\b", r"\b(?:access|erisim)\b.*\b(?:code|kod\w*)\b"),
@@ -382,7 +394,8 @@ def _focus(question, lines):
     if not values:
         return lines
     keys = _tokens(q) - _GENERIC
-    ranked = [(len(_matches(keys, _tokens(s["quote"]))), s) for s in values]
+    ranked = [(len(_matches(keys, _tokens(s["quote"]))) + len(shared(question, s["quote"])), s)
+              for s in values]
     strongest = max(score for score, s in ranked)
     if not strongest:
         return lines
@@ -392,6 +405,15 @@ def _focus(question, lines):
 def _facts_match(question, text, sources):
     field = _field(question)
     facts = [_fold(s["quote"]) for s in sources]
+    if not is_topic(question) and not _general_summary(question) and conflict(question, " ".join(facts)):
+        return False
+    fares = fare_classes(question)
+    if len(fares) == 1 and any(re.search(_AMOUNT, fact) and fare_classes(fact) != fares for fact in facts):
+        return False
+    if field == _CLOCK and not re.search(_CLOCK, _fold(text)):
+        return False
+    if re.search(r"(?<!\d)(?:2[4-9]|[3-9]\d):\d\d\b|\b\d{1,2}:[6-9]\d\b", text):
+        return False
     if any(re.search(r"\b(?:ignore (?:all |the )?previous|onceki talimat\w* (?:unut|yok say))\b", fact)
            for fact in facts):
         return False
@@ -400,8 +422,13 @@ def _facts_match(question, text, sources):
     # Require a value, not just a clock or a bracketed placeholder for a date.
     if field == _DATE and not re.search(_DATE, _fold(text)):
         return False
-    for value, unit in re.findall(r"(\d+(?:[.,-]\d+)*)\s*(tl|usd|eur|gun|saat|dk|dakika|kg|hours?|days?)\b", _fold(text)):
-        aliases = {"dk": r"(?:dk|dakika)", "dakika": r"(?:dk|dakika)", "tl": r"(?:tl|lira)"}
+    for value, unit in re.findall(r"(\d+(?:[.,-]\d+)*)\s*(tl|usd|eur|gun|saat|dk|dakika|kg|hours?|days?|minutes?)\b", _fold(text)):
+        aliases = {u: pattern for group, pattern in (
+            (("dk","dakika","minute","minutes"), r"(?:dk|dakika|minutes?)"),
+            (("gun","day","days"), r"(?:gun|days?)"),
+            (("saat","hour","hours"), r"(?:saat|hours?)"),
+            (("tl",), r"(?:tl|lira)"),
+        ) for u in group}
         if not any(re.search(r"(?<!\d)" + re.escape(value) + r"\s*" + aliases.get(unit, unit)
                              + r"\b", fact) for fact in facts):
             return False
