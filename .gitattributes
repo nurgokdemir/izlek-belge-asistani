@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.pdf binary
+*.jpg binary
+*.png binary
+*.mp4 binary
+*.ttf binary
+*.npz binary
+*.traineddata binary
+*-OFL.txt -whitespace

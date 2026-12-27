@@ -1,0 +1,217 @@
+
+01  emanet  [KAÇIRDI]  Büyük dolap günlük kaç lira?
+    Beklenen   60 TL
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+02  emanet  [BULDU]  Anahtar depozitosu ne kadar?
+    Beklenen   100 TL
+    Yanıt      Dolap anahtarı için 100 TL depozito alınır.
+    Kaynak     emanet.pdf s.1
+
+03  emanet  [KAÇIRDI]  Dolap anahtarını saat kaça kadar teslim edeyim?
+    Beklenen   21.30
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+04  emanet  [KAÇIRDI]  Unuttuğum eşyaları ne kadar süre tutuyorlar?
+    Beklenen   iki hafta
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+05  emanet  [DOĞRU RET]  Anahtarımı kaybedersem kaç TL ceza öderim?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+06  emanet  [DOĞRU RET]  Büyük dolabın ölçüleri ne?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+07  radyo  [KAÇIRDI]  Güne Merhaba'yı kim sunuyor?
+    Beklenen   Zeynep Baş
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+08  radyo  [BULDU]  Plak Kutusu kaç dakika?
+    Beklenen   45 dakika
+    Yanıt      Saat 11.15'te başlayan Plak Kutusu, 45 dakika sürüyor.
+    Kaynak     radyo.pdf s.1
+
+09  radyo  [KAÇIRDI]  Radyonun bugünkü konuğu kim?
+    Beklenen   Tolga Er
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+10  radyo  [BULDU]  Plak Kutusu'nun tekrarını saat kaçta dinleyebilirim?
+    Beklenen   20.00
+    Yanıt      Plak Kutusu'nun tekrarı pazar akşamı saat 20.00'de yayınlanacak.
+    Kaynak     radyo.pdf s.1
+
+11  radyo  [DOĞRU RET]  Mahalle Radyosu hangi frekansta?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+12  radyo  [DOĞRU RET]  Plak Kutusu'nun sunucusu kim?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+13  nakliye  [KAÇIRDI]  Ne zaman taşınıyoruz?
+    Beklenen   8 Ekim 2029
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+14  nakliye  [BULDU]  Montaj saat kaçta başlıyor?
+    Beklenen   15.00
+    Yanıt      Mobilya montajı yeni adreste saat 15.00'te başlayacak.
+    Kaynak     nakliye.pdf s.1
+
+15  nakliye  [BULDU]  Mutfak kolilerine ne renk etiket yapıştıracağız?
+    Beklenen   sarı
+    Yanıt      Mutfak kolilerine sarı, çalışma odası kolilerine mavi etiket yapıştırılacak.
+    Kaynak     nakliye.pdf s.1
+
+16  nakliye  [KAÇIRDI]  Nakliye aracının plakası neydi?
+    Beklenen   35 PY 248
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+17  nakliye  [DOĞRU RET]  Taşınma toplam kaç liraya mal olacak?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+18  nakliye  [DOĞRU RET]  Yatak odası kolilerine hangi renk etiket lazım?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+19  yuzme  [BULDU]  Yetişkinlerin dersi kaçta?
+    Beklenen   19.00
+    Yanıt      Çocukların dersi saat 16.00'da, yetişkinlerin dersi saat 19.00'da başlıyor.
+    Kaynak     yuzme.pdf s.1
+
+20  yuzme  [KAÇIRDI]  Yüzme dersi ne kadar sürüyor?
+    Beklenen   50 dakika
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+21  yuzme  [KAÇIRDI]  Başlangıç grubuna en çok kaç kişi alıyorlar?
+    Beklenen   12 yüzücü
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+22  yuzme  [BULDU]  Antrenör kim?
+    Beklenen   Duygu Çelik
+    Yanıt      Antrenörün adı Duygu Çelik.
+    Kaynak     yuzme.pdf s.1
+
+23  yuzme  [DOĞRU RET]  Havuzun derinliği kaç metre?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+24  yuzme  [YERSİZ YANIT]  İleri grubun antrenmanı hangi gün?
+    Beklenen   Ret
+    Yanıt      Başlangıç grubu salı ve perşembe günleri antrenman yapıyor.
+    Kaynak     yuzme.pdf s.1
+
+25  seeds  [BULDU]  How deep should I plant the basil seeds?
+    Beklenen   5 mm
+    Yanıt      Sow basil seeds 5 mm below the surface of the soil.
+    Kaynak     seeds.pdf s.1
+
+26  seeds  [BULDU]  What temperature should I keep the soil at?
+    Beklenen   21 °C
+    Yanıt      Keep the soil at 21 °C until the seeds sprout.
+    Kaynak     seeds.pdf s.1
+
+27  seeds  [KAÇIRDI]  How long before I see the first shoots?
+    Beklenen   7 to 10 days
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+28  seeds  [KAÇIRDI]  When should I water the plants?
+    Beklenen   top layer of soil feels dry
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+29  seeds  [DOĞRU RET]  How many seeds go in each pot?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+30  seeds  [DOĞRU RET]  How many hours of sunlight does basil need?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+31  tailor  [BULDU]  How much to shorten jacket sleeves?
+    Beklenen   £22
+    Yanıt      Shortening jacket sleeves costs £22.
+    Kaynak     tailor.pdf s.1
+
+32  tailor  [BULDU]  How much is a new jacket zip fitted?
+    Beklenen   £31
+    Yanıt      Replacing a jacket zip costs £31, including the new zip.
+    Kaynak     tailor.pdf s.1
+
+33  tailor  [BULDU]  How long do standard alterations take?
+    Beklenen   five working days
+    Yanıt      Standard alterations take five working days.
+    Kaynak     tailor.pdf s.1
+
+34  tailor  [KAÇIRDI]  What's the extra fee for express service?
+    Beklenen   £9
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+35  tailor  [YERSİZ YANIT]  What does it cost to replace a trouser zip?
+    Beklenen   Ret
+    Yanıt      Replacing a jacket zip costs £31, including the new zip.
+    Kaynak     tailor.pdf s.1
+
+36  tailor  [DOĞRU RET]  Can I get a discount on two jackets?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+37  parcel  [BULDU]  Which locker is my parcel in?
+    Beklenen   locker 38
+    Yanıt      Your parcel is in locker 38 at the Oak Lane petrol station.
+    Kaynak     parcel.pdf s.1
+
+38  parcel  [BULDU]  What's the collection PIN?
+    Beklenen   704193
+    Yanıt      The collection PIN is 704193.
+    Kaynak     parcel.pdf s.1
+
+39  parcel  [KAÇIRDI]  When's the last chance to pick up my parcel?
+    Beklenen   6 pm on 19 August
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+40  parcel  [KAÇIRDI]  Tracking number?
+    Beklenen   PK-6198
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+41  parcel  [DOĞRU RET]  How much does the parcel weigh?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+42  parcel  [DOĞRU RET]  What time did the parcel arrive at the locker?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+43  walk  [KAÇIRDI]  How long is the full loop?
+    Beklenen   6.8 km
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+44  walk  [BULDU]  Where do both routes start?
+    Beklenen   stone bridge
+    Yanıt      Both routes start at the stone bridge opposite the visitor centre.
+    Kaynak     walk.pdf s.1
+
+45  walk  [BULDU]  Which colour arrows do I follow for the short loop?
+    Beklenen   orange
+    Yanıt      Follow the orange arrows for the short loop and the purple arrows for the full loop.
+    Kaynak     walk.pdf s.1
+
+46  walk  [KAÇIRDI]  Where can I refill my water bottle?
+    Beklenen   old boathouse
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+47  walk  [DOĞRU RET]  How long does the short loop take on foot?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+48  walk  [DOĞRU RET]  What time does the visitor centre close?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+Sonuçlar • Aynı anda seçilen 8 belge, 48 soru, OCR hariç
+Doğru belgeden istenen bilgiyi bulma  16/32  (50.0%)
+Yanıtı bulunan sorularda ret  16/32  (50.0%)
+Yanıtı bulunmayan sorularda doğru ret  14/16  (87.5%)
+Doğru sayfada birebir bulunan alıntılar  18/18  (100.0%)
+Tamamı alıntılardan oluşan yanıtlar  18/18  (100.0%)

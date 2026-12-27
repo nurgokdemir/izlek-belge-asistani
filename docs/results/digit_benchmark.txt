@@ -1,0 +1,14 @@
+  thin-1                   expected='1'  predicted=None
+  thin-6                   expected='6'  predicted=None
+mono         10/10
+ruled        10/10
+spiral       10/10
+violet       10/10
+shadow       10/10
+close        10/10
+thin          8/10
+felt         10/10
+reject       12/12
+Digit accuracy  78/80 (97.5%)
+Wrong digit  0    Abstentions on digits  2
+False accepts  0/12

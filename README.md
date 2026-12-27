@@ -1,0 +1,88 @@
+# İzlek · Yerel belge asistanı
+
+Türkçe veya İngilizce bir PDF, JPG ya da PNG yükleyin. Sorunuzu sorun ve yanıtın altındaki kaynağı açıp ilgili satırı özgün sayfayla karşılaştırın. İzlek, belge okuma ve soru yanıtlama işlemlerini bilgisayarınızda yapar. API anahtarı gerekmez.
+
+[4 dakika 11 saniyelik demo](docs/izlek-demo.mp4) · [Türkçe altyazı](docs/izlek-demo.srt) · [Test sonuçları](TESTING.md) · [Geliştirme günlüğü](DEVLOG.md) · [Bileşenler ve lisanslar](THIRD_PARTY.md)
+
+![İzlek çalışma alanı](docs/izlek.png)
+
+## İlk kurulum
+
+Windows paketi ve kaynak kod ile çalıştırma seçenekleri aynı yerel [Ollama](https://ollama.com/download) hizmetini kullanır. Ollama'yı kurup açın. Terminalde modelleri bir kez indirin. `ollama list` çıktısında ikisi de varsa tekrar indirmeniz gerekmez.
+
+```sh
+ollama pull qwen2.5:1.5b
+ollama pull nomic-embed-text
+ollama list
+```
+
+**Windows x64 paketi** için `Izlek-Windows-x64.zip` arşivinin tamamını çıkarın. `Izlek/Baslat.cmd` dosyasına çift tıklayın. Python, Türkçe ve İngilizce OCR verileri ve tek rakam modeli pakettedir. Ollama ve iki büyük model ayrıca kurulur. Site açılmazsa [localhost:8765](http://localhost:8765/) adresini kullanın. Sunucu penceresi kullanım boyunca açık kalmalı. Kapatırsanız aynı dosyaya tekrar çift tıklayın.
+
+**Kaynak kod ile Windows** için Python 3.12 x64 kullanın. PowerShell'de `README.md` dosyasının bulunduğu klasörden çalıştırın.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m izlek --open
+```
+
+**Ubuntu üzerinde kaynak kod** için Python 3.12 ve Ollama çalışır durumda olmalı.
+
+```sh
+sudo apt-get update
+sudo apt-get install -y python3-venv tesseract-ocr tesseract-ocr-tur tesseract-ocr-eng
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+export TESSDATA_PREFIX="$PWD/models"
+python -m izlek --open
+```
+
+**Docker Compose** ayrı bir Ollama hizmeti ve model diski oluşturur. Bu seçenekte ana bilgisayarda kurulu Ollama kullanılmaz. Yerel İzlek açıksa önce kapatın. İlk model indirmelerini kapsayıcıda yapın.
+
+```sh
+docker compose up -d --build
+docker compose exec ollama ollama pull qwen2.5:1.5b
+docker compose exec ollama ollama pull nomic-embed-text
+```
+
+[Siteyi açın](http://localhost:8765/). Kapatmak için `docker compose down` çalıştırın. Model diski sonraki açılış için korunur. Bu seçeneğin yapılandırması doğrulandı. Canlı test ortamı Windows x64 idi.
+
+## İlk deneme
+
+1. **Örnekle dene** ile iki sayfalık etkinlik programını açın. “Öğrenci bileti ne kadar?” ve ardından “Peki ya tam bilet?” diye sorun. Kaynağı açıp ikinci sayfadaki 250 TL ve 450 TL satırlarını kontrol edin.
+2. “Öğle yemeğinde ne servis edilecek?” diye sorun. Programda menü bulunmadığı için kanıt yetersizliği mesajı beklenir.
+3. [Örneklerden](examples) `Field-Notes.png` dosyasını ekleyin. Belgeyi seçip “Where is the collection point?” diye sorun. Doğru nokta Pier 7, North Gate.
+4. Kendi belgenizi yükleyin. Belge adına tıklayarak **Okunan metin** ile görseli karşılaştırın. Birden fazla dosyada kapsamı seçin. İsterseniz soru ve yanıtları kaynaklarıyla indirin.
+
+## Bir soru nasıl yanıtlanır?
+
+| Adım | Davranış |
+| --- | --- |
+| Dosya okuma | PDFium, metin katmanını ve tablo satırlarını çıkarır. Taramalar ve resimler için Tesseract `tur+eng` çalışır. Ayrı bir küçük ağ, izole el yazısı rakamlarını değerlendirir. |
+| Dizin | Metin sayfa sınırları içinde 700 karakterlik, 100 karakter örtüşen parçalara bölünür. `nomic-embed-text` her parçayı 768 boyutlu vektöre dönüştürür. Geçici dizin bellekteki belgeye aittir. |
+| Arama | Sorunun vektörü ile sözcük eşleşmesi birlikte puanlanır. Temel ağırlıklar %60 kosinüs ve %40 sözcük eşleşmesidir. En fazla üç parça ve 2.500 karakter seçilir. Kısa sayfalar bütçeye sığıyorsa korunur. |
+| Yanıt | `qwen2.5:1.5b` numaralı kaynak satırlarını, soruyu ve varsa aynı kapsamdaki son iki başarılı turu alır. Genel özette model önemli satırları seçer ve arayüz bunları aynen gösterir. Normal soruda model yanıt metnini ve satır numaralarını üretir. |
+| Denetim | Sunucu kaynakları gerçek sayfa metninden seçer. Sayıları, birimleri ve bazı alan türlerini kontrol eder. Açık adet ve tek anlamlı birim fiyat varsa çarpımı kod hesaplar. Yeterli destek yoksa yanıtı reddeder. Model servis hatası ayrıca görünür. |
+
+Tarayıcı yalnızca İzlek sunucusuyla konuşur. Sunucu varsayılan olarak `http://127.0.0.1:11434/api/tags` üzerinden kurulumu denetler. Vektörler için `POST /api/embed`, yanıt için `POST /api/chat` kullanır. Compose içinde aynı yollar `ollama:11434` üzerindedir. Modele çıkarılan metin gönderilir. Fotoğraf piksellerini Qwen görmez.
+
+## Sınırlar ve sorun giderme
+
+- **Erişilemiyor** uyarısında başlatıcıyı yeniden açın. Eski sürüm 8765 portunu kullanıyorsa eski sunucu penceresini kapatın. [Sağlık denetimi](http://localhost:8765/api/health) `izlek-ready` döndürmeli. Yerel adres yalnızca sunucunun çalıştığı bilgisayarda geçerlidir.
+- **Model bağlantısı** için [model durumuna](http://localhost:8765/api/model) ve `ollama list` çıktısına bakın. Kurulu görünmek belleğe başarıyla yüklendiğini garanti etmez. İlk sorgu uzun sürebilir. Çıkarım sorunu olduğunda uygulama hatayı bildirir. Sessizce başka bir yanıt motoruna geçmez.
+- Varsayılan işlemci modudur. Uygun donanımda Ollama'nın aygıt seçimini denemek için başlatmadan önce `IZLEK_DEVICE=auto` ayarlayın. Başka bir kurulu yerel sohbet modelini `IZLEK_CHAT_MODEL` ile seçebilirsiniz. Canlı ölçümlerde varsayılan model kullanıldı.
+- Dosya başına 15 MiB, PDF başına 25 sayfa, oturum başına en çok 10 belge ve 50 MiB. Tek sunucu süreci kullanın. Bir saat işlem yapılmayan oturumlar temizlenir. Sunucu durunca oturumlar silinir. Dışa aktarılan sohbetler indirme klasöründe kalır.
+- Fotoğraf tanıma basılı metin ve izole bir el yazısı rakamıyla sınırlı. Genel nesne tanıma, el yazısı paragrafları, karmaşık tablolar ve düşük kaliteli taramalarda güvenilirlik sınırlı. Küçük model soru bağlamını kaçırabilir. Kaynak satırı gerçek olsa da yorum yanlış olabilir. Uzun belgelerde özet yalnızca seçilen bölümleri kapsar.
+
+## Geliştirme ve test
+
+Etkin sanal ortamda aşağıdaki komutları çalıştırın. Son komut için site ve Ollama açık olmalı.
+
+```sh
+python -m pip install -r requirements-dev.txt
+python -m unittest discover -s tests -v
+python scripts/live_ollama.py --port 8765
+```
+
+[Web uçları](izlek/web.py) → [okuma](izlek/extract.py) → [arama](izlek/retrieval.py) → [Ollama bağlantısı](izlek/ollama.py) → [kanıt denetimi](izlek/grounded.py). Önceki sürümün `qa.py`, `semantic.py`, `reading.py` ve `spelling.py` modülleri eski testlerin tekrarı için kaynak depoda tutulur. Canlı sunucu bunları kullanmaz. Eski MiniLM bağımlılıkları kurulum için gerekmez.

@@ -1,0 +1,57 @@
+test_cli_retries_single_block_then_reports_timeout (test_extract.ExtractionTests.test_cli_retries_single_block_then_reports_timeout) ... ok
+test_column_major_table_and_page_order (test_extract.ExtractionTests.test_column_major_table_and_page_order) ... ok
+test_encrypted_pdf (test_extract.ExtractionTests.test_encrypted_pdf) ... ok
+test_invalid_inputs (test_extract.ExtractionTests.test_invalid_inputs) ... ok
+test_missing_ocr (test_extract.ExtractionTests.test_missing_ocr) ... ok
+test_no_readable_text (test_extract.ExtractionTests.test_no_readable_text) ... ok
+test_preview_is_bounded_and_one_based (test_extract.ExtractionTests.test_preview_is_bounded_and_one_based) ... ok
+test_real_bilingual_ocr (test_extract.ExtractionTests.test_real_bilingual_ocr) ... ok
+test_scan_with_digital_footer_requires_ocr (test_extract.ExtractionTests.test_scan_with_digital_footer_requires_ocr) ... ok
+test_short_native_text_and_page_numbers (test_extract.ExtractionTests.test_short_native_text_and_page_numbers) ... ok
+test_size_limits (test_extract.ExtractionTests.test_size_limits) ... ok
+test_turkish_pdf_does_not_require_ocr (test_extract.ExtractionTests.test_turkish_pdf_does_not_require_ocr) ... ok
+test_case_diacritics_and_possessive (test_qa.QuestionAnswerTests.test_case_diacritics_and_possessive) ... ok
+test_conflicting_documents_keep_distinct_sources (test_qa.QuestionAnswerTests.test_conflicting_documents_keep_distinct_sources) ... ok
+test_examples (test_qa.QuestionAnswerTests.test_examples) ... ok
+test_headers_and_competing_rows (test_qa.QuestionAnswerTests.test_headers_and_competing_rows) ... ok
+test_implicit_fields_and_language_trap (test_qa.QuestionAnswerTests.test_implicit_fields_and_language_trap) ... ok
+test_instructions_are_not_executed_or_returned_as_evidence (test_qa.QuestionAnswerTests.test_instructions_are_not_executed_or_returned_as_evidence) ... ok
+test_location_is_not_a_date_or_title (test_qa.QuestionAnswerTests.test_location_is_not_a_date_or_title) ... ok
+test_missing_subject_field_number_and_unit (test_qa.QuestionAnswerTests.test_missing_subject_field_number_and_unit) ... ok
+test_multiple_rows_are_bounded_and_cited (test_qa.QuestionAnswerTests.test_multiple_rows_are_bounded_and_cited) ... ok
+test_no_evidence_spliced_across_rows_or_pages (test_qa.QuestionAnswerTests.test_no_evidence_spliced_across_rows_or_pages) ... ok
+test_other_ocr_examples (test_qa.QuestionAnswerTests.test_other_ocr_examples) ... ok
+test_page_and_document_scope (test_qa.QuestionAnswerTests.test_page_and_document_scope) ... ok
+test_question_is_not_evidence (test_qa.QuestionAnswerTests.test_question_is_not_evidence) ... ok
+test_refusal_language (test_qa.QuestionAnswerTests.test_refusal_language) ... ok
+test_short_units_and_project_fields (test_qa.QuestionAnswerTests.test_short_units_and_project_fields) ... ok
+test_small_bilingual_dictionary_keeps_answer_in_original_language (test_qa.QuestionAnswerTests.test_small_bilingual_dictionary_keeps_answer_in_original_language) ... ok
+test_wrapped_value_and_sentence (test_qa.QuestionAnswerTests.test_wrapped_value_and_sentence) ... ok
+test_ambiguous_semantic_candidates_are_rejected (test_semantic.RetrievalTests.test_ambiguous_semantic_candidates_are_rejected) ... ok
+test_local_encoder_returns_a_verbatim_source (test_semantic.RetrievalTests.test_local_encoder_returns_a_verbatim_source) ... ok
+test_missing_model_returns_no_invented_information (test_semantic.RetrievalTests.test_missing_model_returns_no_invented_information) ... ok
+test_overview_is_extractive_and_deduplicated (test_semantic.RetrievalTests.test_overview_is_extractive_and_deduplicated) ... ok
+test_similarity_cannot_override_table_field_or_number (test_semantic.RetrievalTests.test_similarity_cannot_override_table_field_or_number) ... ok
+test_summary_is_not_a_fallback_for_an_unknown_subject (test_semantic.RetrievalTests.test_summary_is_not_a_fallback_for_an_unknown_subject) ... ok
+test_byte_budget_is_cumulative_and_per_session (test_web.StoreTests.test_byte_budget_is_cumulative_and_per_session) ... ok
+test_deduplication_at_capacity_and_slot_reuse (test_web.StoreTests.test_deduplication_at_capacity_and_slot_reuse) ... ok
+test_global_budget_counts_text_and_reclaims_idle_sessions (test_web.StoreTests.test_global_budget_counts_text_and_reclaims_idle_sessions) ... ok
+test_simultaneous_duplicate_inserts_are_atomic (test_web.StoreTests.test_simultaneous_duplicate_inserts_are_atomic) ... ok
+test_text_budget_is_per_session_and_inclusive (test_web.StoreTests.test_text_budget_is_per_session_and_inclusive) ... ok
+test_activity_extends_idle_timeout_then_document_expires (test_web.WebTests.test_activity_extends_idle_timeout_then_document_expires) ... ok
+test_bad_questions_are_client_errors (test_web.WebTests.test_bad_questions_are_client_errors) ... ok
+test_example_table_page_and_unsupported_question (test_web.WebTests.test_example_table_page_and_unsupported_question) ... ok
+test_invalid_payloads_do_not_create_documents (test_web.WebTests.test_invalid_payloads_do_not_create_documents) ... ok
+test_origin_guards_and_private_response_headers (test_web.WebTests.test_origin_guards_and_private_response_headers) ... ok
+test_original_page_preview_is_an_image_and_out_of_range_fails (test_web.WebTests.test_original_page_preview_is_an_image_and_out_of_range_fails) ... ok
+test_raw_upload_sanitizes_basename_and_deduplicates_content (test_web.WebTests.test_raw_upload_sanitizes_basename_and_deduplicates_content) ... ok
+test_real_image_and_scan_questions (test_web.WebTests.test_real_image_and_scan_questions) ... ok
+test_rejected_upload_preserves_other_documents (test_web.WebTests.test_rejected_upload_preserves_other_documents) ... ok
+test_scope_restricts_evidence_and_deletion_takes_effect (test_web.WebTests.test_scope_restricts_evidence_and_deletion_takes_effect) ... ok
+test_session_cannot_read_query_or_remove_another_sessions_document (test_web.WebTests.test_session_cannot_read_query_or_remove_another_sessions_document) ... ok
+test_turkish_home_page_is_available_without_a_document (test_web.WebTests.test_turkish_home_page_is_available_without_a_document) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 10.519s
+
+OK

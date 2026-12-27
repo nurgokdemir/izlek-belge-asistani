@@ -1,0 +1,10 @@
+*
+!requirements.txt
+!izlek/
+!izlek/**
+!examples/
+!examples/**
+!models/
+!models/**
+**/__pycache__/
+**/*.py[cod]

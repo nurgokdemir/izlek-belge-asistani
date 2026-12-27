@@ -1,0 +1,100 @@
+
+01  kurs  [BULDU]  Kursun eğitmeni kim?
+    Beklenen   Selin Acar
+    Yanıt      Kurs eğitmeni Selin Acar.
+    Kaynak     kurs.pdf s.1
+
+02  kurs  [BULDU]  Dersler kaçta başlıyor?
+    Beklenen   14.00
+    Yanıt      Dersler her pazar saat 14.00’te başlar.
+    Kaynak     kurs.pdf s.1
+
+03  kurs  [BULDU]  Seramik kursunun ücreti ne kadar?
+    Beklenen   900 TL
+    Yanıt      Kurs ücreti 900 TL.
+    Kaynak     kurs.pdf s.1
+
+04  kurs  [KAÇIRDI]  Önlüğü nereden alabilirim?
+    Beklenen   atölyeden
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+05  kurs  [DOĞRU RET]  Kurs kaç hafta sürüyor?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+06  kargo  [BULDU]  Takip numaram nedir?
+    Beklenen   TR-5083
+    Yanıt      Takip numarası: TR-5083
+    Kaynak     kargo.pdf s.1
+
+07  kargo  [BULDU]  Alıcı kim?
+    Beklenen   Can Eren
+    Yanıt      Alıcı: Can Eren
+    Kaynak     kargo.pdf s.1
+
+08  kargo  [KAÇIRDI]  Paket kaç kilo?
+    Beklenen   4 kg
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+09  kargo  [BULDU]  Teslimat adresi neresi?
+    Beklenen   Gül Sokak
+    Yanıt      Teslimat adresi: Gül Sokak 24, Bursa
+    Kaynak     kargo.pdf s.1
+
+10  kargo  [DOĞRU RET]  Kargo ücreti kaç TL?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+11  garden  [BULDU]  When does the gate open?
+    Beklenen   08:30
+    Yanıt      The gate opens at 08:30.
+    Kaynak     garden.pdf s.1
+
+12  garden  [BULDU]  Who is the garden coordinator?
+    Beklenen   Leah Hill
+    Yanıt      The garden coordinator is Leah Hill.
+    Kaynak     garden.pdf s.1
+
+13  garden  [KAÇIRDI]  Where should visitors leave their bicycles?
+    Beklenen   outside the gate
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+14  garden  [BULDU]  How much is annual membership?
+    Beklenen   40 USD
+    Yanıt      The annual membership fee is 40 USD.
+    Kaynak     garden.pdf s.1
+
+15  garden  [DOĞRU RET]  When does the gate close?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+16  device  [BULDU]  How long does the battery last?
+    Beklenen   9 hours
+    Yanıt      The battery lasts 9 hours per charge.
+    Kaynak     device.pdf s.1
+
+17  device  [BULDU]  What does a flashing blue light mean?
+    Beklenen   pairing mode
+    Yanıt      A blinking blue light indicates pairing mode.
+    Kaynak     device.pdf s.1
+
+18  device  [BULDU]  What is the warranty period?
+    Beklenen   2 years
+    Yanıt      The warranty period is 2 years.
+    Kaynak     device.pdf s.1
+
+19  device  [BULDU]  What is the case made of?
+    Beklenen   metal
+    Yanıt      The case is made of metal.
+    Kaynak     device.pdf s.1
+
+20  device  [DOĞRU RET]  How long does charging take?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+Sonuçlar • Aynı anda seçilen 4 belge, 20 soru, OCR hariç
+Doğru belgeden istenen bilgiyi bulma  13/16  (81.2%)
+Yanıtı bulunan sorularda ret  3/16  (18.8%)
+Yanıtı bulunmayan sorularda doğru ret  4/4  (100.0%)
+Doğru sayfada birebir bulunan alıntılar  13/13  (100.0%)
+Tamamı alıntılardan oluşan yanıtlar  13/13  (100.0%)

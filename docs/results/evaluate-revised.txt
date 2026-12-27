@@ -1,0 +1,101 @@
+
+01  fatura  [BULDU]  Fatura numarası nedir?
+    Beklenen   MR-2026-184
+    Yanıt      Fatura numarası: MR-2026-184.
+    Kaynak     fatura.pdf s.1
+
+02  fatura  [BULDU]  Ödenecek toplam tutar ne kadar?
+    Beklenen   9.600,00 TL
+    Yanıt      Ödenecek toplam tutar: 9.600,00 TL.
+    Kaynak     fatura.pdf s.1
+
+03  fatura  [BULDU]  Ödemeyi en geç hangi tarihte yapmalıyım?
+    Beklenen   14 Kasım 2026
+    Yanıt      Son ödeme tarihi: 14 Kasım 2026.
+    Kaynak     fatura.pdf s.1
+
+04  fatura  [DOĞRU RET]  Hangi bankaya ödeme yapılmalı?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+05  fatura  [DOĞRU RET]  Alıcının vergi numarası nedir?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+06  leave  [BULDU]  How many days of annual leave are there?
+    Beklenen   22 working days
+    Yanıt      Annual leave lasts 22 working days per calendar year.
+    Kaynak     leave.pdf s.1
+
+07  leave  [BULDU]  When does unused leave expire?
+    Beklenen   31 March
+    Yanıt      Unused leave expires on 31 March of the following year.
+    Kaynak     leave.pdf s.1
+
+08  leave  [BULDU]  Where should vacation requests be sent?
+    Beklenen   Human Resources
+    Yanıt      Vacation requests must reach Human Resources at least 10 working days in advance.
+    Kaynak     leave.pdf s.1
+
+09  leave  [BULDU]  When is a medical certificate required?
+    Beklenen   exceeding three consecutive days
+    Yanıt      A medical certificate is required for absences exceeding three consecutive days.
+    Kaynak     leave.pdf s.1
+
+10  leave  [DOĞRU RET]  Can unused leave be exchanged for cash?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+11  service  [BULDU]  What is the monthly uptime target?
+    Beklenen   99.95%
+    Yanıt      Monthly uptime target: 99.95%.
+    Kaynak     service.pdf s.1
+
+12  service  [BULDU]  How quickly must the team respond to critical incidents?
+    Beklenen   30 minutes
+    Yanıt      Critical incidents receive an initial response within 30 minutes.
+    Kaynak     service.pdf s.1
+
+13  service  [BULDU]  When is scheduled maintenance?
+    Beklenen   Sundays from 02:00 to 04:00 UTC
+    Yanıt      Scheduled maintenance takes place on Sundays from 02:00 to 04:00 UTC.
+    Kaynak     service.pdf s.1
+
+14  service  [DOĞRU RET]  What is the help desk phone number?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+15  service  [DOĞRU RET]  How much compensation is paid for downtime?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+16  toplanti  [BULDU]  Toplantı başkanı kimdi?
+    Beklenen   Su Eren
+    Yanıt      Toplantı başkanı Su Eren.
+    Kaynak     toplanti.pdf s.1
+
+17  toplanti  [BULDU]  Yeni kütüphaneye ne kadar bütçe ayrıldı?
+    Beklenen   485.000 TL
+    Yanıt      Yeni kütüphane için ayrılan bütçe 485.000 TL.
+    Kaynak     toplanti.pdf s.1
+
+18  toplanti  [BULDU]  Tanıtım afişlerini kim hazırlayacak?
+    Beklenen   Bora Toprak
+    Yanıt      Tanıtım afişlerini Bora Toprak hazırlayacak.
+    Kaynak     toplanti.pdf s.1
+
+19  toplanti  [BULDU]  Bir sonraki toplantı ne zaman?
+    Beklenen   6 Nisan 2028
+    Yanıt      Bir sonraki toplantı 6 Nisan 2028 tarihinde yapılacak.
+    Kaynak     toplanti.pdf s.1
+
+20  toplanti  [DOĞRU RET]  Toplantıya kaç öğrenci katıldı?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+Sonuçlar • Aynı anda seçilen 4 belge, 20 soru, OCR hariç
+Doğru belgeden istenen bilgiyi bulma  14/14  (100.0%)
+Yanıtı bulunan sorularda ret  0/14  (0.0%)
+Yanıtı bulunmayan sorularda doğru ret  6/6  (100.0%)
+Doğru sayfada birebir bulunan alıntılar  14/14  (100.0%)
+Tamamı alıntılardan oluşan yanıtlar  14/14  (100.0%)

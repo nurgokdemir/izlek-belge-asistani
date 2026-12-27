@@ -1,0 +1,24 @@
+Yazı tipleri arial.ttf arialbd.ttf
+EN2 skew-jpg | Eksik ['416092'] | Okunan 'Hilltop Observatory\nAssignment: Lunar photography\nObserver number: 41 6092\nTelescope ID: RN-3075\nNext session: 24 November 2028'
+TR1 tiny-jpg | Eksik ['Güney terası'] | Okunan 'Şehir Bahçesi\nÖlçüm noktası" Günöy terâsi\nPartal numuürası: 083617\nÖrnek kodu! BT-4926\nKontrot tarihi: 18.09.2028'
+EN1 tiny-jpg | Eksik ['HX-8624'] | Okunan 'Material inspection\nSurface finish: brushed copper\nBatch number: 629315\nReterenioe: HX-B624\ninspection date: 2028-06-17'
+Tüm alanlar       137/140  ( 97.9%)
+Eksiksiz sayfa     25/ 28  ( 89.3%)
+TR                 69/ 70  ( 98.6%)
+EN                 68/ 70  ( 97.1%)
+png                40/ 40  (100.0%)
+jpg                57/ 60  ( 95.0%)
+pdf                40/ 40  (100.0%)
+terim-1            28/ 28  (100.0%)
+terim-2            27/ 28  ( 96.4%)
+sayı               27/ 28  ( 96.4%)
+kod                27/ 28  ( 96.4%)
+tarih              28/ 28  (100.0%)
+clean-png          20/ 20  (100.0%)
+clean-jpg          20/ 20  (100.0%)
+clean-pdf          20/ 20  (100.0%)
+skew-jpg           19/ 20  ( 95.0%)
+faded-png          20/ 20  (100.0%)
+small-pdf          20/ 20  (100.0%)
+tiny-jpg           18/ 20  ( 90.0%)
+Boş sayfa reddi     3/  3  (100.0%)

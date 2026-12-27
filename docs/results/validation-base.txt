@@ -1,0 +1,72 @@
+
+01  album  [BULDU]  Albümün bestecisi kim?
+    Beklenen   Ada Güney
+    Yanıt      Albümün bestecisi Ada Güney.
+    Kaynak     album.pdf s.1
+
+02  album  [BULDU]  Kayıtlar hangi şehirde tamamlandı?
+    Beklenen   Ankara
+    Yanıt      Kayıtlar 1987 yılında Ankara'da tamamlandı.
+    Kaynak     album.pdf s.1
+
+03  album  [KAÇIRDI]  Albümde kaç parça var?
+    Beklenen   dokuz parça
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+04  album  [DOĞRU RET]  Albümün yapımcısı kim?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+05  camera  [BULDU]  What is the video resolution?
+    Beklenen   1920 × 1080 pixels
+    Yanıt      Video resolution: 1920 × 1080 pixels.
+    Kaynak     camera.pdf s.1
+
+06  camera  [KAÇIRDI]  What does a blinking amber light mean?
+    Beklenen   the memory card is full
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+07  camera  [KAÇIRDI]  How long does the battery last on a single charge?
+    Beklenen   up to 11 hours
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+08  camera  [DOĞRU RET]  How many hours does it take to recharge the battery?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+09  atik  [KAÇIRDI]  Mavi kutuya ne atılır?
+    Beklenen   temiz kâğıt ve karton
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+10  atik  [KAÇIRDI]  Cam şişeleri hangi kutuya koymalıyım?
+    Beklenen   yeşil kutuya
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+11  atik  [DOĞRU RET]  Piller hangi gün toplanır?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+12  atik  [DOĞRU RET]  Plastik şişeleri hangi kutuya atayım?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+13  tower  [BULDU]  Who designed the clock tower?
+    Beklenen   Helena Gray
+    Yanıt      The clock tower was designed by Helena Gray.
+    Kaynak     tower.pdf s.1
+
+14  tower  [BULDU]  How tall is the tower?
+    Beklenen   63 metres
+    Yanıt      The tower stands 63 metres tall.
+    Kaynak     tower.pdf s.1
+
+15  tower  [DOĞRU RET]  How much does the bell weigh?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+Sonuçlar • Aynı anda seçilen 4 belge, 15 soru, OCR hariç
+Doğru belgeden istenen bilgiyi bulma  5/10  (50.0%)
+Yanıtı bulunan sorularda ret  5/10  (50.0%)
+Yanıtı bulunmayan sorularda doğru ret  5/5  (100.0%)
+Doğru sayfada birebir bulunan alıntılar  5/5  (100.0%)
+Tamamı alıntılardan oluşan yanıtlar  5/5  (100.0%)

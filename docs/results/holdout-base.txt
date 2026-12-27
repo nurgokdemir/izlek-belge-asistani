@@ -1,0 +1,96 @@
+
+01  ekmek  [BULDU]  Pişirme süresi ne kadar?
+    Beklenen   32 dakika
+    Yanıt      Pişirme süresi 32 dakikadır.
+    Kaynak     ekmek.pdf s.1
+
+02  ekmek  [BULDU]  Hamur için kaç gram un gerekiyor?
+    Beklenen   420 gram un
+    Yanıt      Hamur için 420 gram un ve 280 mililitre su kullanın.
+    Kaynak     ekmek.pdf s.1
+
+03  ekmek  [KAÇIRDI]  Hamur ne kadar dinlenmeli?
+    Beklenen   45 dakika
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+04  ekmek  [KAÇIRDI]  Ekmek kaç derecede pişiyor?
+    Beklenen   210 derece
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+05  ekmek  [DOĞRU RET]  Hamura kaç gram tuz ekleniyor?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+06  kayip  [BULDU]  Kedinin adı nedir?
+    Beklenen   Tarçın
+    Yanıt      Kedinin adı Tarçın.
+    Kaynak     kayip.pdf s.1
+
+07  kayip  [BULDU]  Tarçın en son nerede görüldü?
+    Beklenen   Fener Parkı
+    Yanıt      Tarçın en son 4 Eylül sabahı Fener Parkı'nda görüldü.
+    Kaynak     kayip.pdf s.1
+
+08  kayip  [KAÇIRDI]  Kedinin tasması ne renk?
+    Beklenen   lacivert
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+09  kayip  [DOĞRU RET]  Tarçın kaç yaşında?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+10  kayip  [DOĞRU RET]  Kediyi bulana ne kadar ödül verilecek?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+11  sweater  [BULDU]  What is the sweater made of?
+    Beklenen   80% cotton and 20% linen
+    Yanıt      Material: 80% cotton and 20% linen.
+    Kaynak     sweater.pdf s.1
+
+12  sweater  [KAÇIRDI]  What temperature should I wash it at?
+    Beklenen   30 degrees
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+13  sweater  [BULDU]  Can I use bleach?
+    Beklenen   Do not use bleach
+    Yanıt      Do not use bleach.
+    Kaynak     sweater.pdf s.1
+
+14  sweater  [DOĞRU RET]  What iron setting should I use?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+15  sweater  [DOĞRU RET]  What size is the sweater?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+16  ferry  [BULDU]  When does the first ferry leave Elm Quay?
+    Beklenen   06:45
+    Yanıt      The first ferry leaves Elm Quay at 06:45.
+    Kaynak     ferry.pdf s.1
+
+17  ferry  [BULDU]  What time is the last ferry from Elm Quay?
+    Beklenen   21:15
+    Yanıt      The last ferry leaves Elm Quay at 21:15.
+    Kaynak     ferry.pdf s.1
+
+18  ferry  [BULDU]  How long does the crossing take?
+    Beklenen   35 minutes
+    Yanıt      The crossing takes 35 minutes.
+    Kaynak     ferry.pdf s.1
+
+19  ferry  [KAÇIRDI]  Where can I keep a bicycle on board?
+    Beklenen   lower deck
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+20  ferry  [DOĞRU RET]  When does the first ferry leave on Sunday?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+Sonuçlar • Aynı anda seçilen 4 belge, 20 soru, OCR hariç
+Doğru belgeden istenen bilgiyi bulma  9/14  (64.3%)
+Yanıtı bulunan sorularda ret  5/14  (35.7%)
+Yanıtı bulunmayan sorularda doğru ret  6/6  (100.0%)
+Doğru sayfada birebir bulunan alıntılar  9/9  (100.0%)
+Tamamı alıntılardan oluşan yanıtlar  9/9  (100.0%)

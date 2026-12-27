@@ -1,0 +1,304 @@
+
+01  ozgecmis  [BULDU]  Selin hangi bölümden mezun?
+    Beklenen   İstatistik
+    Yanıt      Selin Kutlu, Ege Üniversitesi İstatistik Bölümünden 2019 yılında mezun oldu.
+    Kaynak     ozgecmis.pdf s.1
+
+02  ozgecmis  [BULDU]  Selin'in mezuniyet yılı kaç?
+    Beklenen   2019
+    Yanıt      Selin Kutlu, Ege Üniversitesi İstatistik Bölümünden 2019 yılında mezun oldu.
+    Kaynak     ozgecmis.pdf s.1
+
+03  ozgecmis  [BULDU]  İlk çalıştığı yer neresi?
+    Beklenen   Limon Yazılım
+    Yanıt      İlk işine 2020 yılında Limon Yazılım'da veri analisti olarak başladı.
+    Kaynak     ozgecmis.pdf s.1
+
+04  ozgecmis  [BULDU]  Selin şu an ne iş yapıyor?
+    Beklenen   ürün yöneticisi
+    Yanıt      Selin, Mart 2024'ten beri Ada Lojistik'te ürün yöneticisi olarak çalışıyor.
+    Kaynak     ozgecmis.pdf s.1
+
+05  ozgecmis  [BULDU]  İspanyolcası ne seviyede?
+    Beklenen   İspanyolca B2
+    Yanıt      Yabancı dil bilgisi İngilizce C1 ve İspanyolca B2 düzeyindedir.
+    Kaynak     ozgecmis.pdf s.1
+
+06  ozgecmis  [BULDU]  Son projede sipariş hataları ne kadar azalmış?
+    Beklenen   yüzde 18
+    Yanıt      Selin'in son projesi, depolardaki sipariş hatalarını yüzde 18 azalttı.
+    Kaynak     ozgecmis.pdf s.1
+
+07  ozgecmis  [DOĞRU RET]  Selin'in yüksek lisansı hangi üniversiteden?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+08  ozgecmis  [DOĞRU RET]  Ada Lojistik'te kaç kişiyi yönetiyor?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+09  burs  [BULDU]  Tohum bursuna kimler başvurabiliyor?
+    Beklenen   lisans öğrencileri
+    Yanıt      Tohum bursuna yalnızca lisans öğrencileri başvurabilir.
+    Kaynak     burs.pdf s.1
+
+10  burs  [BULDU]  Burs başvuruları ne zaman başlıyor?
+    Beklenen   3 Şubat 2028
+    Yanıt      Başvurular 3 Şubat 2028 günü açılacak.
+    Kaynak     burs.pdf s.1
+
+11  burs  [BULDU]  Son gün saat kaça kadar başvurabilirim?
+    Beklenen   17.00
+    Yanıt      Başvurular için son gün 21 Şubat 2028, saat 17.00.
+    Kaynak     burs.pdf s.1
+
+12  burs  [BULDU]  Ortalama en az kaç olmalı?
+    Beklenen   2,80
+    Yanıt      Not ortalaması 4 üzerinden en az 2,80 olmalıdır.
+    Kaynak     burs.pdf s.1
+
+13  burs  [BULDU]  Forma hangi belgeleri ekliyoruz?
+    Beklenen   öğrenci belgesi ve güncel transkript
+    Yanıt      Başvuru formuna öğrenci belgesi ve güncel transkript eklenmelidir.
+    Kaynak     burs.pdf s.1
+
+14  burs  [BULDU]  Ayda kaç lira burs veriliyor?
+    Beklenen   3.750 TL
+    Yanıt      Hak kazananlara dokuz ay boyunca aylık 3.750 TL ödenecek.
+    Kaynak     burs.pdf s.1
+
+15  burs  [DOĞRU RET]  Burs için yaş sınırı kaç?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+16  burs  [DOĞRU RET]  Bursun ilk taksiti hangi gün yatacak?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+17  matbaa  [BULDU]  Siyah beyaz A4 kaç lira?
+    Beklenen   1,50 TL
+    Yanıt      A4 siyah beyaz baskının tek yüzü 1,50 TL.
+    Kaynak     matbaa.pdf s.1
+
+18  matbaa  [BULDU]  A4 renkli baskı ne kadar?
+    Beklenen   6 TL
+    Yanıt      A4 renkli baskının tek yüzü 6 TL.
+    Kaynak     matbaa.pdf s.1
+
+19  matbaa  [BULDU]  A3'ü renkli bastırsam sayfası kaç para?
+    Beklenen   11 TL
+    Yanıt      A3 renkli baskının tek yüzü 11 TL.
+    Kaynak     matbaa.pdf s.1
+
+20  matbaa  [BULDU]  Spiral cilt ücreti nedir?
+    Beklenen   45 TL
+    Yanıt      Spiral cilt ücreti kitapçık başına 45 TL.
+    Kaynak     matbaa.pdf s.1
+
+21  matbaa  [BULDU]  Baskı indirimi kaç sayfadan başlıyor?
+    Beklenen   200 sayfa
+    Yanıt      Tek seferde 200 sayfa ve üzeri baskı siparişlerinde yüzde 12 indirim uygulanır.
+    Kaynak     matbaa.pdf s.1
+
+22  matbaa  [BULDU]  Fiyatlara KDV dahil mi?
+    Beklenen   KDV dahildir
+    Yanıt      Fiyatlara KDV dahildir.
+    Kaynak     matbaa.pdf s.1
+
+23  matbaa  [DOĞRU RET]  Siyah beyaz A3'ün fiyatı nedir?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+24  matbaa  [DOĞRU RET]  Öğretmenlere ayrıca yüzde kaç indirim var?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+25  apartman  [BULDU]  Sular saat kaçta kesilecek?
+    Beklenen   09.00
+    Yanıt      Su kesintisi 16 Temmuz Salı günü saat 09.00'da başlayacak.
+    Kaynak     apartman.pdf s.1
+
+26  apartman  [BULDU]  Su ne zaman geri gelecek?
+    Beklenen   14.30
+    Yanıt      Şebekeye yeniden saat 14.30'da su verilmesi bekleniyor.
+    Kaynak     apartman.pdf s.1
+
+27  apartman  [BULDU]  Su deposu nerede olacak?
+    Beklenen   bahçe girişinde
+    Yanıt      Kesinti boyunca ortak kullanım için bahçe girişinde bir su deposu bulunacak.
+    Kaynak     apartman.pdf s.1
+
+28  apartman  [KAÇIRDI]  Bisikletleri hangi odaya koyacağız?
+    Beklenen   3 numaralı oda
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+29  apartman  [BULDU]  Apartman yöneticisinin adı ne?
+    Beklenen   Murat Sarp
+    Yanıt      Apartman yöneticisi Murat Sarp'tır.
+    Kaynak     apartman.pdf s.1
+
+30  apartman  [BULDU]  Otopark kumandasını nereden alayım?
+    Beklenen   güvenlik kulübesinden
+    Yanıt      Kapalı otoparkın kumandaları pazar günleri güvenlik kulübesinden alınabilir.
+    Kaynak     apartman.pdf s.1
+
+31  apartman  [DOĞRU RET]  Apartman yöneticisinin telefon numarası ne?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+32  apartman  [DOĞRU RET]  Su kesintisinin sebebi ne?
+    Beklenen   Ret
+    Yanıt      Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.
+
+33  kettle  [KAÇIRDI]  How much water can the kettle hold at most?
+    Beklenen   1.7 litres
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+34  kettle  [BULDU]  What's the minimum fill level?
+    Beklenen   0.4 litres
+    Yanıt      The minimum fill level is 0.4 litres.
+    Kaynak     kettle.pdf s.1
+
+35  kettle  [BULDU]  Which setting should I use for green tea?
+    Beklenen   80 °C
+    Yanıt      For green tea, select the 80 °C setting.
+    Kaynak     kettle.pdf s.1
+
+36  kettle  [BULDU]  How long will the water stay warm?
+    Beklenen   25 minutes
+    Yanıt      The kettle keeps water warm for 25 minutes before switching off.
+    Kaynak     kettle.pdf s.1
+
+37  kettle  [BULDU]  Red light flashing. What does that mean?
+    Beklenen   the kettle has run dry
+    Yanıt      A blinking red light means the kettle has run dry.
+    Kaynak     kettle.pdf s.1
+
+38  kettle  [KAÇIRDI]  What do I mix to descale the kettle?
+    Beklenen   equal parts water and white vinegar
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+39  kettle  [DOĞRU RET]  How many watts does the kettle use?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+40  kettle  [DOĞRU RET]  What setting do I need for black tea?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+41  geography  [BULDU]  What does evaporation turn liquid water into?
+    Beklenen   water vapour
+    Yanıt      Evaporation turns liquid water into water vapour.
+    Kaynak     geography.pdf s.1
+
+42  geography  [KAÇIRDI]  What happens during condensation?
+    Beklenen   cools and forms tiny droplets
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+43  geography  [BULDU]  Give me some examples of precipitation.
+    Beklenen   Rain, snow and hail
+    Yanıt      Rain, snow and hail are examples of precipitation.
+    Kaynak     geography.pdf s.1
+
+44  geography  [KAÇIRDI]  What's water flowing over land called?
+    Beklenen   runoff
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+45  geography  [BULDU]  How much rain did we get on Tuesday?
+    Beklenen   9 mm
+    Yanıt      The class collected 16 mm of rain on Monday and 9 mm on Tuesday.
+    Kaynak     geography.pdf s.1
+
+46  geography  [BULDU]  When's the weather chart due?
+    Beklenen   Friday afternoon
+    Yanıt      Hand in the weather chart by Friday afternoon.
+    Kaynak     geography.pdf s.1
+
+47  geography  [DOĞRU RET]  How much rain fell on Wednesday?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+48  geography  [DOĞRU RET]  Who put the rain gauge outside?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+49  bakery  [KAÇIRDI]  How many people does the smallest cake feed?
+    Beklenen   six people
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+50  bakery  [BULDU]  How much is the chocolate cake?
+    Beklenen   £29
+    Yanıt      The lemon cake costs £24 and the chocolate cake costs £29.
+    Kaynak     bakery.pdf s.1
+
+51  bakery  [BULDU]  Is there an extra charge for an edible photo?
+    Beklenen   £5
+    Yanıt      An edible photo adds £5 to the price.
+    Kaynak     bakery.pdf s.1
+
+52  bakery  [BULDU]  How far ahead do I need to order a custom cake?
+    Beklenen   48 hours
+    Yanıt      Place custom cake orders at least 48 hours in advance.
+    Kaynak     bakery.pdf s.1
+
+53  bakery  [BULDU]  Saturday pickup hours?
+    Beklenen   10 am to 4 pm
+    Yanıt      Order collection is available from 10 am to 4 pm on Saturdays.
+    Kaynak     bakery.pdf s.1
+
+54  bakery  [BULDU]  I've already paid. Where do I pick up my order?
+    Beklenen   side entrance on Willow Street
+    Yanıt      Pick up prepaid orders at the side entrance on Willow Street.
+    Kaynak     bakery.pdf s.1
+
+55  bakery  [DOĞRU RET]  How much is a vanilla cake?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+56  bakery  [DOĞRU RET]  How late can I collect my cake on Sunday?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+57  hostel  [BULDU]  What time can I check in?
+    Beklenen   3 pm
+    Yanıt      Check-in starts at 3 pm, and check-out is by 10 am.
+    Kaynak     hostel.pdf s.1
+
+58  hostel  [BULDU]  When do I need to check out?
+    Beklenen   10 am
+    Yanıt      Check-in starts at 3 pm, and check-out is by 10 am.
+    Kaynak     hostel.pdf s.1
+
+59  hostel  [BULDU]  Where do we have breakfast?
+    Beklenen   rooftop terrace
+    Yanıt      Breakfast is served on the rooftop terrace from 7 am until 9 am.
+    Kaynak     hostel.pdf s.1
+
+60  hostel  [BULDU]  What's the Wi-Fi network called?
+    Beklenen   HarbourGuest
+    Yanıt      The Wi-Fi network is called HarbourGuest.
+    Kaynak     hostel.pdf s.1
+
+61  hostel  [KAÇIRDI]  How late can I leave my bags for free?
+    Beklenen   6 pm
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+62  hostel  [BULDU]  How often does the airport shuttle run?
+    Beklenen   every 40 minutes
+    Yanıt      The airport shuttle departs from the east courtyard every 40 minutes.
+    Kaynak     hostel.pdf s.1
+
+63  hostel  [DOĞRU RET]  What's the actual Wi-Fi password?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+64  hostel  [DOĞRU RET]  How long is the shuttle ride to the airport?
+    Beklenen   Ret
+    Yanıt      I couldn't find enough information in the selected documents to answer this question.
+
+Sonuçlar • Aynı anda seçilen 8 belge, 64 soru, OCR hariç
+Doğru belgeden istenen bilgiyi bulma  41/48  (85.4%)
+Yanıtı bulunan sorularda ret  7/48  (14.6%)
+Yanıtı bulunmayan sorularda doğru ret  16/16  (100.0%)
+Doğru sayfada birebir bulunan alıntılar  41/41  (100.0%)
+Tamamı alıntılardan oluşan yanıtlar  41/41  (100.0%)

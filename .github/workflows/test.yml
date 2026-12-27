@@ -1,0 +1,38 @@
+name: İzlek tests
+
+"on":
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      TESSDATA_PREFIX: ${{ github.workspace }}/models
+      OMP_THREAD_LIMIT: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - name: Install OCR and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng tesseract-ocr-tur
+          python -m pip install -r requirements-dev.txt
+      - name: Require both OCR languages before running tests
+        run: |
+          tesseract --list-langs
+          python -c "from izlek.extract import ocr_ready; assert ocr_ready(), 'tur+eng unavailable'"
+      - name: Run unit and integration tests
+        run: python -m unittest discover -s tests -v
