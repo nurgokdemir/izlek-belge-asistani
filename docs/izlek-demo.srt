@@ -95,99 +95,109 @@ servis edilecek?
 ilgisiz bir sayfayı kaynak olarak göstermiyor.
 
 21
-00:02:02,123 --> 00:02:08,441
-Sırada bir fotoğraf var. Belge yükle düğmesinden Türkçe bir ekipman
-teslim fişi seçiyorum.
+00:02:02,123 --> 00:02:10,431
+Artı düğmesiyle teslim fişinin fotoğrafını ekliyorum. Yanlış dosyayı
+seçersem küçük resmin köşesindeki çarpıyla kaldırabilirim.
 
 22
-00:02:08,441 --> 00:02:16,616
-Bu kez metin, görseldeki harf ve rakamlar tanınarak çıkarılıyor.
-Belge adının altında okuma yöntemini görebilirsiniz.
+00:02:10,431 --> 00:02:17,341
+Önizlemeyi açıyorum. Okunan metin sekmesinde, fotoğraftan çıkarılan
+yazıyı kontrol edebilirim.
 
 23
-00:02:16,616 --> 00:02:21,223
+00:02:17,341 --> 00:02:21,948
 Birden çok dosya açıkken aramayı tek bir belgeyle
 sınırlandırabiliyorum.
 
 24
-00:02:21,223 --> 00:02:27,934
+00:02:21,948 --> 00:02:28,659
 Teslim fişini seçip seri numarasını soruyorum. Böylece etkinlik
 programı aramanın dışında kalıyor.
 
 25
-00:02:27,934 --> 00:02:32,967
+00:02:28,659 --> 00:02:33,692
 Seri numarasını içeren satır bulundu. Kaynağa gidip fotoğrafı açalım.
 
 26
-00:02:32,967 --> 00:02:40,972
+00:02:33,692 --> 00:02:41,697
 Buradaki harfleri ve rakamları yanıtla karşılaştırıyorum. Düşük
 çözünürlüklü fotoğraflarda bu kontrolü özellikle öneririm.
 
 27
-00:02:40,972 --> 00:02:45,573
+00:02:41,697 --> 00:02:46,299
 Şimdi bir İngilizce saha notu ile taranmış bir arşiv duyurusu
 ekliyorum.
 
 28
-00:02:45,573 --> 00:02:53,493
+00:02:46,299 --> 00:02:54,218
 İki dosya da yerel olarak okunuyor. Birinde doğrudan görsel,
 diğerinde metin katmanı olmayan bir belge kullandık.
 
 29
-00:02:53,493 --> 00:02:59,493
+00:02:54,218 --> 00:03:00,218
 Yalnızca saha notunu seçiyorum. Ekibin nerede buluşacağını bu kez
 İngilizce soruyorum.
 
 30
-00:02:59,493 --> 00:03:06,351
+00:03:00,218 --> 00:03:07,076
 Buluşma noktası yedinci iskelenin kuzey kapısı. Kaynağa tıklayınca
 ilgili satırı İngilizce görüyoruz.
 
 31
-00:03:06,351 --> 00:03:11,763
+00:03:07,076 --> 00:03:12,488
 Şimdi taranmış arşiv duyurusunu seçiyorum. Bu belgeye göre giriş kodu
 nedir?
 
 32
-00:03:11,763 --> 00:03:18,611
+00:03:12,488 --> 00:03:19,336
 İzlek dört basamaklı kodu okuyor. Kaynak düğmesiyle kodun geçtiği
 satıra doğrudan ulaşabiliyorum.
 
 33
-00:03:18,611 --> 00:03:22,782
+00:03:19,336 --> 00:03:23,507
 Aynı soruyu yalnızca etkinlik programına yöneltirsem ne olur?
 
 34
-00:03:22,782 --> 00:03:30,701
+00:03:23,507 --> 00:03:31,427
 Önceki yanıtta kodu görmüş olsak bile seçili belgede buna dair bilgi
 yok. Sistem bu nedenle soruyu yanıtsız bırakıyor.
 
 35
-00:03:30,701 --> 00:03:37,692
+00:03:31,427 --> 00:03:38,417
 Üstteki indirme düğmesiyle sorularımı, yanıtlarımı ve kaynak
 satırlarını bir metin dosyası olarak saklayabilirim.
 
 36
-00:03:37,692 --> 00:03:43,573
+00:03:38,417 --> 00:03:44,299
 Yeni sohbet seçeneği ise konuşmayı temizler. Belgelerim çalışma
 alanında kalır.
 
 37
-00:03:43,573 --> 00:03:50,133
-Belgeler ve sorular bir dış servise gönderilmez. Metin tanıma ve
-arama bu bilgisayarda çalışır.
+00:03:44,299 --> 00:03:51,635
+Yalnız belge modunda okuma ve arama bu bilgisayarda yapılır. Bir
+saattir kullanılmayan belgeler bellekten silinir.
 
 38
-00:03:50,133 --> 00:03:57,460
-Bir saat işlem yapılmadığında belgeler bellekten kaldırılır.
-İsterseniz bu süreyi beklemeden de silebilirsiniz.
+00:03:51,635 --> 00:03:58,123
+Genel bilgi modunda model kendi bilgisini de kullanır. Bu açıklamalar
+belgenizle doğrulanmaz.
 
 39
-00:03:57,460 --> 00:04:02,431
+00:03:58,123 --> 00:04:03,768
+Web modunda, mesela optik karakter tanımanın ne olduğunu internette
+araştırabiliriz.
+
+40
+00:04:03,768 --> 00:04:11,820
+Önce arama ifadesini kontrol ediyoruz. Yalnızca onayladığımız ifade
+arama hizmetine gider. Bu kez vazgeçelim.
+
+41
+00:04:11,820 --> 00:04:16,791
 Tüm belgeleri sil seçeneğiyle bu oturumdaki dosyaları ve sohbeti
 temizliyorum.
 
-40
-00:04:02,431 --> 00:04:11,194
+42
+00:04:16,791 --> 00:04:25,555
 Siz de kendi belgenizi yükleyerek başlayabilirsiniz. Sorunuzu sorun,
 yanıtı okuyun ve kaynağında kontrol edin.

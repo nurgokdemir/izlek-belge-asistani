@@ -1,0 +1,3 @@
+OK strict default, opt-in general mode, no upload, local history
+OK web consent per question, cancel, edit, separate history and reference link
+OK compact controls with two documents, scope, general retry, no external requests

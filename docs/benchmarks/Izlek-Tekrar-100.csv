@@ -1,0 +1,1282 @@
+﻿Belge;Biçim;Kategori;Belge dili;Soru dili;Dil eşleşmesi;Alan;Soru;Beklenen;Uygulama yanıtı;Sonuç;Başarı (1/0);Hedef metinde;Hedef yanıtta;Hedef alıntıda;Alıntı sayfayla aynı;Kaynak alıntısı;Metin yöntemi;Okunan metin;Özgün metin;Yanıt ms;Yükleme ms;Qwen yanıtı alındı;Soru başlangıcı (UTC);Dosya SHA-256
+D008.png;PNG;Kütüphane;TR;EN;Farklı;Okur;Who borrowed the book?;Bahar;Bahar;Doğru yanıt;1;Evet;Evet;Evet;Evet;Kitabı alan Bahar;ocr;"| Ödünç kitap formu
+Kitabı alan Bahar
+Kayıt kodu KT-3007
+Kitabın sayfa sayısı 439
+Son iade tarihi 19.07.2027
+Kitap danışmaya teslim edilmelidir.";"Ödünç kitap formu
+Kitabı alan Bahar
+Kayıt kodu KT-3007
+Kitabın sayfa sayısı 439
+Son iade tarihi 19.07.2027
+Kitap danışmaya teslim edilmelidir.";1427;912;Evet;2026-12-27T20:08:58.397+00:00;ac6815f174b5ef2ed1447306d74a2fd2f037b5ad5d8aa760557e8a08b1528677
+D008.png;PNG;Kütüphane;TR;TR;Aynı;Okur;Kitabı kim ödünç aldı?;Bahar;Ödünç kitabını alan Bahar aldı.;Doğru yanıt;1;Evet;Evet;Evet;Evet;Kitabı alan Bahar;ocr;"| Ödünç kitap formu
+Kitabı alan Bahar
+Kayıt kodu KT-3007
+Kitabın sayfa sayısı 439
+Son iade tarihi 19.07.2027
+Kitap danışmaya teslim edilmelidir.";"Ödünç kitap formu
+Kitabı alan Bahar
+Kayıt kodu KT-3007
+Kitabın sayfa sayısı 439
+Son iade tarihi 19.07.2027
+Kitap danışmaya teslim edilmelidir.";5620;912;Evet;2026-12-27T20:08:52.773+00:00;ac6815f174b5ef2ed1447306d74a2fd2f037b5ad5d8aa760557e8a08b1528677
+D021.jpg;JPG;Etkinlik;TR;EN;Farklı;Koordinatör;Who coordinates the event?;Erdem;I couldn't find enough information in the selected documents to answer this question.;Gereksiz ret;0;Evet;Hayır;Hayır;;;ocr;"Etkinlik şehri Antalya
+Toplantı 08:25 saatinde başlar.
+Kayıt kodu SL-3020
+Salon kapasitesi 421 kisidir.
+Koordinatér Erdem
+Katılım için ön kayıt gereklidir.";"Tasarım buluşması
+Etkinlik şehri Antalya
+Toplantı 08:25 saatinde başlar.
+Kayıt kodu SL-3020
+Salon kapasitesi 421 kişidir.
+Koordinatör Erdem
+Katılım için ön kayıt gereklidir.";8600;1361;Evet;2026-12-27T20:05:35.487+00:00;1e99d62203e3b5910b8373c424542e1b79f2310c0028e0b4deddc57b301283be
+D021.jpg;JPG;Etkinlik;TR;TR;Aynı;Koordinatör;Etkinliğin koordinatörü kim?;Erdem;Katılım için ön kayıt gereklidir. Koordinatör Erdem;Doğru yanıt;1;Evet;Evet;Evet;Evet;"Katılım için ön kayıt gereklidir.
+Koordinatér Erdem";ocr;"Etkinlik şehri Antalya
+Toplantı 08:25 saatinde başlar.
+Kayıt kodu SL-3020
+Salon kapasitesi 421 kisidir.
+Koordinatér Erdem
+Katılım için ön kayıt gereklidir.";"Tasarım buluşması
+Etkinlik şehri Antalya
+Toplantı 08:25 saatinde başlar.
+Kayıt kodu SL-3020
+Salon kapasitesi 421 kişidir.
+Koordinatör Erdem
+Katılım için ön kayıt gereklidir.";9490;1361;Evet;2026-12-27T20:05:25.994+00:00;1e99d62203e3b5910b8373c424542e1b79f2310c0028e0b4deddc57b301283be
+D035.png;PNG;Üniversite;EN;EN;Aynı;Tarih;What is the exam date?;13.04.2027;13.04.2027;Doğru yanıt;1;Evet;Evet;Evet;Evet;Exam date 13.04.2027;ocr;"| Statistics exam
+Exam date 13.04.2027
+Start time 10:35
+Exam duration 138 minutes
+Record code DR-3034
+Invigilator Özge
+Student ID reguired.";"Statistics exam
+Exam date 13.04.2027
+Start time 10:35
+Exam duration 138 minutes
+Record code DR-3034
+Invigilator Özge
+Student ID required.";3215;958;Evet;2026-12-27T20:08:45.308+00:00;22e174dd443ac55fb87c99c0c9cb68a6a01f8e670fbb384f43b4b3a5e19d3a41
+D035.png;PNG;Üniversite;EN;TR;Farklı;Tarih;Sınav hangi tarihte?;13.04.2027;13.04.2027;Doğru yanıt;1;Evet;Evet;Evet;Evet;Exam date 13.04.2027;ocr;"| Statistics exam
+Exam date 13.04.2027
+Start time 10:35
+Exam duration 138 minutes
+Record code DR-3034
+Invigilator Özge
+Student ID reguired.";"Statistics exam
+Exam date 13.04.2027
+Start time 10:35
+Exam duration 138 minutes
+Record code DR-3034
+Invigilator Özge
+Student ID required.";3277;958;Evet;2026-12-27T20:08:48.528+00:00;22e174dd443ac55fb87c99c0c9cb68a6a01f8e670fbb384f43b4b3a5e19d3a41
+D049.pdf;Metin PDF;Bakım;TR;EN;Farklı;İşçilik;How much was charged for labour?;479;479 TL;Doğru yanıt;1;Evet;Evet;Evet;Evet;İşçilik bedeli 479 TL;text;"Bisiklet bakım raporu
+Teknisyen Cem
+İşçilik bedeli 479 TL
+Yedek parça bedeli 132 TL
+Teslim saati 13:45
+Kayıt kodu BK-3048
+Frenler kontrol edildi.";"Bisiklet bakım raporu
+Teknisyen Cem
+İşçilik bedeli 479 TL
+Yedek parça bedeli 132 TL
+Teslim saati 13:45
+Kayıt kodu BK-3048
+Frenler kontrol edildi.";9524;572;Evet;2026-12-27T20:03:24.280+00:00;49a5fa8b8e2f46b076c3529d6e4531de727c934e781d97d98563d351d12637f5
+D049.pdf;Metin PDF;Bakım;TR;TR;Aynı;İşçilik;İşçilik için kaç TL alındı?;479;479 TL;Doğru yanıt;1;Evet;Evet;Evet;Evet;İşçilik bedeli 479 TL;text;"Bisiklet bakım raporu
+Teknisyen Cem
+İşçilik bedeli 479 TL
+Yedek parça bedeli 132 TL
+Teslim saati 13:45
+Kayıt kodu BK-3048
+Frenler kontrol edildi.";"Bisiklet bakım raporu
+Teknisyen Cem
+İşçilik bedeli 479 TL
+Yedek parça bedeli 132 TL
+Teslim saati 13:45
+Kayıt kodu BK-3048
+Frenler kontrol edildi.";9531;572;Evet;2026-12-27T20:03:33.808+00:00;49a5fa8b8e2f46b076c3529d6e4531de727c934e781d97d98563d351d12637f5
+D055.pdf;Metin PDF;Üniversite;EN;EN;Aynı;Tarih;What is the exam date?;18.11.2029;18.11.2029;Doğru yanıt;1;Evet;Evet;Evet;Evet;Exam date 18.11.2029;text;"Statistics exam
+Exam date 18.11.2029
+Start time 11:55
+Exam duration 158 minutes
+Invigilator Bahar
+Student ID required.
+Record code DR-3054";"Statistics exam
+Exam date 18.11.2029
+Start time 11:55
+Exam duration 158 minutes
+Invigilator Bahar
+Student ID required.
+Record code DR-3054";1896;182;Evet;2026-12-27T20:10:45.424+00:00;2ddde7bf8f67ec0b5bc911085535f3916645e625617f9c24975df7b166de3237
+D055.pdf;Metin PDF;Üniversite;EN;TR;Farklı;Tarih;Sınav hangi tarihte?;18.11.2029;18.11.2029;Doğru yanıt;1;Evet;Evet;Evet;Evet;Exam date 18.11.2029;text;"Statistics exam
+Exam date 18.11.2029
+Start time 11:55
+Exam duration 158 minutes
+Invigilator Bahar
+Student ID required.
+Record code DR-3054";"Statistics exam
+Exam date 18.11.2029
+Start time 11:55
+Exam duration 158 minutes
+Invigilator Bahar
+Student ID required.
+Record code DR-3054";2697;182;Evet;2026-12-27T20:10:42.725+00:00;2ddde7bf8f67ec0b5bc911085535f3916645e625617f9c24975df7b166de3237
+D072.pdf;Taranmış PDF;Satış fişi;EN;EN;Aynı;Tarih;What was the date of sale?;23.10.2028;23.10.2028;Doğru yanıt;1;Evet;Evet;Evet;Evet;Sale date 23.10.2028;ocr;"Stationery receipt
+Branch Trabzon
+Record code FS-3071
+Sale date 23.10.2028
+Notebook set 418 TL
+Pencil case 161 TL
+Paid by debit card.";"Stationery receipt
+Branch Trabzon
+Record code FS-3071
+Sale date 23.10.2028
+Notebook set   418 TL
+Pencil case   161 TL
+Paid by debit card.";2605;532;Evet;2026-12-27T20:10:47.919+00:00;5424137192380eda39b648161d8affe8b2f682a6cbdd3f1c7b3aa40bbf621329
+D072.pdf;Taranmış PDF;Satış fişi;EN;TR;Farklı;Tarih;Satış tarihi nedir?;23.10.2028;23.10.2028;Doğru yanıt;1;Evet;Evet;Evet;Evet;Sale date 23.10.2028;ocr;"Stationery receipt
+Branch Trabzon
+Record code FS-3071
+Sale date 23.10.2028
+Notebook set 418 TL
+Pencil case 161 TL
+Paid by debit card.";"Stationery receipt
+Branch Trabzon
+Record code FS-3071
+Sale date 23.10.2028
+Notebook set   418 TL
+Pencil case   161 TL
+Paid by debit card.";2665;532;Evet;2026-12-27T20:10:50.528+00:00;5424137192380eda39b648161d8affe8b2f682a6cbdd3f1c7b3aa40bbf621329
+D087.pdf;Metin PDF;Konaklama;TR;EN;Farklı;Belgede yok;What is the check-out date?;Bilgi yok;I couldn't find enough information in the selected documents to answer this question.;Doğru ret;1;;;;;;text;"Otel rezervasyonu
+Otelin bulunduğu şehir Ankara
+Giriş tarihi 21.09.2029
+Kayıt kodu RV-3086
+Oda numarası 161
+Misafir Bahar
+Kahvaltı fiyata dahildir.";"Otel rezervasyonu
+Otelin bulunduğu şehir Ankara
+Giriş tarihi 21.09.2029
+Kayıt kodu RV-3086
+Oda numarası 161
+Misafir Bahar
+Kahvaltı fiyata dahildir.";8331;623;Evet;2026-12-27T20:08:19.659+00:00;7649af06e010ad1a538bc326671c693a32924593eb2caae0716748cfbe67ffbc
+D087.pdf;Metin PDF;Konaklama;TR;TR;Aynı;Belgede yok;Çıkış tarihi nedir?;Bilgi yok;Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.;Doğru ret;1;;;;;;text;"Otel rezervasyonu
+Otelin bulunduğu şehir Ankara
+Giriş tarihi 21.09.2029
+Kayıt kodu RV-3086
+Oda numarası 161
+Misafir Bahar
+Kahvaltı fiyata dahildir.";"Otel rezervasyonu
+Otelin bulunduğu şehir Ankara
+Giriş tarihi 21.09.2029
+Kayıt kodu RV-3086
+Oda numarası 161
+Misafir Bahar
+Kahvaltı fiyata dahildir.";9058;623;Evet;2026-12-27T20:08:27.996+00:00;7649af06e010ad1a538bc326671c693a32924593eb2caae0716748cfbe67ffbc
+D122.png;PNG;Satış fişi;TR;EN;Farklı;Kalem kutusu;What was the price of the pencil case?;173;173 TL;Doğru yanıt;1;Evet;Evet;Evet;Evet;Kalem kutusu 173 TL;ocr;"Kırtasiye satış fişi
+Kayıt kodu FS-3121
+Şube Konya
+Satış tarihi 22.10.2027
+Defter seti 494 TL
+Kalem kutusu 173 TL
+Ödeme banka kartıyla yapıldı.";"Kırtasiye satış fişi
+Kayıt kodu FS-3121
+Şube Konya
+Satış tarihi 22.10.2027
+Defter seti   494 TL
+Kalem kutusu   173 TL
+Ödeme banka kartıyla yapıldı.";8923;1440;Evet;2026-12-27T20:06:06.769+00:00;27847dfe7fcad630925e440be8ce2c1e93834a02276454a5db32f217093b7cac
+D122.png;PNG;Satış fişi;TR;TR;Aynı;Kalem kutusu;Kalem kutusunun fiyatı ne kadar?;173;173 TL;Doğru yanıt;1;Evet;Evet;Evet;Evet;Kalem kutusu 173 TL;ocr;"Kırtasiye satış fişi
+Kayıt kodu FS-3121
+Şube Konya
+Satış tarihi 22.10.2027
+Defter seti 494 TL
+Kalem kutusu 173 TL
+Ödeme banka kartıyla yapıldı.";"Kırtasiye satış fişi
+Kayıt kodu FS-3121
+Şube Konya
+Satış tarihi 22.10.2027
+Defter seti   494 TL
+Kalem kutusu   173 TL
+Ödeme banka kartıyla yapıldı.";14867;1440;Evet;2026-12-27T20:06:15.696+00:00;27847dfe7fcad630925e440be8ce2c1e93834a02276454a5db32f217093b7cac
+D123.pdf;Metin PDF;Ulaşım;TR;EN;Farklı;Saat;What time does the bus depart?;14:05;14:05;Doğru yanıt;1;Evet;Evet;Evet;Evet;Hareket saati 14:05;text;"Otobüs bileti
+Kayıt kodu TR-3122
+Kalkış şehri Kars
+Varış şehri Ankara
+Hareket saati 14:05
+Bilet ücreti 415 TL
+Peron bilgisi terminalde duyurulur.";"Otobüs bileti
+Kayıt kodu TR-3122
+Kalkış şehri Kars
+Varış şehri Ankara
+Hareket saati 14:05
+Bilet ücreti 415 TL
+Peron bilgisi terminalde duyurulur.";1699;253;Evet;2026-12-27T20:10:33.875+00:00;d2a14f51f80274272b84081220812c7378df4656e198ff2eeac25f8d07e78482
+D123.pdf;Metin PDF;Ulaşım;TR;TR;Aynı;Saat;Otobüs saat kaçta kalkıyor?;14:05;14:05;Doğru yanıt;1;Evet;Evet;Evet;Evet;Hareket saati 14:05;text;"Otobüs bileti
+Kayıt kodu TR-3122
+Kalkış şehri Kars
+Varış şehri Ankara
+Hareket saati 14:05
+Bilet ücreti 415 TL
+Peron bilgisi terminalde duyurulur.";"Otobüs bileti
+Kayıt kodu TR-3122
+Kalkış şehri Kars
+Varış şehri Ankara
+Hareket saati 14:05
+Bilet ücreti 415 TL
+Peron bilgisi terminalde duyurulur.";2247;253;Evet;2026-12-27T20:10:31.624+00:00;d2a14f51f80274272b84081220812c7378df4656e198ff2eeac25f8d07e78482
+D126.png;PNG;Saha gözlemi;TR;EN;Farklı;Martı;How many gulls were counted at the lake?;469;I couldn't find enough information in the selected documents to answer this question.;Gereksiz ret;0;Evet;Hayır;Hayır;;;ocr;"| Kuş gözlem notu
+Kayıt kodu GO-3125
+Gözlem ili Kayseri
+Gözlemci Çağla
+Gölde 469 martı sayıldı.
+Kıyıda 197 ördek görüldü.
+Hava açık ve sakindi.";"Kuş gözlem notu
+Kayıt kodu GO-3125
+Gözlem ili Kayseri
+Gözlemci Çağla
+Gölde 469 martı sayıldı.
+Kıyıda 197 ördek görüldü.
+Hava açık ve sakindi.";2481;795;Evet;2026-12-27T20:12:05.732+00:00;fc29e7e43cf8143f0a1a80dc20989b2fb2683f54290cf873d734402a8ebcfc5b
+D126.png;PNG;Saha gözlemi;TR;TR;Aynı;Martı;Gölde kaç martı sayıldı?;469;469 martı sayıldı.;Doğru yanıt;1;Evet;Evet;Evet;Evet;Gölde 469 martı sayıldı.;ocr;"| Kuş gözlem notu
+Kayıt kodu GO-3125
+Gözlem ili Kayseri
+Gözlemci Çağla
+Gölde 469 martı sayıldı.
+Kıyıda 197 ördek görüldü.
+Hava açık ve sakindi.";"Kuş gözlem notu
+Kayıt kodu GO-3125
+Gözlem ili Kayseri
+Gözlemci Çağla
+Gölde 469 martı sayıldı.
+Kıyıda 197 ördek görüldü.
+Hava açık ve sakindi.";3946;795;Evet;2026-12-27T20:12:01.783+00:00;fc29e7e43cf8143f0a1a80dc20989b2fb2683f54290cf873d734402a8ebcfc5b
+D141.png;PNG;Etkinlik;TR;EN;Farklı;Belgede yok;What is the ticket price?;Bilgi yok;I couldn't find enough information in the selected documents to answer this question.;Doğru ret;1;;;;;;ocr;"Tasarım buluşması
+Etkinlik şehri Ankara
+Toplantı 11:25 saatinde başlar.
+Kayıt kodu SL-3140
+Salon kapasitesi 487 kişidir.
+Koordinatör Çağla
+Katılım için ön kayıt gereklidir.";"Tasarım buluşması
+Etkinlik şehri Ankara
+Toplantı 11:25 saatinde başlar.
+Kayıt kodu SL-3140
+Salon kapasitesi 487 kişidir.
+Koordinatör Çağla
+Katılım için ön kayıt gereklidir.";7074;1405;Evet;2026-12-27T20:04:04.555+00:00;2cab63cd8a2521b2c25727515e7c8399f439e63676ba92ed3016b238ffd094a7
+D141.png;PNG;Etkinlik;TR;TR;Aynı;Belgede yok;Bilet fiyatı ne kadar?;Bilgi yok;Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.;Doğru ret;1;;;;;;ocr;"Tasarım buluşması
+Etkinlik şehri Ankara
+Toplantı 11:25 saatinde başlar.
+Kayıt kodu SL-3140
+Salon kapasitesi 487 kişidir.
+Koordinatör Çağla
+Katılım için ön kayıt gereklidir.";"Tasarım buluşması
+Etkinlik şehri Ankara
+Toplantı 11:25 saatinde başlar.
+Kayıt kodu SL-3140
+Salon kapasitesi 487 kişidir.
+Koordinatör Çağla
+Katılım için ön kayıt gereklidir.";9801;1405;Evet;2026-12-27T20:04:11.632+00:00;2cab63cd8a2521b2c25727515e7c8399f439e63676ba92ed3016b238ffd094a7
+D147.jpg;JPG;Konaklama;TR;EN;Farklı;Misafir;What is the guest's name?;Deniz;Deniz;Doğru yanıt;1;Evet;Evet;Evet;Evet;Misafir Deniz;ocr;"Otel rezervasyonu
+Otelin bulunduğu şehir Konya
+Giriş tarihi 09.06.2029
+Kayıt kodu RV-3146
+Oda numarası 143
+Misafir Deniz
+Kahvaltı fiyata dahildir.";"Otel rezervasyonu
+Otelin bulunduğu şehir Konya
+Giriş tarihi 09.06.2029
+Kayıt kodu RV-3146
+Oda numarası 143
+Misafir Deniz
+Kahvaltı fiyata dahildir.";1309;737;Evet;2026-12-27T20:09:38.846+00:00;8d860e880de33af7ae506f1beac0a2a99a9355aaa304149d6b19e8310fb415b1
+D147.jpg;JPG;Konaklama;TR;TR;Aynı;Misafir;Misafirin adı ne?;Deniz;Misafir Deniz;Doğru yanıt;1;Evet;Evet;Evet;Evet;Misafir Deniz;ocr;"Otel rezervasyonu
+Otelin bulunduğu şehir Konya
+Giriş tarihi 09.06.2029
+Kayıt kodu RV-3146
+Oda numarası 143
+Misafir Deniz
+Kahvaltı fiyata dahildir.";"Otel rezervasyonu
+Otelin bulunduğu şehir Konya
+Giriş tarihi 09.06.2029
+Kayıt kodu RV-3146
+Oda numarası 143
+Misafir Deniz
+Kahvaltı fiyata dahildir.";3206;737;Evet;2026-12-27T20:09:35.636+00:00;8d860e880de33af7ae506f1beac0a2a99a9355aaa304149d6b19e8310fb415b1
+D159.jpg;JPG;Bakım;EN;EN;Aynı;Teknisyen;Who serviced the bicycle?;İpek;Technician İpek;Doğru yanıt;1;Evet;Evet;Evet;Evet;Technician İpek;ocr;"| Bicycle service report
+Technician İpek
+Labour charge 491 TL
+Spare parts cost 126 TL
+Record code BK-3158
+Pickup time 11:35
+The brakes were inspected.";"Bicycle service report
+Technician İpek
+Labour charge 491 TL
+Spare parts cost 126 TL
+Record code BK-3158
+Pickup time 11:35
+The brakes were inspected.";2798;613;Evet;2026-12-27T20:10:20.569+00:00;43f077389af4940682f9bbedd1e360ddb6c643c0d81d35403569fcf1589ebc90
+D159.jpg;JPG;Bakım;EN;TR;Farklı;Teknisyen;Bakımı yapan teknisyen kim?;İpek;Teknisyen İpek;Doğru yanıt;1;Evet;Evet;Evet;Evet;Technician İpek;ocr;"| Bicycle service report
+Technician İpek
+Labour charge 491 TL
+Spare parts cost 126 TL
+Record code BK-3158
+Pickup time 11:35
+The brakes were inspected.";"Bicycle service report
+Technician İpek
+Labour charge 491 TL
+Spare parts cost 126 TL
+Record code BK-3158
+Pickup time 11:35
+The brakes were inspected.";2110;613;Evet;2026-12-27T20:10:23.370+00:00;43f077389af4940682f9bbedd1e360ddb6c643c0d81d35403569fcf1589ebc90
+D160.pdf;Metin PDF;Sergi;EN;EN;Aynı;Açılış;What is the opening date of the exhibition?;25.11.2027;25.11.2027;Doğru yanıt;1;Evet;Evet;Evet;Evet;Opening date 25.11.2027;text;"Photography exhibition
+Exhibition city Sivas
+Opening date 25.11.2027
+The collection contains 132 photographs.
+Record code SR-3159
+Curator Cem
+Free admission for visitors.";"Photography exhibition
+Exhibition city Sivas
+Opening date 25.11.2027
+The collection contains 132 photographs.
+Record code SR-3159
+Curator Cem
+Free admission for visitors.";2348;171;Evet;2026-12-27T20:11:25.506+00:00;1d5c8c77249331564fe6389b816d70bdf5859292ee2c7ae28c5fea253869612a
+D160.pdf;Metin PDF;Sergi;EN;TR;Farklı;Açılış;Serginin açılış tarihi nedir?;25.11.2027;25.11.2027;Doğru yanıt;1;Evet;Evet;Evet;Evet;Opening date 25.11.2027;text;"Photography exhibition
+Exhibition city Sivas
+Opening date 25.11.2027
+The collection contains 132 photographs.
+Record code SR-3159
+Curator Cem
+Free admission for visitors.";"Photography exhibition
+Exhibition city Sivas
+Opening date 25.11.2027
+The collection contains 132 photographs.
+Record code SR-3159
+Curator Cem
+Free admission for visitors.";3093;171;Evet;2026-12-27T20:11:22.409+00:00;1d5c8c77249331564fe6389b816d70bdf5859292ee2c7ae28c5fea253869612a
+D161.pdf;Taranmış PDF;Etkinlik;TR;EN;Farklı;Koordinatör;Who coordinates the event?;Özge;Özge;Doğru yanıt;1;Evet;Evet;Evet;Evet;Koordinatör Özge;ocr;"Tasarım buluşması
+Etkinlik şehri Antalya
+Toplantı 11:45 saatinde başlar.
+Salon kapasitesi 498 kişidir.
+Koordinatör Özge
+Kayıt kodu SL-3160
+Katılım için ön kayıt gereklidir.";"Tasarım buluşması
+Etkinlik şehri Antalya
+Toplantı 11:45 saatinde başlar.
+Salon kapasitesi 498 kişidir.
+Koordinatör Özge
+Kayıt kodu SL-3160
+Katılım için ön kayıt gereklidir.";1700;713;Evet;2026-12-27T20:10:40.788+00:00;33422354806254002b0851a9d5dbcaed32e945b9522c3c98ee54ab541aa19cc3
+D161.pdf;Taranmış PDF;Etkinlik;TR;TR;Aynı;Koordinatör;Etkinliğin koordinatörü kim?;Özge;Katılım için ön kayıt gereklidir. Koordinatör Özge;Doğru yanıt;1;Evet;Evet;Evet;Evet;"Katılım için ön kayıt gereklidir.
+Koordinatör Özge";ocr;"Tasarım buluşması
+Etkinlik şehri Antalya
+Toplantı 11:45 saatinde başlar.
+Salon kapasitesi 498 kişidir.
+Koordinatör Özge
+Kayıt kodu SL-3160
+Katılım için ön kayıt gereklidir.";"Tasarım buluşması
+Etkinlik şehri Antalya
+Toplantı 11:45 saatinde başlar.
+Salon kapasitesi 498 kişidir.
+Koordinatör Özge
+Kayıt kodu SL-3160
+Katılım için ön kayıt gereklidir.";4459;713;Evet;2026-12-27T20:10:36.326+00:00;33422354806254002b0851a9d5dbcaed32e945b9522c3c98ee54ab541aa19cc3
+D176.png;PNG;Saha gözlemi;EN;EN;Aynı;Ördek;How many ducks were seen on the shore?;128;428 ducks;Yanlış değer;0;Hayır;Hayır;Hayır;Evet;On the shore they saw 428 ducks.;ocr;"| Bird survey notes
+Survey province Trabzon
+Observer Büşra
+The team counted 448 gulls at the lake.
+On the shore they saw 428 ducks.
+The weather was clear and calm.
+Record code GO-3175";"Bird survey notes
+Survey province Trabzon
+Observer Büşra
+The team counted 448 gulls at the lake.
+On the shore they saw 128 ducks.
+The weather was clear and calm.
+Record code GO-3175";3109;709;Evet;2026-12-27T20:10:58.505+00:00;baf57b4b154843b53f11f05f97e0a857c3313aab091cd9325dd74461ce16e882
+D176.png;PNG;Saha gözlemi;EN;TR;Farklı;Ördek;Kıyıda görülen ördek sayısı kaç?;128;Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.;Gereksiz ret;0;Hayır;Hayır;Hayır;;;ocr;"| Bird survey notes
+Survey province Trabzon
+Observer Büşra
+The team counted 448 gulls at the lake.
+On the shore they saw 428 ducks.
+The weather was clear and calm.
+Record code GO-3175";"Bird survey notes
+Survey province Trabzon
+Observer Büşra
+The team counted 448 gulls at the lake.
+On the shore they saw 128 ducks.
+The weather was clear and calm.
+Record code GO-3175";2232;709;Evet;2026-12-27T20:11:01.618+00:00;baf57b4b154843b53f11f05f97e0a857c3313aab091cd9325dd74461ce16e882
+D196.pdf;Metin PDF;Saha gözlemi;EN;EN;Aynı;Ördek;How many ducks were seen on the shore?;149;149 ducks;Doğru yanıt;1;Evet;Evet;Evet;Evet;On the shore they saw 149 ducks.;text;"Bird survey notes
+Survey province Sivas
+Record code GO-3195
+Observer Melis
+The team counted 459 gulls at the lake.
+On the shore they saw 149 ducks.
+The weather was clear and calm.";"Bird survey notes
+Survey province Sivas
+Record code GO-3195
+Observer Melis
+The team counted 459 gulls at the lake.
+On the shore they saw 149 ducks.
+The weather was clear and calm.";11047;345;Evet;2026-12-27T20:07:30.738+00:00;53218cde1f815dd3b31c0c386259fad4bca050ccf54822e8426176d0c0297387
+D196.pdf;Metin PDF;Saha gözlemi;EN;TR;Farklı;Ördek;Kıyıda görülen ördek sayısı kaç?;149;Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.;Gereksiz ret;0;Evet;Hayır;Hayır;;;text;"Bird survey notes
+Survey province Sivas
+Record code GO-3195
+Observer Melis
+The team counted 459 gulls at the lake.
+On the shore they saw 149 ducks.
+The weather was clear and calm.";"Bird survey notes
+Survey province Sivas
+Record code GO-3195
+Observer Melis
+The team counted 459 gulls at the lake.
+On the shore they saw 149 ducks.
+The weather was clear and calm.";14183;345;Evet;2026-12-27T20:07:41.788+00:00;53218cde1f815dd3b31c0c386259fad4bca050ccf54822e8426176d0c0297387
+D202.png;PNG;Satış fişi;TR;EN;Farklı;Belgede yok;What is the cashier's name?;Bilgi yok;I couldn't find enough information in the selected documents to answer this question.;Doğru ret;1;;;;;;ocr;"Kırtasiye satış fişi
+Şube Ankara
+Satış tarihi 15.03.2029
+Kayıt kodu FS-3201
+Defter seti 441 TL
+Kalem kutusu 175 TL
+Ödeme banka kartıyla yapıldı.";"Kırtasiye satış fişi
+Şube Ankara
+Satış tarihi 15.03.2029
+Kayıt kodu FS-3201
+Defter seti   441 TL
+Kalem kutusu   175 TL
+Ödeme banka kartıyla yapıldı.";1798;681;Evet;2026-12-27T20:10:29.531+00:00;03b0c99ce4c0afed317dc5291b7347f088d5aaa11e51e8ba4540dff0ce94b4fc
+D202.png;PNG;Satış fişi;TR;TR;Aynı;Belgede yok;Kasiyerin adı nedir?;Bilgi yok;Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.;Doğru ret;1;;;;;;ocr;"Kırtasiye satış fişi
+Şube Ankara
+Satış tarihi 15.03.2029
+Kayıt kodu FS-3201
+Defter seti 441 TL
+Kalem kutusu 175 TL
+Ödeme banka kartıyla yapıldı.";"Kırtasiye satış fişi
+Şube Ankara
+Satış tarihi 15.03.2029
+Kayıt kodu FS-3201
+Defter seti   441 TL
+Kalem kutusu   175 TL
+Ödeme banka kartıyla yapıldı.";3322;681;Evet;2026-12-27T20:10:26.206+00:00;03b0c99ce4c0afed317dc5291b7347f088d5aaa11e51e8ba4540dff0ce94b4fc
+D204.jpg;JPG;Kargo;TR;EN;Farklı;Teslimat;Which city is the package going to?;Antalya;Antalya;Doğru yanıt;1;Evet;Evet;Evet;Evet;Teslimat şehri Antalya;ocr;"Gönderi kaydı
+Çıkış deposu Hatay
+Teslimat şehri Antalya
+Kayıt kodu KR-3203
+Alıcı Ömer
+Paket ağırlığı 477 gram
+İçerik kırılabilir.";"Gönderi kaydı
+Çıkış deposu Hatay
+Teslimat şehri Antalya
+Kayıt kodu KR-3203
+Alıcı Ömer
+Paket ağırlığı 477 gram
+İçerik kırılabilir.";2203;808;Evet;2026-12-27T20:09:40.978+00:00;d0c5589c99d4a08b2d96ea98289b4d67bfa4d5955351857783510198a1c84a9e
+D204.jpg;JPG;Kargo;TR;TR;Aynı;Teslimat;Paket hangi şehre gönderiliyor?;Antalya;Teslimat şehri Antalya;Doğru yanıt;1;Evet;Evet;Evet;Evet;Teslimat şehri Antalya;ocr;"Gönderi kaydı
+Çıkış deposu Hatay
+Teslimat şehri Antalya
+Kayıt kodu KR-3203
+Alıcı Ömer
+Paket ağırlığı 477 gram
+İçerik kırılabilir.";"Gönderi kaydı
+Çıkış deposu Hatay
+Teslimat şehri Antalya
+Kayıt kodu KR-3203
+Alıcı Ömer
+Paket ağırlığı 477 gram
+İçerik kırılabilir.";2122;808;Evet;2026-12-27T20:09:43.184+00:00;d0c5589c99d4a08b2d96ea98289b4d67bfa4d5955351857783510198a1c84a9e
+D207.pdf;Metin PDF;Konaklama;TR;EN;Farklı;Şehir;Which city is the hotel in?;Edirne;Edirne;Doğru yanıt;1;Evet;Evet;Evet;Evet;Otelin bulunduğu şehir Edirne;text;"Otel rezervasyonu
+Otelin bulunduğu şehir Edirne
+Giriş tarihi 24.03.2029
+Kayıt kodu RV-3206
+Oda numarası 125
+Misafir Cem
+Kahvaltı fiyata dahildir.";"Otel rezervasyonu
+Otelin bulunduğu şehir Edirne
+Giriş tarihi 24.03.2029
+Kayıt kodu RV-3206
+Oda numarası 125
+Misafir Cem
+Kahvaltı fiyata dahildir.";3494;287;Evet;2026-12-27T20:10:07.617+00:00;a003c53673aeb9de6e086cfc53f1ec2efb906163e9e6c9c54de60885cfcfccbd
+D207.pdf;Metin PDF;Konaklama;TR;TR;Aynı;Şehir;Otel hangi şehirde?;Edirne;Otel, Edirne'de bulunmaktadır.;Doğru yanıt;1;Evet;Evet;Evet;Evet;Otelin bulunduğu şehir Edirne;text;"Otel rezervasyonu
+Otelin bulunduğu şehir Edirne
+Giriş tarihi 24.03.2029
+Kayıt kodu RV-3206
+Oda numarası 125
+Misafir Cem
+Kahvaltı fiyata dahildir.";"Otel rezervasyonu
+Otelin bulunduğu şehir Edirne
+Giriş tarihi 24.03.2029
+Kayıt kodu RV-3206
+Oda numarası 125
+Misafir Cem
+Kahvaltı fiyata dahildir.";2854;287;Evet;2026-12-27T20:10:11.115+00:00;a003c53673aeb9de6e086cfc53f1ec2efb906163e9e6c9c54de60885cfcfccbd
+D209.pdf;Metin PDF;Bakım;TR;EN;Farklı;Belgede yok;How many months does the warranty last?;Bilgi yok;I couldn't find enough information in the selected documents to answer this question.;Doğru ret;1;;;;;;text;"Bisiklet bakım raporu
+Teknisyen Çağla
+İşçilik bedeli 470 TL
+Kayıt kodu BK-3208
+Yedek parça bedeli 137 TL
+Teslim saati 16:25
+Frenler kontrol edildi.";"Bisiklet bakım raporu
+Teknisyen Çağla
+İşçilik bedeli 470 TL
+Kayıt kodu BK-3208
+Yedek parça bedeli 137 TL
+Teslim saati 16:25
+Frenler kontrol edildi.";4131;355;Evet;2026-12-27T20:11:48.523+00:00;e3b1599dc0a332fb7ffdde9765875d2c90b70d27e47ccd42075a949627b8c3d9
+D209.pdf;Metin PDF;Bakım;TR;TR;Aynı;Belgede yok;Garanti kaç ay sürüyor?;Bilgi yok;Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.;Doğru ret;1;;;;;;text;"Bisiklet bakım raporu
+Teknisyen Çağla
+İşçilik bedeli 470 TL
+Kayıt kodu BK-3208
+Yedek parça bedeli 137 TL
+Teslim saati 16:25
+Frenler kontrol edildi.";"Bisiklet bakım raporu
+Teknisyen Çağla
+İşçilik bedeli 470 TL
+Kayıt kodu BK-3208
+Yedek parça bedeli 137 TL
+Teslim saati 16:25
+Frenler kontrol edildi.";2186;355;Evet;2026-12-27T20:11:52.658+00:00;e3b1599dc0a332fb7ffdde9765875d2c90b70d27e47ccd42075a949627b8c3d9
+D217.pdf;Metin PDF;Konaklama;EN;EN;Aynı;Oda;What room number was assigned to the guest?;176;176;Doğru yanıt;1;Evet;Evet;Evet;Evet;Room number 176;text;"Hotel reservation
+Hotel location Manisa
+Check-in date 13.01.2027
+Room number 176
+Record code RV-3216
+Guest Bahar
+Breakfast is included.";"Hotel reservation
+Hotel location Manisa
+Check-in date 13.01.2027
+Room number 176
+Record code RV-3216
+Guest Bahar
+Breakfast is included.";11638;345;Evet;2026-12-27T20:04:33.449+00:00;979c7eab9ade26bf0fad459073f4b7171b305715a77a58cdcf2e9c1e489047bf
+D217.pdf;Metin PDF;Konaklama;EN;TR;Farklı;Oda;Misafire hangi oda numarası verilmiş?;176;Room number 176;Doğru yanıt;1;Evet;Evet;Evet;Evet;Room number 176;text;"Hotel reservation
+Hotel location Manisa
+Check-in date 13.01.2027
+Room number 176
+Record code RV-3216
+Guest Bahar
+Breakfast is included.";"Hotel reservation
+Hotel location Manisa
+Check-in date 13.01.2027
+Room number 176
+Record code RV-3216
+Guest Bahar
+Breakfast is included.";11646;345;Evet;2026-12-27T20:04:21.800+00:00;979c7eab9ade26bf0fad459073f4b7171b305715a77a58cdcf2e9c1e489047bf
+D250.jpg;JPG;Sergi;TR;EN;Farklı;Belgede yok;How many days will the exhibition last?;Bilgi yok;I couldn't find enough information in the selected documents to answer this question.;Doğru ret;1;;;;;;ocr;"Fotoğraf sergisi
+Kayıt kodu SR-3249
+Sergi şehri Edirne
+Açılış tarihi 07.01.2027
+Koleksiyonda 185 fotoğraf var.
+Küratör Eren
+Ziyaretçiler için giriş ücretsizdir.";"Fotoğraf sergisi
+Kayıt kodu SR-3249
+Sergi şehri Edirne
+Açılış tarihi 07.01.2027
+Koleksiyonda 185 fotoğraf var.
+Küratör Eren
+Ziyaretçiler için giriş ücretsizdir.";9849;2243;Evet;2026-12-27T20:03:00.222+00:00;f20415bb7543d4174a847b99e2aec334adcef93fe75e7cc8e7d1cca3269beaf0
+D250.jpg;JPG;Sergi;TR;TR;Aynı;Belgede yok;Sergi kaç gün sürecek?;Bilgi yok;Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.;Doğru ret;1;;;;;;ocr;"Fotoğraf sergisi
+Kayıt kodu SR-3249
+Sergi şehri Edirne
+Açılış tarihi 07.01.2027
+Koleksiyonda 185 fotoğraf var.
+Küratör Eren
+Ziyaretçiler için giriş ücretsizdir.";"Fotoğraf sergisi
+Kayıt kodu SR-3249
+Sergi şehri Edirne
+Açılış tarihi 07.01.2027
+Koleksiyonda 185 fotoğraf var.
+Küratör Eren
+Ziyaretçiler için giriş ücretsizdir.";13613;2243;Evet;2026-12-27T20:03:10.076+00:00;f20415bb7543d4174a847b99e2aec334adcef93fe75e7cc8e7d1cca3269beaf0
+D255.pdf;Metin PDF;Üniversite;EN;EN;Aynı;Belgede yok;What is the passing grade?;Bilgi yok;I couldn't find enough information in the selected documents to answer this question.;Doğru ret;1;;;;;;text;"Statistics exam
+Exam date 14.10.2028
+Record code DR-3254
+Start time 15:15
+Exam duration 125 minutes
+Invigilator Büşra
+Student ID required.";"Statistics exam
+Exam date 14.10.2028
+Record code DR-3254
+Start time 15:15
+Exam duration 125 minutes
+Invigilator Büşra
+Student ID required.";1240;196;Evet;2026-12-27T20:09:59.665+00:00;ea88ac0c50fa1f0307413e41c943fb2e22920ba8f6f94410521b137851765efc
+D255.pdf;Metin PDF;Üniversite;EN;TR;Farklı;Belgede yok;Geçme notu kaç?;Bilgi yok;Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.;Doğru ret;1;;;;;;text;"Statistics exam
+Exam date 14.10.2028
+Record code DR-3254
+Start time 15:15
+Exam duration 125 minutes
+Invigilator Büşra
+Student ID required.";"Statistics exam
+Exam date 14.10.2028
+Record code DR-3254
+Start time 15:15
+Exam duration 125 minutes
+Invigilator Büşra
+Student ID required.";2699;196;Evet;2026-12-27T20:09:56.962+00:00;ea88ac0c50fa1f0307413e41c943fb2e22920ba8f6f94410521b137851765efc
+D260.png;PNG;Sergi;EN;EN;Aynı;Şehir;Which city hosts the exhibition?;Manisa;Manisa;Doğru yanıt;1;Evet;Evet;Evet;Evet;Exhibition city Manisa;ocr;"Photography exhibition
+Exhibition city Manisa
+Record code SR-3259
+Opening date 23.11.2028
+The collection contains 155 photographs.
+Curator Melis
+Free admission for visitors.";"Photography exhibition
+Exhibition city Manisa
+Record code SR-3259
+Opening date 23.11.2028
+The collection contains 155 photographs.
+Curator Melis
+Free admission for visitors.";1925;616;Evet;2026-12-27T20:09:25.862+00:00;55acf91fc4ff2b4f37328649d942e94608802d24e0bde6255ddc1a1091faed29
+D260.png;PNG;Sergi;EN;TR;Farklı;Şehir;Sergi hangi şehirde düzenleniyor?;Manisa;Manisa;Doğru yanıt;1;Evet;Evet;Evet;Evet;Exhibition city Manisa;ocr;"Photography exhibition
+Exhibition city Manisa
+Record code SR-3259
+Opening date 23.11.2028
+The collection contains 155 photographs.
+Curator Melis
+Free admission for visitors.";"Photography exhibition
+Exhibition city Manisa
+Record code SR-3259
+Opening date 23.11.2028
+The collection contains 155 photographs.
+Curator Melis
+Free admission for visitors.";2934;616;Evet;2026-12-27T20:09:22.925+00:00;55acf91fc4ff2b4f37328649d942e94608802d24e0bde6255ddc1a1091faed29
+D264.pdf;Taranmış PDF;Kargo;TR;EN;Farklı;Alıcı;What is the recipient's name?;Ömer;Ömer;Doğru yanıt;1;Evet;Evet;Evet;Evet;Alıcı Ömer;ocr;"Gönderi kaydı
+Çıkış deposu Kars
+Teslimat şehri Bolu
+Kayıt kodu KR-3263
+Alıcı Ömer
+Paket ağırlığı 413 gram
+İçerik kırılabilir.";"Gönderi kaydı
+Çıkış deposu Kars
+Teslimat şehri Bolu
+Kayıt kodu KR-3263
+Alıcı Ömer
+Paket ağırlığı 413 gram
+İçerik kırılabilir.";2058;1066;Evet;2026-12-27T20:08:42.276+00:00;c2c3db7db83e6de392f142c9324e3a7fdd852336e18aa682b53cdf2557b762d9
+D264.pdf;Taranmış PDF;Kargo;TR;TR;Aynı;Alıcı;Alıcının adı nedir?;Ömer;Ömer;Doğru yanıt;1;Evet;Evet;Evet;Evet;Alıcı Ömer;ocr;"Gönderi kaydı
+Çıkış deposu Kars
+Teslimat şehri Bolu
+Kayıt kodu KR-3263
+Alıcı Ömer
+Paket ağırlığı 413 gram
+İçerik kırılabilir.";"Gönderi kaydı
+Çıkış deposu Kars
+Teslimat şehri Bolu
+Kayıt kodu KR-3263
+Alıcı Ömer
+Paket ağırlığı 413 gram
+İçerik kırılabilir.";4097;1066;Evet;2026-12-27T20:08:38.175+00:00;c2c3db7db83e6de392f142c9324e3a7fdd852336e18aa682b53cdf2557b762d9
+D266.pdf;Taranmış PDF;Saha gözlemi;TR;EN;Farklı;İl;Which province was surveyed?;Kayseri;Gözlemili Kayseri;Doğru yanıt;1;Evet;Evet;Evet;Evet;Gözlem ili Kayseri;ocr;"Kuş gözlem notu
+Gözlem ili Kayseri
+Gözlemci İpek
+Kayıt kodu GO-3265
+Gölde 449 martı sayıldı.
+Kıyıda 181 ördek görüldü.
+Hava açık ve sakindi.";"Kuş gözlem notu
+Gözlem ili Kayseri
+Gözlemci İpek
+Kayıt kodu GO-3265
+Gölde 449 martı sayıldı.
+Kıyıda 181 ördek görüldü.
+Hava açık ve sakindi.";4061;633;Evet;2026-12-27T20:11:28.547+00:00;d827e0ec6fc96ce59250fbe395c57fb045c7e37deae051b3d002991e6a59d0d5
+D266.pdf;Taranmış PDF;Saha gözlemi;TR;TR;Aynı;İl;Gözlem hangi ilde yapıldı?;Kayseri;Gözlem yapıldı Kayseri'de.;Doğru yanıt;1;Evet;Evet;Evet;Evet;Gözlem ili Kayseri;ocr;"Kuş gözlem notu
+Gözlem ili Kayseri
+Gözlemci İpek
+Kayıt kodu GO-3265
+Gölde 449 martı sayıldı.
+Kıyıda 181 ördek görüldü.
+Hava açık ve sakindi.";"Kuş gözlem notu
+Gözlem ili Kayseri
+Gözlemci İpek
+Kayıt kodu GO-3265
+Gölde 449 martı sayıldı.
+Kıyıda 181 ördek görüldü.
+Hava açık ve sakindi.";3086;633;Evet;2026-12-27T20:11:32.613+00:00;d827e0ec6fc96ce59250fbe395c57fb045c7e37deae051b3d002991e6a59d0d5
+D271.png;PNG;Etkinlik;EN;EN;Aynı;Şehir;Which city hosts the event?;Manisa;Manisa;Doğru yanıt;1;Evet;Evet;Evet;Evet;Host city Manisa;ocr;"Design meetup
+Host city Manisa
+The meeting starts at 09:35.
+The hall seats 413 people.
+Record code SL-3270
+Coordinator Melis
+Advance registration is reguired.";"Design meetup
+Host city Manisa
+The meeting starts at 09:35.
+The hall seats 413 people.
+Record code SL-3270
+Coordinator Melis
+Advance registration is required.";1787;653;Evet;2026-12-27T20:09:49.454+00:00;05e0e2a9276a88e4debfff8df46ab342ca80271d0c12d84c092a0c0ea33155db
+D271.png;PNG;Etkinlik;EN;TR;Farklı;Şehir;Etkinlik hangi şehirde?;Manisa;Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.;Gereksiz ret;0;Evet;Hayır;Hayır;;;ocr;"Design meetup
+Host city Manisa
+The meeting starts at 09:35.
+The hall seats 413 people.
+Record code SL-3270
+Coordinator Melis
+Advance registration is reguired.";"Design meetup
+Host city Manisa
+The meeting starts at 09:35.
+The hall seats 413 people.
+Record code SL-3270
+Coordinator Melis
+Advance registration is required.";3444;653;Evet;2026-12-27T20:09:46.007+00:00;05e0e2a9276a88e4debfff8df46ab342ca80271d0c12d84c092a0c0ea33155db
+D273.jpg;JPG;Ulaşım;EN;EN;Aynı;Kalkış;Which city does the bus leave from?;Kars;Kars;Doğru yanıt;1;Evet;Evet;Evet;Evet;Departure city Kars;ocr;"| Bus ticket
+Departure city Kars
+Destination city Trabzon
+Departure time 12:35
+Record code TR-3272
+Ticket price 449 TL
+The platform is announced at the terminal.";"Bus ticket
+Departure city Kars
+Destination city Trabzon
+Departure time 12:35
+Record code TR-3272
+Ticket price 449 TL
+The platform is announced at the terminal.";2473;566;Evet;2026-12-27T20:11:10.737+00:00;84f029e7a4822e3bb9fa877ede615400c27ac6a6f03586fb7d911667e5a508d0
+D273.jpg;JPG;Ulaşım;EN;TR;Farklı;Kalkış;Otobüs hangi şehirden kalkıyor?;Kars;Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.;Gereksiz ret;0;Evet;Hayır;Hayır;;;ocr;"| Bus ticket
+Departure city Kars
+Destination city Trabzon
+Departure time 12:35
+Record code TR-3272
+Ticket price 449 TL
+The platform is announced at the terminal.";"Bus ticket
+Departure city Kars
+Destination city Trabzon
+Departure time 12:35
+Record code TR-3272
+Ticket price 449 TL
+The platform is announced at the terminal.";2811;566;Evet;2026-12-27T20:11:13.213+00:00;84f029e7a4822e3bb9fa877ede615400c27ac6a6f03586fb7d911667e5a508d0
+D274.pdf;Taranmış PDF;Kargo;EN;EN;Aynı;Teslimat;Which city is the package going to?;Bursa;Bursa;Doğru yanıt;1;Evet;Evet;Evet;Evet;Delivery city Bursa;ocr;"Shipment record
+Origin warehouse Aydın
+Delivery city Bursa
+Recipient Selin
+Record code KR-3273
+Package weight 467 grams
+Fragile contents.";"Shipment record
+Origin warehouse Aydın
+Delivery city Bursa
+Recipient Selin
+Record code KR-3273
+Package weight 467 grams
+Fragile contents.";3046;630;Evet;2026-12-27T20:11:04.539+00:00;4cd62549fbeee974b93f0978acf7589861b57e0fe6db10ec263754aceb776fa1
+D274.pdf;Taranmış PDF;Kargo;EN;TR;Farklı;Teslimat;Paket hangi şehre gönderiliyor?;Bursa;Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.;Gereksiz ret;0;Evet;Hayır;Hayır;;;ocr;"Shipment record
+Origin warehouse Aydın
+Delivery city Bursa
+Recipient Selin
+Record code KR-3273
+Package weight 467 grams
+Fragile contents.";"Shipment record
+Origin warehouse Aydın
+Delivery city Bursa
+Recipient Selin
+Record code KR-3273
+Package weight 467 grams
+Fragile contents.";2570;630;Evet;2026-12-27T20:11:07.588+00:00;4cd62549fbeee974b93f0978acf7589861b57e0fe6db10ec263754aceb776fa1
+D291.pdf;Metin PDF;Etkinlik;EN;EN;Aynı;Şehir;Which city hosts the event?;Trabzon;Trabzon;Doğru yanıt;1;Evet;Evet;Evet;Evet;Host city Trabzon;text;"Design meetup
+Host city Trabzon
+The meeting starts at 10:55.
+The hall seats 424 people.
+Coordinator Özge
+Advance registration is required.
+Record code SL-3290";"Design meetup
+Host city Trabzon
+The meeting starts at 10:55.
+The hall seats 424 people.
+Coordinator Özge
+Advance registration is required.
+Record code SL-3290";3098;193;Evet;2026-12-27T20:10:14.191+00:00;40c82350bf0eb6f70d21313bf9045738ecb2757d973e3cc3c3bfa267b6b2c860
+D291.pdf;Metin PDF;Etkinlik;EN;TR;Farklı;Şehir;Etkinlik hangi şehirde?;Trabzon;The meeting is in Trabzon.;Doğru yanıt;1;Evet;Evet;Evet;Evet;"Host city Trabzon
+The meeting starts at 10:55.";text;"Design meetup
+Host city Trabzon
+The meeting starts at 10:55.
+The hall seats 424 people.
+Coordinator Özge
+Advance registration is required.
+Record code SL-3290";"Design meetup
+Host city Trabzon
+The meeting starts at 10:55.
+The hall seats 424 people.
+Coordinator Özge
+Advance registration is required.
+Record code SL-3290";2627;193;Evet;2026-12-27T20:10:17.292+00:00;40c82350bf0eb6f70d21313bf9045738ecb2757d973e3cc3c3bfa267b6b2c860
+D325.pdf;Metin PDF;Üniversite;TR;EN;Farklı;Tarih;What is the exam date?;18.05.2029;18.05.2029;Doğru yanıt;1;Evet;Evet;Evet;Evet;Sınav tarihi 18.05.2029;text;"İstatistik sınavı
+Sınav tarihi 18.05.2029
+Başlangıç saati 12:25
+Kayıt kodu DR-3324
+Sınav süresi 157 dakika
+Gözetmen Selin
+Öğrenci kartı zorunludur.";"İstatistik sınavı
+Sınav tarihi 18.05.2029
+Başlangıç saati 12:25
+Kayıt kodu DR-3324
+Sınav süresi 157 dakika
+Gözetmen Selin
+Öğrenci kartı zorunludur.";10694;661;Evet;2026-12-27T20:07:56.699+00:00;24105d3412f5b7f6d6dbd146a74dfcda78bd60529c91a5ade9366006876d3dda
+D325.pdf;Metin PDF;Üniversite;TR;TR;Aynı;Tarih;Sınav hangi tarihte?;18.05.2029;18.05.2029;Doğru yanıt;1;Evet;Evet;Evet;Evet;Sınav tarihi 18.05.2029;text;"İstatistik sınavı
+Sınav tarihi 18.05.2029
+Başlangıç saati 12:25
+Kayıt kodu DR-3324
+Sınav süresi 157 dakika
+Gözetmen Selin
+Öğrenci kartı zorunludur.";"İstatistik sınavı
+Sınav tarihi 18.05.2029
+Başlangıç saati 12:25
+Kayıt kodu DR-3324
+Sınav süresi 157 dakika
+Gözetmen Selin
+Öğrenci kartı zorunludur.";11590;661;Evet;2026-12-27T20:08:07.397+00:00;24105d3412f5b7f6d6dbd146a74dfcda78bd60529c91a5ade9366006876d3dda
+D332.png;PNG;Satış fişi;EN;EN;Aynı;Kalem kutusu;What was the price of the pencil case?;190;I couldn't find enough information in the selected documents to answer this question.;Gereksiz ret;0;Evet;Hayır;Hayır;;;ocr;"Stationery receipt
+Branch Manisa
+Sale date 07.07.2027
+Notebook set 464 TL
+Record code FS-3331
+Pencil case 190 a 1,
+Paid by debit card.";"Stationery receipt
+Branch Manisa
+Sale date 07.07.2027
+Notebook set   464 TL
+Record code FS-3331
+Pencil case   190 TL
+Paid by debit card.";3107;892;Evet;2026-12-27T20:09:05.373+00:00;2432347585b36298c4ad0592b292571bd0c01357193a1a69e03e23444856988e
+D332.png;PNG;Satış fişi;EN;TR;Farklı;Kalem kutusu;Kalem kutusunun fiyatı ne kadar?;190;Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.;Gereksiz ret;0;Evet;Hayır;Hayır;;;ocr;"Stationery receipt
+Branch Manisa
+Sale date 07.07.2027
+Notebook set 464 TL
+Record code FS-3331
+Pencil case 190 a 1,
+Paid by debit card.";"Stationery receipt
+Branch Manisa
+Sale date 07.07.2027
+Notebook set   464 TL
+Record code FS-3331
+Pencil case   190 TL
+Paid by debit card.";4610;892;Evet;2026-12-27T20:09:00.759+00:00;2432347585b36298c4ad0592b292571bd0c01357193a1a69e03e23444856988e
+D333.pdf;Metin PDF;Ulaşım;EN;EN;Aynı;Varış;What is the destination city?;Muğla;Muğla;Doğru yanıt;1;Evet;Evet;Evet;Evet;Destination city Muğla;text;"Bus ticket
+Departure city Artvin
+Destination city Muğla
+Departure time 14:35
+Record code TR-3332
+Ticket price 482 TL
+The platform is announced at the terminal.";"Bus ticket
+Departure city Artvin
+Destination city Muğla
+Departure time 14:35
+Record code TR-3332
+Ticket price 482 TL
+The platform is announced at the terminal.";3139;190;Evet;2026-12-27T20:09:28.006+00:00;0b7adae8ee2d5088f0cd97384305f3d51a07e8932b33dc9b2d2a6111a885ba63
+D333.pdf;Metin PDF;Ulaşım;EN;TR;Farklı;Varış;Otobüsün varış şehri neresi?;Muğla;Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.;Gereksiz ret;0;Evet;Hayır;Hayır;;;text;"Bus ticket
+Departure city Artvin
+Destination city Muğla
+Departure time 14:35
+Record code TR-3332
+Ticket price 482 TL
+The platform is announced at the terminal.";"Bus ticket
+Departure city Artvin
+Destination city Muğla
+Departure time 14:35
+Record code TR-3332
+Ticket price 482 TL
+The platform is announced at the terminal.";3715;190;Evet;2026-12-27T20:09:31.148+00:00;0b7adae8ee2d5088f0cd97384305f3d51a07e8932b33dc9b2d2a6111a885ba63
+D342.pdf;Metin PDF;Satış fişi;TR;EN;Farklı;Defter;How much was the notebook set in TL?;421;421 TL;Doğru yanıt;1;Evet;Evet;Evet;Evet;Defter seti 421 TL;text;"Kırtasiye satış fişi
+Şube Ankara
+Satış tarihi 23.05.2028
+Defter seti 421 TL
+Kalem kutusu 160 TL
+Kayıt kodu FS-3341
+Ödeme banka kartıyla yapıldı.";"Kırtasiye satış fişi
+Şube Ankara
+Satış tarihi 23.05.2028
+Defter seti   421 TL
+Kalem kutusu   160 TL
+Kayıt kodu FS-3341
+Ödeme banka kartıyla yapıldı.";7213;449;Evet;2026-12-27T20:04:57.454+00:00;19f14b7276e5d95122358fe564c7d868f2eda98bce23d504973c21fa120c9370
+D342.pdf;Metin PDF;Satış fişi;TR;TR;Aynı;Defter;Defter seti kaç TL?;421;421 TL;Doğru yanıt;1;Evet;Evet;Evet;Evet;Defter seti 421 TL;text;"Kırtasiye satış fişi
+Şube Ankara
+Satış tarihi 23.05.2028
+Defter seti 421 TL
+Kalem kutusu 160 TL
+Kayıt kodu FS-3341
+Ödeme banka kartıyla yapıldı.";"Kırtasiye satış fişi
+Şube Ankara
+Satış tarihi 23.05.2028
+Defter seti   421 TL
+Kalem kutusu   160 TL
+Kayıt kodu FS-3341
+Ödeme banka kartıyla yapıldı.";11893;449;Evet;2026-12-27T20:04:45.556+00:00;19f14b7276e5d95122358fe564c7d868f2eda98bce23d504973c21fa120c9370
+D343.png;PNG;Ulaşım;TR;EN;Farklı;Saat;What time does the bus depart?;10:45;10:45;Doğru yanıt;1;Evet;Evet;Evet;Evet;Hareket saati 10:45;ocr;"Otobüs bileti
+Kalkış şehri Artvin
+Varış şehri Bolu
+Hareket saati 10:45
+Bilet ücreti 439 TL
+Kayıt kodu TR-3342
+Peron bilgisi terminalde duyurulur.";"Otobüs bileti
+Kalkış şehri Artvin
+Varış şehri Bolu
+Hareket saati 10:45
+Bilet ücreti 439 TL
+Kayıt kodu TR-3342
+Peron bilgisi terminalde duyurulur.";1630;752;Evet;2026-12-27T20:10:56.150+00:00;2267b54074651ff9837e903d18827746a75288570e091406cbefa224e3e90ad5
+D343.png;PNG;Ulaşım;TR;TR;Aynı;Saat;Otobüs saat kaçta kalkıyor?;10:45;10:45;Doğru yanıt;1;Evet;Evet;Evet;Evet;Hareket saati 10:45;ocr;"Otobüs bileti
+Kalkış şehri Artvin
+Varış şehri Bolu
+Hareket saati 10:45
+Bilet ücreti 439 TL
+Kayıt kodu TR-3342
+Peron bilgisi terminalde duyurulur.";"Otobüs bileti
+Kalkış şehri Artvin
+Varış şehri Bolu
+Hareket saati 10:45
+Bilet ücreti 439 TL
+Kayıt kodu TR-3342
+Peron bilgisi terminalde duyurulur.";2185;752;Evet;2026-12-27T20:10:53.962+00:00;2267b54074651ff9837e903d18827746a75288570e091406cbefa224e3e90ad5
+D384.pdf;Metin PDF;Kargo;TR;EN;Farklı;Belgede yok;How much is the shipping fee in TL?;Bilgi yok;I couldn't find enough information in the selected documents to answer this question.;Doğru ret;1;;;;;;text;"Gönderi kaydı
+Çıkış deposu Van
+Teslimat şehri Konya
+Kayıt kodu KR-3383
+Alıcı Deniz
+Paket ağırlığı 479 gram
+İçerik kırılabilir.";"Gönderi kaydı
+Çıkış deposu Van
+Teslimat şehri Konya
+Kayıt kodu KR-3383
+Alıcı Deniz
+Paket ağırlığı 479 gram
+İçerik kırılabilir.";2308;275;Evet;2026-12-27T20:11:45.819+00:00;36ce8e4cd34ebc75f72b1abf202bcb446adea00f2097c19de3b86ec6d77fcd5f
+D384.pdf;Metin PDF;Kargo;TR;TR;Aynı;Belgede yok;Kargo ücreti kaç TL?;Bilgi yok;Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.;Doğru ret;1;;;;;;text;"Gönderi kaydı
+Çıkış deposu Van
+Teslimat şehri Konya
+Kayıt kodu KR-3383
+Alıcı Deniz
+Paket ağırlığı 479 gram
+İçerik kırılabilir.";"Gönderi kaydı
+Çıkış deposu Van
+Teslimat şehri Konya
+Kayıt kodu KR-3383
+Alıcı Deniz
+Paket ağırlığı 479 gram
+İçerik kırılabilir.";2759;275;Evet;2026-12-27T20:11:43.056+00:00;36ce8e4cd34ebc75f72b1abf202bcb446adea00f2097c19de3b86ec6d77fcd5f
+D413.pdf;Metin PDF;Ulaşım;EN;EN;Aynı;Belgede yok;How many hours does the journey take?;Bilgi yok;I couldn't find enough information in the selected documents to answer this question.;Doğru ret;1;;;;;;text;"Bus ticket
+Departure city Van
+Destination city Trabzon
+Departure time 16:55
+Ticket price 429 TL
+The platform is announced at the terminal.
+Record code TR-3412";"Bus ticket
+Departure city Van
+Destination city Trabzon
+Departure time 16:55
+Ticket price 429 TL
+The platform is announced at the terminal.
+Record code TR-3412";3777;192;Evet;2026-12-27T20:09:08.737+00:00;56e075b068a5287bd579930177e8da65e285b790a266e49f3b1cb617cf4890ba
+D413.pdf;Metin PDF;Ulaşım;EN;TR;Farklı;Belgede yok;Yolculuk kaç saat sürüyor?;Bilgi yok;Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.;Doğru ret;1;;;;;;text;"Bus ticket
+Departure city Van
+Destination city Trabzon
+Departure time 16:55
+Ticket price 429 TL
+The platform is announced at the terminal.
+Record code TR-3412";"Bus ticket
+Departure city Van
+Destination city Trabzon
+Departure time 16:55
+Ticket price 429 TL
+The platform is announced at the terminal.
+Record code TR-3412";2921;192;Evet;2026-12-27T20:09:12.517+00:00;56e075b068a5287bd579930177e8da65e285b790a266e49f3b1cb617cf4890ba
+D418.jpg;JPG;Kütüphane;EN;EN;Aynı;İade;What is the return deadline?;27.03.2029;27.03.2029;Doğru yanıt;1;Evet;Evet;Evet;Evet;Return deadline 27.03.2029;ocr;"Library loan form
+Borrower Melis
+Book length 422 pages
+Record code KT-3417
+Return deadline 27.03.2029
+Return the book to the front desk.";"Library loan form
+Borrower Melis
+Book length 422 pages
+Record code KT-3417
+Return deadline 27.03.2029
+Return the book to the front desk.";9314;1573;Evet;2026-12-27T20:07:21.057+00:00;7fe63fe688ddb854dd6f74fec196943dd4a1d528136bf1ff68fcc697714e7cf0
+D418.jpg;JPG;Kütüphane;EN;TR;Farklı;İade;Son iade tarihi nedir?;27.03.2029;27.03.2029;Doğru yanıt;1;Evet;Evet;Evet;Evet;Return deadline 27.03.2029;ocr;"Library loan form
+Borrower Melis
+Book length 422 pages
+Record code KT-3417
+Return deadline 27.03.2029
+Return the book to the front desk.";"Library loan form
+Borrower Melis
+Book length 422 pages
+Record code KT-3417
+Return deadline 27.03.2029
+Return the book to the front desk.";8250;1573;Evet;2026-12-27T20:07:12.804+00:00;7fe63fe688ddb854dd6f74fec196943dd4a1d528136bf1ff68fcc697714e7cf0
+D425.jpg;JPG;Üniversite;TR;EN;Farklı;Süre;How many minutes does the exam last?;181;181;Doğru yanıt;1;Evet;Evet;Evet;Evet;Sınav süresi 181 dakika;ocr;"| İstatistik sınavı
+Kayıt kodu DR-3424
+Sınav tarihi 16.05.2027
+Başlangıç saati 15:05
+Sınav süresi 181 dakika
+Gözetmen Ece
+Öğrenci kartı zorunludur.";"İstatistik sınavı
+Kayıt kodu DR-3424
+Sınav tarihi 16.05.2027
+Başlangıç saati 15:05
+Sınav süresi 181 dakika
+Gözetmen Ece
+Öğrenci kartı zorunludur.";9951;1510;Evet;2026-12-27T20:05:55.332+00:00;c83e772f48e37dada3ac73413053e56a7e8a42e856bab5e4e5873359ef239a1d
+D425.jpg;JPG;Üniversite;TR;TR;Aynı;Süre;Sınav kaç dakika sürecek?;181;181 dakika;Doğru yanıt;1;Evet;Evet;Evet;Evet;Sınav süresi 181 dakika;ocr;"| İstatistik sınavı
+Kayıt kodu DR-3424
+Sınav tarihi 16.05.2027
+Başlangıç saati 15:05
+Sınav süresi 181 dakika
+Gözetmen Ece
+Öğrenci kartı zorunludur.";"İstatistik sınavı
+Kayıt kodu DR-3424
+Sınav tarihi 16.05.2027
+Başlangıç saati 15:05
+Sınav süresi 181 dakika
+Gözetmen Ece
+Öğrenci kartı zorunludur.";9675;1510;Evet;2026-12-27T20:05:45.654+00:00;c83e772f48e37dada3ac73413053e56a7e8a42e856bab5e4e5873359ef239a1d
+D428.pdf;Metin PDF;Kütüphane;TR;EN;Farklı;Kayıt kodu;What is the record code on the form?;KT-3427;KT-3427;Doğru yanıt;1;Evet;Evet;Evet;Evet;Kayıt kodu KT-3427;text;"Ödünç kitap formu
+Kitabı alan İpek
+Kitabın sayfa sayısı 476
+Son iade tarihi 16.01.2027
+Kayıt kodu KT-3427
+Kitap danışmaya teslim edilmelidir.";"Ödünç kitap formu
+Kitabı alan İpek
+Kitabın sayfa sayısı 476
+Son iade tarihi 16.01.2027
+Kayıt kodu KT-3427
+Kitap danışmaya teslim edilmelidir.";3198;249;Evet;2026-12-27T20:09:51.547+00:00;63783491e7919ec2f24a925513d285d2f1e1d457aae490c0db5befc37167eed4
+D428.pdf;Metin PDF;Kütüphane;TR;TR;Aynı;Kayıt kodu;Formun kayıt kodu ne?;KT-3427;KT-3427;Doğru yanıt;1;Evet;Evet;Evet;Evet;Kayıt kodu KT-3427;text;"Ödünç kitap formu
+Kitabı alan İpek
+Kitabın sayfa sayısı 476
+Son iade tarihi 16.01.2027
+Kayıt kodu KT-3427
+Kitap danışmaya teslim edilmelidir.";"Ödünç kitap formu
+Kitabı alan İpek
+Kitabın sayfa sayısı 476
+Son iade tarihi 16.01.2027
+Kayıt kodu KT-3427
+Kitap danışmaya teslim edilmelidir.";1976;249;Evet;2026-12-27T20:09:54.748+00:00;63783491e7919ec2f24a925513d285d2f1e1d457aae490c0db5befc37167eed4
+D430.pdf;Metin PDF;Sergi;TR;EN;Farklı;Fotoğraflar;How many photographs are in the collection?;131;131 photographs;Doğru yanıt;1;Evet;Evet;Evet;Evet;Koleksiyonda 131 fotoğraf var.;text;"Fotoğraf sergisi
+Kayıt kodu SR-3429
+Sergi şehri Antalya
+Açılış tarihi 25.06.2027
+Koleksiyonda 131 fotoğraf var.
+Küratör Ömer
+Ziyaretçiler için giriş ücretsizdir.";"Fotoğraf sergisi
+Kayıt kodu SR-3429
+Sergi şehri Antalya
+Açılış tarihi 25.06.2027
+Koleksiyonda 131 fotoğraf var.
+Küratör Ömer
+Ziyaretçiler için giriş ücretsizdir.";2267;269;Evet;2026-12-27T20:11:19.921+00:00;13d7bfc2190c1c0a4dda3125f2a46392cd7e791a3292d9b8d602fce1f8add685
+D430.pdf;Metin PDF;Sergi;TR;TR;Aynı;Fotoğraflar;Koleksiyonda kaç fotoğraf var?;131;Koleksiyonda 131 fotoğraf var.;Doğru yanıt;1;Evet;Evet;Evet;Evet;Koleksiyonda 131 fotoğraf var.;text;"Fotoğraf sergisi
+Kayıt kodu SR-3429
+Sergi şehri Antalya
+Açılış tarihi 25.06.2027
+Koleksiyonda 131 fotoğraf var.
+Küratör Ömer
+Ziyaretçiler için giriş ücretsizdir.";"Fotoğraf sergisi
+Kayıt kodu SR-3429
+Sergi şehri Antalya
+Açılış tarihi 25.06.2027
+Koleksiyonda 131 fotoğraf var.
+Küratör Ömer
+Ziyaretçiler için giriş ücretsizdir.";3550;269;Evet;2026-12-27T20:11:16.368+00:00;13d7bfc2190c1c0a4dda3125f2a46392cd7e791a3292d9b8d602fce1f8add685
+D437.jpg;JPG;Konaklama;EN;EN;Aynı;Giriş;What is the check-in date?;14.08.2028;14.08.2028;Doğru yanıt;1;Evet;Evet;Evet;Evet;Check-in date 14.08.2028;ocr;"Hotel reservation
+Hotel location Muğla
+Record code RV-3436
+Check-in date 14.08.2028
+Room number 163
+Guest Erdem
+Breakfast is included.";"Hotel reservation
+Hotel location Muğla
+Record code RV-3436
+Check-in date 14.08.2028
+Room number 163
+Guest Erdem
+Breakfast is included.";9705;1603;Evet;2026-12-27T20:07:01.507+00:00;b3fe914f29a03d4ae1cce18ae60f5b7a33846d399c709425f3569ed12445e836
+D437.jpg;JPG;Konaklama;EN;TR;Farklı;Giriş;Otele giriş tarihi nedir?;14.08.2028;14.08.2028;Doğru yanıt;1;Evet;Evet;Evet;Evet;Check-in date 14.08.2028;ocr;"Hotel reservation
+Hotel location Muğla
+Record code RV-3436
+Check-in date 14.08.2028
+Room number 163
+Guest Erdem
+Breakfast is included.";"Hotel reservation
+Hotel location Muğla
+Record code RV-3436
+Check-in date 14.08.2028
+Room number 163
+Guest Erdem
+Breakfast is included.";8255;1603;Evet;2026-12-27T20:06:53.246+00:00;b3fe914f29a03d4ae1cce18ae60f5b7a33846d399c709425f3569ed12445e836
+D448.jpg;JPG;Kütüphane;TR;EN;Farklı;Belgede yok;Who wrote the book?;Bilgi yok;I couldn't find enough information in the selected documents to answer this question.;Doğru ret;1;;;;;;ocr;"Ödünç kitap formu
+Kayıt kodu KT-3447
+Kitabı alan Deniz
+Kitabın sayfa sayısı 487
+Son iade tarihi 21.08.2029
+Kitap danışmaya teslim edilmelidir.";"Ödünç kitap formu
+Kayıt kodu KT-3447
+Kitabı alan Deniz
+Kitabın sayfa sayısı 487
+Son iade tarihi 21.08.2029
+Kitap danışmaya teslim edilmelidir.";2353;781;Evet;2026-12-27T20:09:16.253+00:00;60bb44feb62b7f8750523b3e367110b3449f51e8a4ad1b47c440b38f38d5b275
+D448.jpg;JPG;Kütüphane;TR;TR;Aynı;Belgede yok;Kitabın yazarı kim?;Bilgi yok;Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.;Doğru ret;1;;;;;;ocr;"Ödünç kitap formu
+Kayıt kodu KT-3447
+Kitabı alan Deniz
+Kitabın sayfa sayısı 487
+Son iade tarihi 21.08.2029
+Kitap danışmaya teslim edilmelidir.";"Ödünç kitap formu
+Kayıt kodu KT-3447
+Kitabı alan Deniz
+Kitabın sayfa sayısı 487
+Son iade tarihi 21.08.2029
+Kitap danışmaya teslim edilmelidir.";3646;781;Evet;2026-12-27T20:09:18.610+00:00;60bb44feb62b7f8750523b3e367110b3449f51e8a4ad1b47c440b38f38d5b275
+D459.pdf;Metin PDF;Bakım;EN;EN;Aynı;Parça;What was the cost of spare parts?;196;196 TL;Doğru yanıt;1;Evet;Evet;Evet;Evet;Spare parts cost 196 TL;text;"Bicycle service report
+Technician Eren
+Labour charge 462 TL
+Spare parts cost 196 TL
+Record code BK-3458
+Pickup time 08:35
+The brakes were inspected.";"Bicycle service report
+Technician Eren
+Labour charge 462 TL
+Spare parts cost 196 TL
+Record code BK-3458
+Pickup time 08:35
+The brakes were inspected.";9191;298;Evet;2026-12-27T20:03:43.660+00:00;eff29d44e8cc65a6dff766b21ef503b4a8258b98619e2f9e522a7bc886d5b500
+D459.pdf;Metin PDF;Bakım;EN;TR;Farklı;Parça;Yedek parçalar kaç TL tuttu?;196;196 TL;Doğru yanıt;1;Evet;Evet;Evet;Evet;Spare parts cost 196 TL;text;"Bicycle service report
+Technician Eren
+Labour charge 462 TL
+Spare parts cost 196 TL
+Record code BK-3458
+Pickup time 08:35
+The brakes were inspected.";"Bicycle service report
+Technician Eren
+Labour charge 462 TL
+Spare parts cost 196 TL
+Record code BK-3458
+Pickup time 08:35
+The brakes were inspected.";10270;298;Evet;2026-12-27T20:03:52.855+00:00;eff29d44e8cc65a6dff766b21ef503b4a8258b98619e2f9e522a7bc886d5b500
+D469.png;PNG;Bakım;TR;EN;Farklı;Teknisyen;Who serviced the bicycle?;Erdem;Teknisyen Erdem;Doğru yanıt;1;Evet;Evet;Evet;Evet;Teknisyen Erdem;ocr;"Bisiklet bakım raporu
+Teknisyen Erdem
+İşçilik bedeli 419 TL
+Yedek parça bedeli 166 TL
+Teslim saati 13:45
+Kayıt kodu BK-3468
+Frenler kontrol edildi.";"Bisiklet bakım raporu
+Teknisyen Erdem
+İşçilik bedeli 419 TL
+Yedek parça bedeli 166 TL
+Teslim saati 13:45
+Kayıt kodu BK-3468
+Frenler kontrol edildi.";3520;761;Evet;2026-12-27T20:10:01.686+00:00;fde2c0876a7cc38a42eb5e665d6dcff34fa6ccf97235ac6083f6129d49992a7a
+D469.png;PNG;Bakım;TR;TR;Aynı;Teknisyen;Bakımı yapan teknisyen kim?;Erdem;Teknisyen Erdem;Doğru yanıt;1;Evet;Evet;Evet;Evet;Teknisyen Erdem;ocr;"Bisiklet bakım raporu
+Teknisyen Erdem
+İşçilik bedeli 419 TL
+Yedek parça bedeli 166 TL
+Teslim saati 13:45
+Kayıt kodu BK-3468
+Frenler kontrol edildi.";"Bisiklet bakım raporu
+Teknisyen Erdem
+İşçilik bedeli 419 TL
+Yedek parça bedeli 166 TL
+Teslim saati 13:45
+Kayıt kodu BK-3468
+Frenler kontrol edildi.";2091;761;Evet;2026-12-27T20:10:05.208+00:00;fde2c0876a7cc38a42eb5e665d6dcff34fa6ccf97235ac6083f6129d49992a7a
+D476.pdf;Taranmış PDF;Saha gözlemi;EN;EN;Aynı;Belgede yok;What was the water temperature?;Bilgi yok;I couldn't find enough information in the selected documents to answer this question.;Doğru ret;1;;;;;;ocr;"Bird survey notes
+Survey province Sivas
+Observer Cem
+The team counted 419 gulls at the lake.
+On the shore they saw 198 ducks.
+The weather was clear and calm.
+Record code GO-3475";"Bird survey notes
+Survey province Sivas
+Observer Cem
+The team counted 419 gulls at the lake.
+On the shore they saw 198 ducks.
+The weather was clear and calm.
+Record code GO-3475";3275;942;Evet;2026-12-27T20:11:55.821+00:00;640223edf83eb116f41616c10b178cfa1eb25a3641ebb0cf6e3ab187b31c8449
+D476.pdf;Taranmış PDF;Saha gözlemi;EN;TR;Farklı;Belgede yok;Suyun sıcaklığı kaç derece?;Bilgi yok;Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım.;Doğru ret;1;;;;;;ocr;"Bird survey notes
+Survey province Sivas
+Observer Cem
+The team counted 419 gulls at the lake.
+On the shore they saw 198 ducks.
+The weather was clear and calm.
+Record code GO-3475";"Bird survey notes
+Survey province Sivas
+Observer Cem
+The team counted 419 gulls at the lake.
+On the shore they saw 198 ducks.
+The weather was clear and calm.
+Record code GO-3475";1859;942;Evet;2026-12-27T20:11:59.099+00:00;640223edf83eb116f41616c10b178cfa1eb25a3641ebb0cf6e3ab187b31c8449
+D478.pdf;Taranmış PDF;Kütüphane;EN;EN;Aynı;Kayıt kodu;What is the record code on the form?;KT-3477;KT-3477;Doğru yanıt;1;Evet;Evet;Evet;Evet;Record code KT-3477;ocr;"| Library loan form
+Borrower Çağla
+Book length 455 pages
+Return deadline 15.12.2029
+Record code KT-3477
+Return the book to the front desk.";"Library loan form
+Borrower Çağla
+Book length 455 pages
+Return deadline 15.12.2029
+Record code KT-3477
+Return the book to the front desk.";3737;779;Evet;2026-12-27T20:11:36.516+00:00;90039e108da119ecbcf3f9fe8dc89bb95606667b3ba5733b146f55de7c766840
+D478.pdf;Taranmış PDF;Kütüphane;EN;TR;Farklı;Kayıt kodu;Formun kayıt kodu ne?;KT-3477;Record code KT-3477;Doğru yanıt;1;Evet;Evet;Evet;Evet;Record code KT-3477;ocr;"| Library loan form
+Borrower Çağla
+Book length 455 pages
+Return deadline 15.12.2029
+Record code KT-3477
+Return the book to the front desk.";"Library loan form
+Borrower Çağla
+Book length 455 pages
+Return deadline 15.12.2029
+Record code KT-3477
+Return the book to the front desk.";2478;779;Evet;2026-12-27T20:11:40.256+00:00;90039e108da119ecbcf3f9fe8dc89bb95606667b3ba5733b146f55de7c766840
+D490.jpg;JPG;Sergi;TR;EN;Farklı;Küratör;Who is the curator?;Ömer;Ömer;Doğru yanıt;1;Evet;Evet;Evet;Evet;Küratör Ömer;ocr;"Fotoğraf sergisi
+Kayıt kodu SR-3489
+Sergi şehri Bolu
+Açılış tarihi 13.03.2027
+Koleksiyonda 193 fotoğraf var.
+Küratör Ömer
+Ziyaretçiler için giriş ücretsizdir.";"Fotoğraf sergisi
+Kayıt kodu SR-3489
+Sergi şehri Bolu
+Açılış tarihi 13.03.2027
+Koleksiyonda 193 fotoğraf var.
+Küratör Ömer
+Ziyaretçiler için giriş ücretsizdir.";9760;1335;Evet;2026-12-27T20:05:14.852+00:00;b2d409e4387887f616704998a60feb87c49a1b9c4cce1af5fee6a14d4348c9c1
+D490.jpg;JPG;Sergi;TR;TR;Aynı;Küratör;Serginin küratörü kim?;Ömer;Küratör Ömer;Doğru yanıt;1;Evet;Evet;Evet;Evet;Küratör Ömer;ocr;"Fotoğraf sergisi
+Kayıt kodu SR-3489
+Sergi şehri Bolu
+Açılış tarihi 13.03.2027
+Koleksiyonda 193 fotoğraf var.
+Küratör Ömer
+Ziyaretçiler için giriş ücretsizdir.";"Fotoğraf sergisi
+Kayıt kodu SR-3489
+Sergi şehri Bolu
+Açılış tarihi 13.03.2027
+Koleksiyonda 193 fotoğraf var.
+Küratör Ömer
+Ziyaretçiler için giriş ücretsizdir.";8826;1335;Evet;2026-12-27T20:05:06.022+00:00;b2d409e4387887f616704998a60feb87c49a1b9c4cce1af5fee6a14d4348c9c1
+D494.jpg;JPG;Kargo;EN;EN;Aynı;Alıcı;What is the recipient's name?;Ozan;Ozan;Doğru yanıt;1;Evet;Evet;Evet;Evet;Recipient Ozan;ocr;"| Shipment record
+Origin warehouse Hatay
+Record code KR-3493
+Delivery city Sivas
+Recipient Ozan
+Package weight 491 grams
+Fragile contents.";"Shipment record
+Origin warehouse Hatay
+Record code KR-3493
+Delivery city Sivas
+Recipient Ozan
+Package weight 491 grams
+Fragile contents.";10981;1384;Evet;2026-12-27T20:06:40.624+00:00;98366d90f58bbfc6c0a63cb36510329c3fcbb4da9be22c399ba0a4af36fae927
+D494.jpg;JPG;Kargo;EN;TR;Farklı;Alıcı;Alıcının adı nedir?;Ozan;Ozan;Doğru yanıt;1;Evet;Evet;Evet;Evet;Recipient Ozan;ocr;"| Shipment record
+Origin warehouse Hatay
+Record code KR-3493
+Delivery city Sivas
+Recipient Ozan
+Package weight 491 grams
+Fragile contents.";"Shipment record
+Origin warehouse Hatay
+Record code KR-3493
+Delivery city Sivas
+Recipient Ozan
+Package weight 491 grams
+Fragile contents.";8654;1384;Evet;2026-12-27T20:06:31.966+00:00;98366d90f58bbfc6c0a63cb36510329c3fcbb4da9be22c399ba0a4af36fae927

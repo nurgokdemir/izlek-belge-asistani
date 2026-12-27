@@ -1,0 +1,15 @@
+{'compose': False, 'embedding': 'nomic-embed-text', 'message': 'Ollama bağlı. İki model de kurulu.', 'model': 'qwen2.5:1.5b', 'ready': True}
+OK .jpg resimdeki rkam nedir => 3 (2070 ms)
+OK .jpg resimde yazan rakam ned,r => 3 (1122 ms)
+OK .jpg bu ne resmi => 3 (1006 ms)
+OK .jpg Yüklediğim fotoğrafta hangi sayı var? => 3 (1229 ms)
+OK .jpg Bu sayıyı kim yazmış? => Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım. (1091 ms)
+OK .png Projenin teslim süresi kaç gün? => 7 gün (2357 ms)
+OK .png Tahmini çalışma süresi kaç saat? => 25-35 saat (1640 ms)
+OK .png Hangi dosya formatlarını desteklemeli? => Bu dosya formatlarını desteklemelidir: PDF ve resim formatlarında JPG, PNG. (3512 ms)
+OK .png Proje bütçesi kaç TL? => Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım. (1835 ms)
+OK .png Projeyi nasıl teslim edeceğim? => GitHub repository linki (2430 ms)
+OK .png Demo videosu ne kadar sürmeli? => 3-5 dk (2058 ms)
+OK .png Projenin kesin teslim tarihi nedir? => Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım. (3221 ms)
+OK .png Hangi e-posta adresine soru sorabilirim? => Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım. (2386 ms)
+Total 13/13 · Positive 9/9 · Refusals 4/4 · Exact sources 9/9

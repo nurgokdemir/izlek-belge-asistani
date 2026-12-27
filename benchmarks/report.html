@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İzlek | 500 belge testi</title>
+<style>
+:root{--ink:#133931;--soft:#546960;--line:#dce5de;--green:#167557;--red:#a64b2b;--paper:#f5f5ef}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,94vw);margin:0 auto 90px}header{display:flex;justify-content:space-between;padding:24px 0;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;gap:12px;font:700 30px Georgia,serif;letter-spacing:-1.5px}
+.logo svg{width:34px;height:36px}#status{border-radius:40px;background:#d9eddf;padding:7px 15px;font-weight:650;font-size:13px}
+.kicker{text-transform:uppercase;letter-spacing:1.7px;font-weight:700;font-size:11px}h1,h2,h3,p{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-1.35px}h1{font-size:clamp(34px,4.8vw,56px);line-height:1.15;margin:8px 0 14px}
+h2{font-size:29px;line-height:1.23;margin-bottom:6px}h3{font-size:16px;margin-bottom:8px}small,.sub{font-size:13px;color:var(--soft)}
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;padding:34px 39px;gap:24px;background:#123c33;color:#f6f6ec;border-radius:20px}
+.hero .kicker{color:#b5daca}.hero p{max-width:650px;font-size:15px;color:#d6e6db}.metric{text-align:right}.metric b{display:block;font-size:clamp(43px,6vw,76px);line-height:1.12;letter-spacing:-3px;font-weight:550;color:#f3dfa8}
+.meter{height:7px;border-radius:12px;overflow:hidden;background:#dce7df;margin-top:12px}.meter i{display:block;height:100%;background:var(--green);border-radius:12px}
+.stats,.split{display:grid;gap:16px;margin:16px 0}.stats{grid-template-columns:repeat(4,1fr)}.split{grid-template-columns:repeat(2,minmax(0,1fr))}
+section,.stat{padding:24px;border:1px solid var(--line);background:white;border-radius:16px;min-width:0}
+.stat{padding:18px 21px}.stat b{display:block;font-size:30px;font-weight:620;letter-spacing:-1px}.stat em{display:block;font-size:13px;color:var(--soft);font-style:normal}.stat label{font-weight:600;font-size:14px}
+.progress{margin:20px 2px}.progress>div:first-child{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
+.group{display:grid;grid-template-columns:minmax(110px,1.1fr) minmax(46px,1fr) 70px 78px;gap:10px;align-items:center;padding:8px 0;font-size:14px;border-bottom:1px solid #edf2ee}
+.group:last-child{border:0}.group b,.group small{text-align:right}.group .meter{margin:0;height:9px}.group .low i{background:#be6d40}
+.explain{border-left:3px solid #d6ac64;padding:2px 15px;color:#515c4d;margin-top:16px;font-size:14px}
+#incidents{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}#incidents span{padding:8px 12px;font-size:13px;border-radius:8px;background:#f1f4ef}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;margin-bottom:16px}select,input,button{min-width:0;font:inherit;font-size:14px;border:1px solid #c5d4ce;background:white;padding:9px 11px;border-radius:9px;color:var(--ink)}
+button,select,summary{cursor:pointer}input{flex:1;min-width:150px}button:hover{background:#e2eee7}button:disabled{opacity:.4;cursor:default}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}th{background:#f1f5ef;font-weight:620;font-size:13px;white-space:nowrap}
+th,td{padding:11px 9px;border-bottom:1px solid #e7ede7;vertical-align:top}td:first-child,td:last-child{white-space:nowrap}td:nth-child(2){min-width:190px}td:nth-child(4){min-width:180px;max-width:330px;overflow-wrap:anywhere}
+.pill{color:var(--red);font-weight:650;font-size:13px}.ok{color:var(--green)}summary{color:#1a604d;font-size:13px;margin:6px 0}details p{white-space:pre-line;color:#3a5146;font-size:13px;margin:6px 0}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:14px}.pager span{margin-right:auto;font-size:13px}
+#method{padding:22px 4px;color:var(--soft);font-size:14px}#method p{margin:8px 0} #method strong{color:var(--ink)}
+@media(max-width:850px){.split{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero{padding:26px}.metric b{font-size:53px}}
+@media(max-width:600px){.hero{grid-template-columns:1fr;padding:22px;gap:16px}.metric{text-align:left}.metric b{font-size:50px}.stats,.split{gap:10px}.stat,section{padding:15px}.stat b{font-size:26px}.stat label,.stat em{font-size:12px}.group{grid-template-columns:minmax(90px,1.4fr) minmax(25px,1fr) 52px 62px;font-size:12px;gap:6px}.group small{font-size:11px}h2{font-size:25px}.filters>*{width:100%}.pager button{padding:8px;font-size:12px}}
+@media print{body{font-size:12px;background:#fff}main{margin:0 auto}.hero,section,.stat{break-inside:avoid}#answers{display:none}*{print-color-adjust:exact}}
+#runs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:15px}
+#runs[hidden]{display:none}
+#runs button[aria-pressed="true"]{background:#e2eee7;border-color:#23664b;color:#123c33;font-weight:600}
+@media(max-width:600px){#runs button{flex:1;padding:8px;font-size:12px}}
+</style></head><body>
+<main>
+<header><span class="logo"><svg viewBox="0 0 40 42" fill="#1a604d"><path d="M20 0 25 8 20 15 15 8Z M3 10Q12 10 19 19V25Q11 17 3 18ZM37 10Q28 10 21 19V25Q29 17 37 18ZM1 23Q12 23 19 31V40Q11 32 1 32ZM39 23Q28 23 21 31V40Q29 32 39 32Z"/></svg>İzlek</span><span id="status">Veriler okunuyor…</span></header>
+<nav id="runs" aria-label="Ölçüm seçimi" hidden>
+<button data-mode="full" aria-pressed="true">İlk ölçüm · 500 belge</button>
+<button data-mode="before" aria-pressed="false">Önce · 50 belge</button>
+<button data-mode="after" aria-pressed="false">Teslim sürümü · 50 belge</button>
+</nav>
+<div class="hero"><div><div class="kicker">Yalnız belge · Qwen2.5 1.5B</div>
+<h1>500 belge, iki dil</h1><p><strong>İlk ölçüm · a3f03ce</strong> · 250 PDF ve 250 fotoğraf benzetimi. Her belgede aynı bilgi bir kez Türkçe, bir kez İngilizce soruldu. Her soru için boş sohbet geçmişi kullanıldı.</p></div>
+<div class="metric"><div class="kicker" id="scoretitle">Toplam başarı</div><b id="overall">—</b><span id="ratio"></span></div></div>
+<div class="progress"><div><strong id="progress"></strong><span class="sub" id="time"></span></div><div class="meter"><i id="bar"></i></div></div>
+<div id="stats" class="stats"></div>
+<div class="split"><section><h2>Belge ve soru dili</h2><p class="sub">Önce belge dili, sonra soru dili gösterilir.</p><div id="language"></div><p class="explain" id="contrast"></p></section>
+<section><h2>Belge biçimi</h2><p class="sub">Doğru cevap veya doğru ret oranı</p><div id="format"></div></section></div>
+<div class="split"><section><h2>Belge türü</h2><p class="sub" id="plan">Her türde 50 belge ve 100 soru planlandı.</p><div id="category"></div></section>
+<section><h2>Yanıt analizi</h2><div id="detail"></div><div id="incidents"></div><p class="explain" id="errors"></p></section></div>
+<section id="answers"><h2>Soru ve yanıtları incele</h2><p class="sub">Yanıtın altındaki ayrıntıları açarak alıntıyı ve okunan metni karşılaştırabilirsiniz.</p>
+<div class="filters"><input id="find" type="search" aria-label="Kayıtlarda ara" placeholder="Belge, soru veya yanıt ara">
+<select id="result" aria-label="Sonuca göre süz"><option value="">Tüm sonuçlar</option><option value="wrong">Sadece başarısızlar</option><option>Doğru yanıt</option><option>Doğru ret</option><option>Gereksiz ret</option><option>Yanlış değer</option><option>Kaynak yetersiz</option><option>Dayanaksız yanıt</option><option>Teknik hata</option></select>
+<select id="lang" aria-label="Belge ve soru dili"><option value="">Bütün diller</option><option>TR → TR</option><option>TR → EN</option><option>EN → TR</option><option>EN → EN</option></select>
+<select id="media" aria-label="Dosya biçimi"><option value="">Tüm biçimler</option><option>Metin PDF</option><option>Taranmış PDF</option><option>JPG</option><option>PNG</option></select></div>
+<div class="table"><table><thead><tr><th>Belge</th><th>Soru</th><th>Beklenen</th><th>Gerçek yanıt</th><th>Sonuç</th></tr></thead><tbody id="entries"></tbody></table></div>
+<div class="pager"><span id="count"></span><button id="prev">← Geri</button><button id="next">İleri →</button></div></section>
+<div id="method"><h3>Ölçüm nasıl yapıldı?</h3>
+<p><strong>Başarı ölçütü</strong> &nbsp; Bilgi varsa beklenen değer hem model yanıtında hem aynı sayfadan doğrulanan alıntıda aranır. Bilgi yoksa uygulamanın doğru biçimde yanıt vermekten kaçınması gerekir. Yükleme veya servis hataları başarısız sayılır.</p>
+<p><strong>Kapsam</strong> &nbsp; Her test tek sayfalık benzersiz bir sentetik belge içerir. JPG ve PNG örneklerinde açı, gölge, sıkıştırma ve netlik değişir. Taranmış PDF'ler görüntü tabanlıdır. Normalleştirilmiş değer eşleşmesi, cevabın bütün cümlelerinin veya çeviri kalitesinin insan tarafından doğrulandığı anlamına gelmez.</p>
+<p><strong>Ortam</strong> &nbsp; İzlek HTTP API, yerel Ollama, nomic-embed-text ve Tesseract. Web araması kapalı. Belge başına iki soru aynı bilgiye dayanır. İlk koşuda iki paralel işçi, teslim tekrarında tek işçi kullanıldı. Bu bir kapasite testi değildir.</p>
+<p id="footer"></p></div>
+</main>
+<script>
+let data=__DATA__, rows=[], page=0;
+let mode='full';
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const num=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const pct=(n,t)=>t?'%'+num(100*n/t):'—',count=a=>a.filter(x=>x.correct).length,rate=a=>pct(count(a),a.length);
+const lengthText=s=>Math.floor(s/3600)+' sa '+Math.floor(s/60%60)+' dk';
+function group(label,a){
+ const n=count(a);
+ return '<div class="group"><span>'+esc(label)+'</span><div class="meter '+(a.length&&n/a.length<.5?'low':'')+'"><i style="width:'+(a.length?100*n/a.length:0)+'%"></i></div><b>'+pct(n,a.length)+'</b><small>'+n+'/'+a.length+'</small></div>';
+}
+function stat(label,value,note){return '<div class="stat"><label>'+label+'</label><b>'+value+'</b><em>'+note+'</em></div>'}
+function labelTime(t){return new Date(t).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',hour12:false});}
+function draw(){
+ const d=data.docs,complete=d.filter(x=>x.answers.length===2);
+ rows=d.flatMap(doc=>doc.answers.map(a=>({...a,doc,language:doc.language+' → '+a.qLang})));
+ const pos=rows.filter(a=>a.doc.expected),neg=rows.filter(a=>!a.doc.expected);
+ const same=rows.filter(a=>a.qLang===a.doc.language),cross=rows.filter(a=>a.qLang!==a.doc.language);
+ const double=complete.filter(x=>x.answers.every(y=>y.correct)),loaded=d.filter(x=>x.loaded);
+ const ok=count(rows);
+ $('status').textContent=data.complete?'Test tamamlandı':'Test sürüyor · Geçici sonuç';
+ $('overall').textContent=rate(rows);$('ratio').textContent=ok+' / '+rows.length+' soru başarılı';
+ $('scoretitle').textContent=data.complete?'Toplam başarı':'Şu ana kadar';
+ const total=mode==='full'?500:50;
+ $('progress').textContent=complete.length+' / '+total+' belge · '+rows.length+' / '+(2*total).toLocaleString('tr-TR')+' soru';
+ $('time').textContent=mode==='before'?'İlk koşudan seçilen kayıtlar':'Geçen süre '+lengthText(data.elapsed)+(data.complete?'':'  ·  30 saniyede bir güncellenir');
+ $('bar').style.width=rows.length*50/total+'%';
+ $('plan').textContent='Her türde '+(total/10)+' belge ve '+(total/5)+' soru planlandı.';
+ $('stats').innerHTML=stat('Bilgi belgede var',rate(pos),count(pos)+' / '+pos.length+' kaynaklı doğru yanıt')+
+ stat('Bilgi belgede yok',rate(neg),count(neg)+' / '+neg.length+' doğru ret')+
+ stat('İki dilde de başarılı',pct(double.length,complete.length),double.length+' / '+complete.length+' belge')+
+ stat('Dosya okuma',pct(loaded.length,d.length),loaded.length+' / '+d.length+' belgede metin çıkarıldı');
+ const langs=['TR → TR','TR → EN','EN → TR','EN → EN'];
+ $('language').innerHTML=langs.map(l=>group(l,rows.filter(a=>a.language===l))).join('');
+ $('contrast').textContent='Soru ve belge dili aynı olduğunda başarı '+rate(same)+', farklı olduğunda '+rate(cross)+'.';
+ $('format').innerHTML=['PDF','Fotoğraf','Metin PDF','Taranmış PDF','JPG','PNG'].map(k=>group(k,rows.filter(a=>[a.doc.family,a.doc.kind].includes(k)))).join('');
+ $('category').innerHTML=[...new Set(d.map(x=>x.category))].sort((a,b)=>a.localeCompare(b,'tr')).map(k=>group(k,rows.filter(a=>a.doc.category===k))).join('');
+ $('detail').innerHTML=group('Türkçe soru',rows.filter(a=>a.qLang==='TR'))+group('İngilizce soru',rows.filter(a=>a.qLang==='EN'))+group('Türkçe belge',rows.filter(a=>a.doc.language==='TR'))+group('İngilizce belge',rows.filter(a=>a.doc.language==='EN'));
+ $('incidents').innerHTML=['Gereksiz ret','Yanlış değer','Kaynak yetersiz','Dayanaksız yanıt','Teknik hata'].map(s=>'<span>'+s+' <b>'+rows.filter(x=>x.outcome===s).length+'</b></span>').join('');
+ const a=pos.filter(x=>!x.correct),times=rows.filter(x=>x.ms).map(x=>x.ms).sort((x,y)=>x-y);
+ const median=times.length?(times[Math.floor((times.length-1)/2)]+times[Math.floor(times.length/2)])/2000:0;
+ $('errors').textContent='Bilgi mevcutken başarısız olan '+a.length+' sorunun '+a.filter(x=>x.doc.extracted).length+' tanesinde hedef değer çıkarılan metinde yer alıyordu. Ortanca yanıt süresi '+num(median)+' saniye.';
+ $('footer').textContent='Türkiye saatiyle başlangıç '+labelTime(data.started)+' · Son kayıt '+labelTime(data.end);
+ table();
+}
+function table(){
+ let s=$('find').value.toLocaleLowerCase('tr-TR'),r=$('result').value,l=$('lang').value,k=$('media').value;
+ const found=rows.filter(a=>(!r||(r==='wrong'?!a.correct:a.outcome===r))&&(!l||a.language===l)&&(!k||a.doc.kind===k)&&
+ [a.doc.name,a.doc.category,a.doc.expected,a.question,a.answer].join(' ').toLocaleLowerCase('tr-TR').includes(s));
+ const start=page*15; $('count').textContent=found.length? (start+1)+'–'+Math.min(start+15,found.length)+' / '+found.length:'Kayıt bulunamadı';
+ $('prev').disabled=!page;$('next').disabled=start+15>=found.length;
+ $('entries').innerHTML=found.slice(start,start+15).map(a=>'<tr><td>'+esc(a.doc.name)+'<br><small>'+esc(a.doc.kind)+'<br>'+a.language+'</small></td><td>'+esc(a.question)+'<br><small>'+esc(a.doc.category)+'</small></td><td>'+esc(a.doc.expected||'Bilgi yok')+'</td><td>'+esc(a.answer)+'<details><summary>Kaynak ve metin</summary><p><b>Alıntı</b><br>'+esc(a.quote||'Yok')+'</p><p><b>Okunan metin</b><br>'+esc(a.doc.actual)+'</p><p><b>Özgün metin</b><br>'+esc(a.doc.wanted)+'</p></details></td><td><span class="pill '+(a.correct?'ok':'')+'">'+esc(a.outcome)+'</span><br><small>'+(a.ms?num(a.ms/1000)+' sn':'—')+'</small></td></tr>').join('');
+}
+for(const id of ['find','result','lang','media'])$(id).oninput=()=>{page=0;table()};
+$('prev').onclick=()=>{page--;table();$('answers').scrollIntoView()};
+$('next').onclick=()=>{page++;table();$('answers').scrollIntoView()};
+if(data.release){
+ const full=data, after=data.release, ids=new Set(after.docs.map(d=>d.id));
+ const before={...full,docs:full.docs.filter(d=>ids.has(d.id))};
+ const hero=document.querySelector('.hero h1'),desc=document.querySelector('.hero p');
+ const initial=desc.textContent;
+ $('runs').hidden=false;
+ for(const button of $('runs').querySelectorAll('button')){
+  button.onclick=()=>{
+   mode=button.dataset.mode;
+   data={full,before,after}[mode];page=0;
+   $('runs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   hero.textContent=mode==='full'?'500 belge, iki dil':mode==='before'?'İlk sürüm · 50 belge':'Teslim sürümü · 50 belge';
+   desc.textContent=mode==='full'?initial:'Aynı 50 belge ve 100 soru karşılaştırıldı. 40 belgede bilgi vardı, 10 belgede yoktu. Bu alt küme geliştirme sırasında görüldü. Sonuçlar 500 belgenin tamamına genellenemez.';
+   draw();
+  };
+ }
+}
+draw();
+if(!data.complete && location.protocol==='http:') {
+ const timer=setInterval(async()=>{try{
+ const r=await fetch('/state.json',{cache:'no-store'});if(!r.ok)throw Error();data=await r.json();
+ if(!document.querySelector('#entries details[open]')||data.complete)draw();
+ if(data.complete)clearInterval(timer);
+ }catch{$('status').textContent='Son kayıt gösteriliyor · Bağlantı kesildi'}},30000);
+}
+</script></body></html>

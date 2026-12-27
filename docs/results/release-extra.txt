@@ -1,0 +1,12 @@
+{'compose': False, 'embedding': 'nomic-embed-text', 'message': 'Ollama bağlı. İki model de kurulu.', 'model': 'qwen2.5:1.5b', 'ready': True}
+OK .pdf Teslim alan teknisyen kim? => Teslim alan teknisyen Selim Arı. (4474 ms)
+OK .pdf Servis için kaç lira ödeyeceğim? => 825 TL (1725 ms)
+OK .pdf İşlem kaç gün sürecek? => 4 gün (2906 ms)
+OK .pdf Garanti süresi ne kadar? => Garanti süresi 6 aydır. (2624 ms)
+OK .pdf Teknisyenin telefon numarası nedir? => Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım. (1280 ms)
+OK .pdf What time does the afternoon session start? => 14:30 (2583 ms)
+OK .pdf Who manages room reservations? => Robin Clark manages room reservations. (2851 ms)
+OK .pdf How many visitors can attend in the afternoon? => 24 visitors (1883 ms)
+OK .pdf What is the price of admission? => I couldn't find enough information in the selected documents to answer this question. (1193 ms)
+OK .pdf What is the email address for room reservations? => I couldn't find enough information in the selected documents to answer this question. (1286 ms)
+Total 10/10 · Positive 7/7 · Refusals 3/3 · Exact sources 7/7

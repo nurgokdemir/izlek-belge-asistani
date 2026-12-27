@@ -1,6 +1,43 @@
 # İzlek · Test ve doğrulama
 
-## Geniş web araması
+## Teslim sürümü
+
+**89/100** soru, aynı 50 belge üzerinde doğrulandı. İlk sürüm aynı soruların **54/100** tanesinde başarılıydı. Geliştirme sırasında ilk koşunun ve ara sürümün hataları incelendi. Bu alt küme, önceki hataların giderilip giderilmediğini görmek için kullanıldı. Teslim sürümünün 500 belgenin tamamında ne kadar başarılı olduğu bu ölçümden çıkarılamaz.
+
+[İki sürümü tarayıcıda karşılaştır](docs/benchmarks/Izlek-500-Belge.html) · [50 belge karşılaştırması](docs/benchmarks/Izlek-Karsilastirma.md) · [100 son yanıt](docs/benchmarks/Izlek-Tekrar-100.csv) · [İlk 500 belgenin raporu](docs/benchmarks/Izlek-Test-Sonucu.md) · [1.000 yanıt](docs/benchmarks/Izlek-1000-Soru.csv)
+
+GitHub'da çevrimdışı raporu indirip tarayıcıda açın. Üstteki üç düğmeyle ilk ölçümün tamamını, seçilen 50 belgenin eski ve yeni sonuçlarını inceleyebilirsiniz. **Sadece başarısızlar** süzgeciyle yanlış cevapları bulun. Satırdaki **Kaynak ve metin** bölümünde özgün metin ile uygulamanın okuduğu sürümü karşılaştırın.
+
+| Ölçüm | Yanıtlı soruda kaynaklı başarı | Bilgi yokken doğru ret | Toplam |
+| --- | ---: | ---: | ---: |
+| İlk sürüm · a3f03ce · 500 belge | 423/900 | 96/100 | 519/1.000 (%51,9) |
+| İlk sürüm · aynı 50 belge | 36/80 | 18/20 | 54/100 (%54) |
+| Teslim sürümü · 8b0a21a · aynı 50 belge | 69/80 | 20/20 | 89/100 (%89) |
+
+**Okuma ve dil etkisi.** İlk çalıştırmada 500 dosyanın hepsinden metin çıkarıldı. Bilgisi olan 450 belgenin 442'sinde hedef değer okunan metinde vardı. Tam kümede aynı dilde 461/500, farklı dillerde 58/500 soru başarılıydı. Yeni sürümün eşleştirilmiş alt kümesinde farklı dilde sorulan ve cevabı bulunan 40 sorunun 31'i doğru yanıtlandı. Aynı 40 soruda eski sürümde hiç kaynaklı doğru cevap yoktu. Küçük modelin yanıtlarını ve dayanağını kontrol eden katmanda iki dildeki terimleri birlikte değerlendirmek bu örneklerde yardımcı oldu.
+
+**Hatalar.** Son 100 soruda 10 gereksiz ret ve bir yanlış değer vardı. D176 örneğinde özgün metindeki 128 sayısı OCR'da 428 olarak okundu. “How many ducks were seen on the shore?” sorusunda uygulama “428 ducks” dedi. Alıntı okunan metinde geçiyordu, fakat özgün sayfaya göre yanlıştı. D021'de isim okunmasına rağmen İngilizce koordinatör sorusu reddedildi. D384'te kargo ağırlığı verilip ücret belirtilmediğinde son sürüm hem Türkçe hem İngilizce soruyu doğru reddetti. Sınırlı bir denemede doğru retlerin tamamını yakalamak, uygulamanın her belgedeki dayanaksız iddiayı engellediği anlamına gelmez.
+
+**Deney düzeni.** Windows x64, gerçek HTTP, Ollama, Qwen2.5 1.5B, nomic-embed-text ve Yalnız belge modu kullanıldı. Sorular boş geçmişle soruldu. 200 metin PDF, 50 taranmış PDF, 125 JPG ve 125 PNG, 10 şablondan üretildi. Görseller sentetik fotoğraf benzetimleridir. 250 belgenin dili Türkçe, 250'sinin İngilizce. Yanıt ve aynı sayfadaki birebir alıntı hedef değeri içermelidir. Bilgi yoksa standart ret ile boş kaynak listesi gerekir. Puanlama cümlenin bütün anlamını, çeviri kalitesini veya uzun metin yorumlamayı ölçmez. Bu deney tek seferde 500 dosya yüklemez. İlk ölçüm iki işçiyle yaklaşık 90 dakika sürdü. Diğer testler aynı makinede paralel yürüdüğünden süreler bağımsız gecikme ölçümü sayılmamalı.
+
+[Deneyi tekrarlama yönergesi](benchmarks/README.md) · [Belgeler, ham API yanıtları ve betikler](https://github.com/nurgokdemir/izlek-belge-asistani/releases/tag/v1.0.0)
+
+## Kurulum ve kabul testleri
+
+- [149 otomatik test](docs/results/release-unit.txt) geliştirme ortamında geçti. [Temiz Python 3.12 kurulumunda](docs/results/release-clean.txt) 147 test geçti. Eski MiniLM modeline özgü iki test atlandı. Güncel soru-cevap motoru bu modeli kullanmıyor. Otomatik testlerde bazı model ve ağ yanıtları denetlenebilir örneklerle sağlandı.
+- [Tarayıcı testi](docs/results/release-ui.txt) varsayılan belge modunu, onay ve iptal akışını, modlar arasında geçmiş ayrımını ve küçük ekran kontrollerini denetledi. Web sağlayıcıları için yeni bir gerçek Google organik arama testi yapılmadı.
+- Windows arşivi ayrı klasöre çıkarıldı ve kendi Python yorumlayıcısıyla başlatıldı. Aşağıdaki canlı denemeler gerçek yerel modele gönderildi. Belge metinleri ve model yanıtları kontrol edildi. Bunlar geliştirmede kullanılan kabul örnekleridir. 100 ve 1.000 soruluk deneylere dahil edilmedi.
+
+| Kabul senaryosu | Geçen | Hedeflenen davranış |
+| --- | ---: | --- |
+| [Örnek dosyalar](docs/results/release-ollama.txt) | 17/17 | Tablo, iki bilet türü, hesap, takip sorusu, özet, JPG, PNG, taranmış PDF ve belge dışı bilgi |
+| [Belgenin konusu](docs/results/release-topics.txt) | 6/6 | Türkçe ve İngilizce başlık, belgesiz bütçe iddiasını reddetme |
+| [Ek PDF'ler](docs/results/release-extra.txt) | 10/10 | Servis fişi, ücret, garanti ve İngilizce etkinlik |
+| [Gerçek görseller](docs/results/release-images.txt) | 13/13 | El yazısı 3 ve Türkçe ekran görüntülerinde süreler ile eksik alanlar |
+
+Özel görseller dağıtılmadı. Sonuç günlükleri yalnızca soru, uygulama yanıtı ve süre bilgilerini içerir. [Örneklerle canlı gösterim](docs/SUNUM.md) diğer dosyaları kullanır.
+
+## Önceki ölçümler · Geniş web araması
 
 [141 otomatik test geçti](docs/results/web-search-unit.txt). Arama servisleri, sayfa okuyucusu ve Google bağlantısı bu koşuda sahte ağ yanıtlarıyla sınandı. Yanlış sağlayıcı, onaysız istek, kişisel veri içeren örnek sorgu, yerel ağ adresi, yönlendirme, kota hatası, yinelenen site, yavaş DNS, model arızası ve tek kullanımlık anahtar senaryoları dahil. [Tarayıcı testleri](docs/results/web-search-ui.txt) kaynak menüsünü, sorgu düzenlemeyi, Google bağlantısını, iptali ve birden fazla kaynak kartını kapsıyor.
 
@@ -31,7 +68,7 @@ Arama sonucunun bulunması, açıklamanın doğruluğunu kanıtlamaz. Bu iki ist
 
 ## Mesaj kutusunda dosya ekleme
 
-[Tarayıcı testi](scripts/attachments.cjs) ayrı bir Chromium oturumunda 390×844, 1440×900 ve 360×640 görünümlerini kullandı. [Kontroller geçti](docs/results/attachments.txt). **+** ile dosya seçimi, görüntünün büyütülmesi, **×** ile kaldırma, sıradaki dosyayı iptal etme, JPG ve PDF'yi birlikte ekleme, yapıştırma ve sürükleyip bırakma sınandı. İlk soru isteğinde deneme amacıyla HTTP 400 döndürüldü. İkinci denemede gerçek modelden yanıt alındı. Yeni eki kaldırınca yazılı soru, eski mesaj ve gönderilen görüntü korundu. Demo kaydı bu arayüz güncellemesinden öncedir.
+[Tarayıcı testi](scripts/attachments.cjs) ayrı bir Chromium oturumunda 390×844, 1440×900 ve 360×640 görünümlerini kullandı. [Kontroller geçti](docs/results/attachments.txt). **+** ile dosya seçimi, görüntünün büyütülmesi, **×** ile kaldırma, sıradaki dosyayı iptal etme, JPG ve PDF'yi birlikte ekleme, yapıştırma ve sürükleyip bırakma sınandı. İlk soru isteğinde deneme amacıyla HTTP 400 döndürüldü. İkinci denemede gerçek modelden yanıt alındı. Yeni eki kaldırınca yazılı soru, eski mesaj ve gönderilen görüntü korundu. Güncel demoda küçük önizleme, büyütme ve kaldırma adımları gösterilir.
 
 ## Konu sorularının doğrulanması
 
@@ -93,7 +130,7 @@ Olumsuz Türkçe soruda standart yanıt “Seçili belgelerde bu soruyu yanıtla
 - [Temiz arşiv tekrarı](docs/results/ollama-clean.txt) ayrı klasörde, eski MiniLM ve ONNX Runtime olmadan yapıldı. 90 test geçti. Yalnızca eski arama motoruna ait iki isteğe bağlı test atlandı. Standart kurulumda bu beklenen sonuçtur.
 - [Chromium tarayıcı testi](docs/results/ollama-browser.txt) 1440×900, 390×844 ve 360×640 boyutlarında geçti. Her boyutta örnek belge açma, tablo vurgusu, özgün sayfa, çoklu yükleme, tek belge ve tüm belgeler, olumsuz yanıt, dışa aktarma, sohbet sıfırlama, yardım ve belgeleri temizleme kontrol edildi. Telefon boyutları tarayıcı görünümüdür.
 - Windows ZIP'i ayrı bir dizine açıldı. Kendi Python ortamıyla model durumu, PDF yükleme (201), ikinci sayfadan 250 TL ve PNG üzerinde bir OCR sayfası doğrulandı. Uygulama ve model veri dosyaları kaynaklarıyla karşılaştırıldı.
-- [4 dakika 11 saniyelik tanıtım](docs/izlek-demo.mp4), yerel önizleme sunucusundaki gerçek arayüz ve dokuz Ollama yanıtıyla hazırlandı. Bekleme süreleri kısaltıldı. Türkçe seslendirme sentetik. Kayıt son doğrulama ve işlemci ayarından önce yapıldı. Videodaki süreler performans ölçümü olarak kullanılmamalı.
+- [4 dakika 26 saniyelik tanıtım](docs/izlek-demo.mp4), yerel önizleme sunucusundaki gerçek arayüz ve dokuz Ollama yanıtıyla hazırlandı. Bekleme süreleri kısaltıldı. Türkçe seslendirme sentetik. Yedi kaynaklı yanıt ve iki ret gösterildi. Web araması onay penceresinde iptal edildi. Videodaki süreler performans ölçümü olarak kullanılmamalı.
 
 ## Tekrarlama
 
@@ -121,4 +158,4 @@ node scripts/browser.cjs http://localhost:8765/
 node scripts/attachments.cjs http://localhost:8765/
 ```
 
-`docs/results/ollama-*.txt` bu sürümün ölçümleridir. Diğer eski ölçüm dosyaları önceki sözcük ve MiniLM deneylerine aittir.
+`docs/results/release-*.txt` teslim için yapılan kontrollerdir. `ollama-*.txt` dosyaları önceki yerel model çalıştırmalarının kayıtlarıdır. Daha eski sözcük araması ve MiniLM deneyleri ayrı tutulur.

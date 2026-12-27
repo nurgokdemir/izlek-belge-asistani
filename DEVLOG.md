@@ -129,3 +129,23 @@ Vikipedi dışına çıkmak için birkaç hizmeti aynı açık konuyla denedik. 
 Sayfa okuyucusu yalnızca sonuçlardan gelen, genel IP adreslerine çözümlenen HTTPS bağlantılarını açıyor. DNS ve yanıt boyutu sınırlarını çevrimdışı sınadık. Arama sırasında bazı sayfalardan sadece menü veya atıf satırı geldi. Paragraf seçiminde açıklayıcı metni öne aldık. Sayfaya erişilemediğinde arama özetini ayrıca etiketledik.
 
 Üç kaynak bulunmasına rağmen uzun model yanıtı yüzünden bir soru hata verdi. Arama sonucu ile model metnini ayırdık. Kaynaklar artık model tamamlayamasa da incelenebiliyor. Küçük ekranda kartlar açıklamayı yukarı ittiği için kaydırmayı yanıtın başlangıcına göre düzenledik.
+
+## 27 Aralık 2026 · 500 belge ve iki dil
+
+**21.39 · Deney başlangıcı.** Küçük kabul listesindeki soruların çoğunu uygulamayı geliştirirken görmüştük. Bunun etkisini incelemek için on alanda 500 tek sayfalık kayıt hazırladık. Her belge için aynı bilgiyi iki dilde sorduk. Özgün metin, beklenen değer ve soru sırası ilk istekten önce kaydedildi. Her dosya için yeni bir oturum açtık. Aynı sunucuya iki işçiyle istek gönderdik. Belge ve soru dilini, kaynak eşleşmesini ve okuma hatasını ayrı kaydettik.
+
+**22.09 · Doğru değerin kaybolduğu nokta.** İlk sonuçlarda özellikle farklı dilde sorular sık reddedildi. Seçili altı soruyu ayrıca çalıştırarak Qwen'in ham çıktısı ile ekranda kalan sonucu karşılaştırdık. Altı örnekte de hedef değer model çıktısında vardı. Örneğin İngilizce “Curator Özge” satırında “küratör” kelimesini arayan denetim sonucu eledi. Bu tanılama, ilk ölçümdeki her reddin aynı nedenden kaynaklandığını göstermez.
+
+**22.10–22.35 · Kanıt kontrolü.** Denetimi tamamen kaldırmak, soruda geçen alanla ilgisiz rakamların kabul edilmesi riskini artıracaktı. Bu yüzden Türkçe ekleri ve iki dildeki alan adlarını tanıyan ortak bir sözlük kullandık. İsimler, sayılar ve kaynak alıntıları özgün biçimde kalıyor. Benzer alanları karıştırmamak için kalkış ve varış, işçilik ve parça ücreti gibi çiftleri ayrı ele aldık. OCR'ın 15:35 yerine 45:35 okuduğu örnekten sonra geçersiz saatler için ret ekledik. Sınıf denetimi olmadan öğrenci ücreti yerine tam bileti kullanabilen hesaplamaya da ayrı test yazdık.
+
+**22.35–22.52 · Ara sürüm.** Deney planı üzerinden sabit tohumla 50 belge seçtik. İlk tekrarın 100 sorusunda 65 kaynaklı doğru yanıt ve 19 doğru ret, 13 gereksiz ret, 2 yanlış değer ve 1 başarısız ret gördük. Bir ücret sorusunda “479 gram” yanıtı verildi. Başka bir soruda iade tarihi yerine iade talimatı seçildi. İngilizce ücret ve son tarih sorularında alan denetimini genişlettik. Türkçe ulaşım ve ürün terimlerini de sözlüğe ekledik. Ara denemeyi hata incelemesinde kullandığımız için bu alt küme bağımsız bir sınav sayılamaz.
+
+**23.03 · Teslim denemesi.** Sunucu yeniden başlatılırken kesilen 26 belgeli bir ara koşuyu ayırdık. Teslim sürümü için 50 belgenin tamamını boş bir sonuç klasöründe yeniden çalıştırmaya başladık. İlk 500 belgelik ölçüm boyunca eski sunucu ve puanlama kuralları sabit kaldı. Kayıtlı sonuçlar [test raporunda](TESTING.md).
+
+**Paket ve tekrar.** Kullanıcının “Bu belge neyle alakalı?” ve tek rakam sorularını canlı testlerde tuttuk. Güncel arayüz, büyütülebilen küçük görseller, kaldırma düğmesi ve kaynak kontrolüyle yeni bir sesli demo kaydettik. Windows'taki Python başlatıcısı bir denemede kurulu 3.12 yorumlayıcısını bulamadı. Kaynak başlatıcısı artık PATH üzerindeki 64 bit Python 3.12'yi de kontrol ediyor. GitHub Actions üzerinde aynı kaynak kodla Ubuntu testlerini çalıştırdık.
+
+**Tekrar başlasak** geliştirme ve değerlendirme kümelerini dosya düzeyine ek olarak şablon ve belge sağlayıcısı düzeyinde ayırırdık. Taramalarda rakamlar için insan tarafından doğrulanmış bir veri kümesi toplardık. Bu denemede 128 sayısının 428 okunması, kaynak doğrulama ile OCR doğruluğunun neden ayrı ölçülmesi gerektiğini gösterdi.
+
+## 27 Aralık 2026 · Sonuçları ayrı tutma
+
+23.08'de ilk koşudaki 500. dosyanın ikinci sorusu tamamlandı. İlk sürüm 519/1.000, eşleştirilen 50 belgedeki alt küme 54/100 verdi. 23.12'de teslim sürümü aynı 100 soruda 89 doğru sonuç üretti. Bilgi eksik olduğunda 20 soruyu doğru reddetti. Önceki 54 başarılı örnek korundu. Bu artışı tüm 500 belge için varsaymadık. İki koşunun yanıtlarını, beklenen değerleri ve OCR metinlerini çevrimdışı açılan bir rapora aldık. Windows paketini ayrıca açıp kendi yorumlayıcısıyla sınadık. Temiz kurulumda eski MiniLM'e özgü iki testin atlanması dışında test hatası görmedik.

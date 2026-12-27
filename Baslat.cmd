@@ -7,7 +7,12 @@ set "TESSDATA_PREFIX=models"
 set "IZLEK_COMPOSE=0"
 if not exist ".venv\Scripts\python.exe" (
     echo Python 3.12 ile yerel ortam olusturuluyor...
-    py -3.12 -m venv .venv
+    python.exe -c "import sys; sys.exit(0 if sys.version_info[:2] == (3, 12) and sys.maxsize > 2**32 else 1)" >nul 2>nul
+    if errorlevel 1 (
+        py -3.12-64 -m venv .venv
+    ) else (
+        python.exe -m venv .venv
+    )
     if errorlevel 1 goto python_error
 )
 set "PY=.venv\Scripts\python.exe"
@@ -28,7 +33,7 @@ echo Siteyi kullanirken bu pencereyi acik birakin. http://localhost:8765/
 if errorlevel 1 goto install_error
 exit /b 0
 :python_error
-echo Python 3.12 x64 ve Python Launcher kurulu olmali. README.md dosyasina bakin.
+echo Python 3.12 x64 kurulu olmali. README.md dosyasina bakin.
 pause
 exit /b 1
 :install_error

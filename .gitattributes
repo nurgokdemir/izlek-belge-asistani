@@ -8,4 +8,5 @@
 *.traineddata binary
 *-OFL.txt -whitespace
 *.cmd text eol=crlf
-*.csv -text
+*.csv -text whitespace=cr-at-eol
+benchmarks/plan.json -text whitespace=cr-at-eol
