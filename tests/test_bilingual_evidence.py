@@ -53,7 +53,27 @@ class EvidenceTests(unittest.TestCase):
                 self.assertFalse(r["supported"])
         self.assertTrue(self.ask("What time is pickup?", "Pickup time 00:00", "00:00")["supported"])
 
+    def test_deadline_is_not_a_return_instruction(self):
+        q = "What is the application deadline?"
+        instruction = "Submit your application at the office."
+        self.assertFalse(self.ask(q, instruction, instruction)["supported"])
+        for value in ("06.11.2028", "16:40", "Thursday"):
+            with self.subTest(value=value):
+                page = f"Application deadline {value}\n{instruction}"
+                result = self.ask(q, page, value)
+                self.assertTrue(result["supported"])
+                self.assertEqual(result["sources"][0]["quote"], page.splitlines()[0])
+
+    def test_transport_and_retail_terms_across_languages(self):
+        for q, page, value in [
+            ("What time does the train depart?", "Hareket saati 20:25", "20:25"),
+            ("What is the price of a notebook?", "Kalem 50 TL\nDefter 95 TL", "95 TL"),
+        ]:
+            with self.subTest(q=q):
+                self.assertTrue(self.ask(q, page, value)["supported"])
+
     def test_older_unit_checks_still_hold_across_languages(self):
+        self.assertFalse(self.ask("What is the delivery fee?", "Parcel weight 25 grams", "25 grams")["supported"])
         self.assertFalse(self.ask("Sınav kaç dakika?", "Exam duration 12 hours", "12 dakika")["supported"])
         self.assertTrue(self.ask("Sınav kaç dakika?", "Exam duration 12 minutes", "12 dakika")["supported"])
         self.assertFalse(self.ask("Gözlemci kim?", "Observer Ceyda", "Azra")["supported"])

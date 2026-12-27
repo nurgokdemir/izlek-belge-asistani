@@ -27,7 +27,7 @@ curator kurator curated
 deadline son vade
 delivery gonderiliyor gonderildi shipments sent
 department departman birim bolum
-departure kalkis ayrilis cikis leaves leave depart departs origin kalkiyor
+departure kalkis ayrilis cikis leaves leave depart departs origin kalkiyor hareket
 destination varis arrival arrive arrives
 device cihaz
 driver surucu
@@ -45,10 +45,12 @@ inventor mucit icat
 labor iscilik labour
 meeting toplanti
 notice bildirim duyuru
+notebook notebooks defter
 observer gozlem gozlemci observations survey surveyed
 opening acilis
 organizer organizator
 part parca parcalar parts spare
+pencil pencils kalem
 permit izin
 personnel personel staff employee calisan
 photograph fotograf photographs photos
@@ -69,10 +71,14 @@ score puan grade notu
 service servis bakim
 shipment package paket gonderi
 station durak terminal istasyon
+stationery kirtasiye
 supervisor gozetmen invigilator
 technician teknisyen serviced mechanic tamirci
 temperature sicaklik
 transport ulasim
+train tren
+bus otobus buses
+vehicle arac vehicles
 value deger
 warranty garanti
 weight agirlik agirligi weighs weigh gram grams kilograms kg

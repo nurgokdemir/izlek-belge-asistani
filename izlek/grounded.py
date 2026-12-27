@@ -336,6 +336,7 @@ _DATE = (r"\b(?:\d{1,4}[./-]\d{1,2}[./-]\d{1,4}|\d{1,2}\s+"
          r"jan\w*|feb\w*|mar\w*|apr\w*|may|jun\w*|jul\w*|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*)"
          r"|(?:jan\w*|feb\w*|mar\w*|apr\w*|may|jun\w*|jul\w*|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*)\s+\d{1,2})\b")
 _CLOCK = r"(?<![\d./-])(?:[01]?\d|2[0-3])[:.][0-5]\d(?!\d|[./-]\d)"
+_DEADLINE = rf"(?:{_DATE}|{_CLOCK}|\b(?:today|tomorrow|bugun|yarin|monday|tuesday|wednesday|thursday|friday|saturday|sunday|pazartesi|sali|carsamba|persembe|cuma|cumartesi|pazar)\b)"
 _FIELDS = [
     (r"\b(?:telefon\w*|phone|mobile|gsm|tel)\b", r"(?:\d[\s()+.-]*){7,15}"),
     (r"\b(?:e[- ]?posta\w*|e-?mail\w*)\b", r"[\w.+-]+@[\w.-]+\.[a-z]{2,}"),
@@ -344,10 +345,11 @@ _FIELDS = [
     (r"\b(?:kac saat|how many hours)\b", _VALUE + r"(?:saat|hours?|hrs?)\b"),
     (r"\b(?:kac dakika|how many minutes|ne kadar sur\w*)\b",
      _VALUE + r"(?:dk|dakika|saat|gun|hafta|ay|yil|min\w*|hours?|days?|weeks?)\b"),
-    (r"\b(?:kac (?:tl|lira|dolar|euro)|fiyat\w*|ucret\w*|price|cost)\b",
+    (r"\b(?:kac (?:tl|lira|dolar|euro)|fiyat\w*|ucret\w*|price|cost|fees?|how much .{0,80}\bin (?:tl|usd|eur))\b",
      _AMOUNT),
     (r"\b(?:kac kilo\w*|kac kg|weight|weigh\w*)\b", _VALUE + r"(?:kg|kilo\w*|gram\w*|g|lb\w*)\b"),
     (r"\b(?:saat kac|kacta|what time)\b", _CLOCK),
+    (r"\b(?:deadline|son teslim zamani|son teslim gunu)\b", _DEADLINE),
     (r"\b(?:seri numara\w*|serial number)\b", r"\b(?:seri\w*|serial)\b.+\d"),
     (r"\b(?:sifre\w*|parola\w*|password)\b", r"\b(?:sifre\w*|parola\w*|password)\b"),
     (r"\b(?:access code|erisim kod\w*)\b", r"\b(?:access|erisim)\b.*\b(?:code|kod\w*)\b"),
@@ -410,7 +412,7 @@ def _facts_match(question, text, sources):
     fares = fare_classes(question)
     if len(fares) == 1 and any(re.search(_AMOUNT, fact) and fare_classes(fact) != fares for fact in facts):
         return False
-    if field == _CLOCK and not re.search(_CLOCK, _fold(text)):
+    if field in (_CLOCK, _DEADLINE) and not re.search(field, _fold(text)):
         return False
     if re.search(r"(?<!\d)(?:2[4-9]|[3-9]\d):\d\d\b|\b\d{1,2}:[6-9]\d\b", text):
         return False
