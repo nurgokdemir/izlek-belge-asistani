@@ -1,6 +1,6 @@
 # İzlek · Yerel belge asistanı
 
-Türkçe veya İngilizce bir PDF, JPG ya da PNG yükleyin. Sorunuzu sorun ve yanıtın altındaki kaynağı açıp ilgili satırı özgün sayfayla karşılaştırın. İzlek, belge okuma ve soru yanıtlama işlemlerini bilgisayarınızda yapar. API anahtarı gerekmez.
+Türkçe veya İngilizce bir PDF, JPG ya da PNG yükleyin. Sorunuzu sorun ve yanıtın altındaki kaynağı açıp ilgili satırı özgün sayfayla karşılaştırın. İzlek, belge okuma ve model çıkarımını bilgisayarınızda yapar. Yerel modlar ve geniş web araması anahtarsız çalışır.
 
 [4 dakika 11 saniyelik demo](docs/izlek-demo.mp4) · [Türkçe altyazı](docs/izlek-demo.srt) · [Test sonuçları](TESTING.md) · [Geliştirme günlüğü](DEVLOG.md) · [Bileşenler ve lisanslar](THIRD_PARTY.md)
 
@@ -12,11 +12,20 @@ Mesaj kutusunda **+** düğmesinin yanındaki menüden seçim yapın.
 | --- | --- | --- |
 | **Yalnız belge** (varsayılan) | Yüklenen belgeler. Sunucu destek bulamazsa yanıtı reddeder. | Kapalı |
 | [**Genel bilgi**](http://localhost:8765/?mode=general) | Qwen kendi bilgisiyle yanıt verir. Seçili dosyalar varsa ilgili bölümler bağlam olarak kullanılır. Dosyasız da çalışır. | Kapalı |
-| **Web + Qwen** | Vikipedi'de bir madde veya bölüm bulunur. Yerel Qwen açıklama yapar. Kaynağa tıklayıp denetleyebilirsiniz. | Her soru için ayrı onay |
+| [**Web + Qwen**](http://localhost:8765/?mode=web) | Qwen, seçilen arama hizmetinin sonuçlarını kullanır. Kartlarda kaynak adı, bağlantı ve okunan içeriğin türü görünür. | Her soru için ayrı onay |
 
-Web modunda gönder düğmesi düzenlenebilir bir arama kutusu açar. Yalnızca paylaşmak istediğiniz konuyu bırakın. **Ara ve yanıtla** ile Türkçe veya İngilizce Vikipedi'ye arama yapılır. Sunucu yazım varyasyonları ve bulunan makale başlığını da sorgulayabilir. Dosya, çıkarılan metin ve sohbet geçmişi otomatik olarak dışarı gönderilmez. Vikipedi erişilemezse hata gösterilir. Başka bir siteye geçilmez.
+### Web'de arama
 
-Genel bilgi ve Web + Qwen açıklamalarında belgedeki satırlara dayalı doğrulama yapılmaz. Model yanlış bilgi verebilir. İngilizce bir madde veya bölümle eşleşen kısa Türkçe tanım sorularında Qwen önce kaynaktan İngilizce bir tanım çıkarır, ardından Türkçeye çevirir. Bu durumda yalnızca bulunan madde kullanılır. Açılır alandaki İngilizce metin de model üretimidir. Mod değiştirince önceki mesajlar görünür kalır, yeni moda bağlam olarak aktarılmaz.
+Soruyu yazıp gönder düğmesine basın. Arama ifadesini düzenleyin, özel bilgileri çıkarın ve bir kaynak seçin. **Ara ve yanıtla** düğmesi araştırmayı başlatır. Yalnızca arama kutusundaki ifade arama hizmetine iletilir. Belge, OCR çıktısı ve sohbet geçmişi otomatik olarak gönderilmez. Sonuçtaki siteler sayfa isteklerini, arama sağlayıcısı sorgunuzu ve IP adresinizi görebilir.
+
+- **Geniş web araması** varsayılan seçimdir. DuckDuckGo sonuçlarından en fazla üç farklı sitenin ilgili bölümleri okunur. Sayfa okunamazsa arama özeti kullanılabilir. Uygun sonuç gelmezse sırasıyla Google Haberler ve Vikipedi denenir. Gerçekte kullanılan hizmet yanıtın altında yazılıdır.
+- **Google · SerpApi** seçeneği [SerpApi'nin Google aramasını](https://serpapi.com/search-api) kullanır. Kendi SerpApi anahtarınızı arama penceresine bir defalık girebilir veya sunucuyu başlatmadan önce `SERPAPI_API_KEY` ortam değişkenini tanımlayabilirsiniz. Uygulama girilen anahtarı kaydetmez, belgeye veya Qwen'e eklemez. SerpApi hesabınızın kota ve ücretleri geçerlidir. **Google’da aç** bağlantısı ise arama kutusundaki ifadeyi Google'da ayrı sekmede açar. Bu sekmenin sonuçları modele aktarılmaz.
+- **Google Haberler** en fazla üç farklı yayıncının haber başlığını ve varsa yayın tarihini kullanır. Tam metni okumak için kartı açın.
+- **Vikipedi** yalnızca Türkçe ve İngilizce Vikipedi'ye gider. Yazım varyasyonları ve makale başlığı da sorgulanabilir.
+
+Arama motorları bazı istekleri sınırlayabilir. Üyelik isteyen veya JavaScript ile yüklenen içeriklere ve her web sayfasına erişim garanti edilmez. İzlek kaynak sayfaları için yalnızca herkese açık HTTPS adreslerini dener. Yönlendirmeleri izlemez. Arama tamamlanıp model yanıtı üretilemezse bulunan bağlantılar hata açıklamasıyla gösterilir.
+
+Genel bilgi ve Web + Qwen açıklamalarında belgedeki satırlara dayalı doğrulama yapılmaz. Model yanlış bilgi verebilir. İngilizce kaynak başlıklarıyla eşleşen kısa Türkçe tanım sorularında Qwen önce web sonuçlarından İngilizce bir tanım çıkarır, ardından Türkçeye çevirir. Bu durumda yalnızca web sonuçları kullanılır. Açılır alandaki İngilizce metin de model üretimidir. Mod değiştirince önceki mesajlar görünür kalır, yeni moda bağlam olarak aktarılmaz.
 
 ![İzlek çalışma alanı](docs/izlek.png)
 
@@ -81,7 +90,7 @@ docker compose exec ollama ollama pull nomic-embed-text
 
 Tarayıcı yalnızca İzlek sunucusuyla konuşur. Sunucu varsayılan olarak `http://127.0.0.1:11434/api/tags` üzerinden kurulumu denetler. Vektörler için `POST /api/embed`, yanıt için `POST /api/chat` kullanır. Compose içinde aynı yollar `ollama:11434` üzerindedir. Modele çıkarılan metin gönderilir. Fotoğraf piksellerini Qwen görmez.
 
-`POST /api/ask` için `mode` alanı verilmezse `document` seçilir. Diğer seçenekler `general` ve `web`. Yalnızca `web` isteği `web_topic` ve `web_confirmed: true` gerektirir. [Arama istemcisi](izlek/reference.py) HTTPS ile `tr.wikipedia.org/w/api.php` ve `en.wikipedia.org/w/api.php` adreslerini kullanır. [Serbest açıklamalar](izlek/knowledge.py) her zaman `supported=false`, `sources=[]` döner. Vikipedi bağlantısı ayrıca `reference` alanındadır.
+`POST /api/ask` için `mode` alanı verilmezse `document` seçilir. Diğer seçenekler `general` ve `web`. Yalnızca `web` isteği `web_topic` ve `web_confirmed: true` gerektirir. [Arama hizmeti](izlek/research.py) `web_provider` alanında `wide`, `google`, `news` veya `wikipedia` bekler. Önceki arayüzden gelen, sağlayıcı belirtmeyen istekler yalnızca Vikipedi'ye gider. Tek kullanımlık anahtar yalnızca Google modunda `X-Izlek-Search-Key` başlığına konur. [Serbest açıklamalar](izlek/knowledge.py) her zaman `supported=false`, `sources=[]` döner. Tüm web kaynakları `references` dizisinde, ilk sonuç ayrıca `reference` alanındadır. `search_only=true` yalnızca bağlantıların mevcut olduğunu bildirir.
 
 ## Sınırlar ve sorun giderme
 

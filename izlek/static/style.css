@@ -760,7 +760,9 @@ main:has(#attachments:not([hidden])) .art {
   font-weight: 650;
   font-size: 14px;
 }
-#web-topic {
+#web-topic, #web-provider, #search-key {
+  background: #fff;
+  color: var(--ink);
   font-size: 16px;
   margin: 6px 0;
   width: 100%;
@@ -768,9 +770,25 @@ main:has(#attachments:not([hidden])) .art {
   border-radius: 10px;
   border: 1px solid #9cb3aa;
 }
-#web-topic:focus { outline: 2px solid var(--moss); }
-#web-tip { font-size: 12px; }
-#web-dialog .buttons { justify-content: flex-end; }
+#web-form :is(input, select):focus { outline: 2px solid var(--moss); }
+#web-dialog :is(#web-info, #web-tip, #search-key-wrap p) { font-size: 13px; line-height: 1.45; }
+#web-dialog .buttons { justify-content: flex-end; margin-top: 18px; gap: 8px; }
+#google-open { font-size: 13px; color: #245987; font-weight: 650; }
+#google-open:hover { text-decoration: underline; }
+.web-references {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(184px,100%), 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.web-references .reference-link { align-items: flex-start; flex-direction: column; padding: 10px 12px; gap: 4px; }
+.web-references small { font-size: 11px; line-height: 1.4; color: #436788; }
+.web-references strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+  overflow: hidden; font-size: 13px; font-weight: 640; line-height: 1.5; }
+@media(max-width: 480px) {
+  #web-form label { margin-top: 11px; }
+  #web-dialog .buttons button { padding: 10px; font-size: 13px; }
+}
 .length {
   margin-left: auto;
   font-size: 11px;

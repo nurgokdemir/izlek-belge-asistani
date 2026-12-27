@@ -16,6 +16,7 @@ services:
     environment:
       IZLEK_COMPOSE: "1"
       IZLEK_CHAT_MODEL: ${IZLEK_CHAT_MODEL:-qwen2.5:1.5b}
+      SERPAPI_API_KEY: ${SERPAPI_API_KEY:-}
     depends_on:
       ollama:
         condition: service_healthy

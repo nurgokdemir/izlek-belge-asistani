@@ -1,6 +1,19 @@
 # İzlek · Test ve doğrulama
 
-## Belge, genel bilgi ve web modları
+## Geniş web araması
+
+[141 otomatik test geçti](docs/results/web-search-unit.txt). Arama servisleri, sayfa okuyucusu ve Google bağlantısı bu koşuda sahte ağ yanıtlarıyla sınandı. Yanlış sağlayıcı, onaysız istek, kişisel veri içeren örnek sorgu, yerel ağ adresi, yönlendirme, kota hatası, yinelenen site, yavaş DNS, model arızası ve tek kullanımlık anahtar senaryoları dahil. [Tarayıcı testleri](docs/results/web-search-ui.txt) kaynak menüsünü, sorgu düzenlemeyi, Google bağlantısını, iptali ve birden fazla kaynak kartını kapsıyor.
+
+Canlı denemelerde yerel Ollama ve gerçek ağ sonuçları kullanıldı. Aşağıdaki gözlemler bu sorgulara aittir. Arama sonuçları zaman ve bağlantıya göre değişebilir.
+
+| Soru veya konu | Gözlem |
+| --- | --- |
+| “Fleury algoritması nedir?” | DuckDuckGo aramasından GeeksforGeeks, Baeldung ve Wolfram MathWorld geldi. İlk denemede model uzunluk sınırını aştı. Kısa tanım akışında üç kaynak ve İngilizce açıklama tarayıcıda göründü. Türkçe teknik terimlerde hata görüldü. |
+| “What is a Python list comprehension?” | Üç farklı alan adından sonuç ve yeni liste oluşturmayı açıklayan İngilizce yanıt alındı. |
+| “Yapay zeka hakkında haber başlıkları neler?” | Google Haberler'den üç farklı yayıncının başlığı geldi. Sunucu makalelerin içeriğini çekmedi. |
+| Google · SerpApi | Anahtar bulunmadığı için gerçek Google organik sonuçları denenmedi. Taşıma ve yanıt işleme kodu test verisiyle doğrulandı. |
+
+## Önceki sürümde belge, genel bilgi ve web modları
 
 [117 otomatik test geçti](docs/results/ollama-modes-unit.txt). Bu koşuda web servisi ve serbest sohbet için test yanıtları kullanıldı. [Tarayıcı senaryosu](scripts/modes.cjs) da test yanıtlarıyla [geçti](docs/results/modes-ui.txt). 360, 390 ve 1440 piksel genişlikte iki belge seçimi ve araçların ekrana sığması denetlendi. Varsayılan mod, dosyasız genel sohbet, arama iptali, düzenleme, her soru için yeni onay, modlar arası geçmiş ayrımı, İngilizce açıklama ve bağlantı kontrol edildi. Tekrar için Playwright kurulu bir Node ortamında yerel site açıkken `node scripts/modes.cjs http://localhost:8765/` çalıştırın. Varsayılan tarayıcı Edge, `IZLEK_BROWSER` ile Chromium çalıştırılabilir dosyası da belirtilebilir.
 
@@ -14,7 +27,7 @@
 | Dosyasız genel bilgi, “Türkiye'nin başkenti neresidir?” | “Türkiye'nin başkenti Ankara'dır.” |
 | Onaysız web isteği | Sunucu HTTP 400 ile reddetti. |
 
-Arama sonucunun bulunması, açıklamanın doğruluğunu kanıtlamaz. Bu iki isteğe bağlı modda sonuçlar belgeyle doğrulanmış olarak işaretlenmez. Web kapsamı Türkçe ve İngilizce Vikipedi ile sınırlı. İlgili başlık bulunamazsa farklı veya İngilizce bir arama ifadesi deneyebilirsiniz.
+Arama sonucunun bulunması, açıklamanın doğruluğunu kanıtlamaz. Bu iki isteğe bağlı modda sonuçlar belgeyle doğrulanmış olarak işaretlenmez. Bu eski ölçümde web araması Türkçe ve İngilizce Vikipedi ile sınırlıydı.
 
 ## Mesaj kutusunda dosya ekleme
 

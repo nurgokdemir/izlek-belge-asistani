@@ -13,6 +13,7 @@ from werkzeug.exceptions import HTTPException
 from . import ROOT
 from .extract import ExtractionError, MAX_BYTES, extract, ocr_ready, preview
 from .grounded import answer
+from . import google_search, research
 from .knowledge import explain
 from .reference import ReferenceError
 from .ollama import ModelError, Ollama
@@ -96,6 +97,7 @@ def create_app(store=None, *, llm=None):
     @app.get("/api/documents")
     def documents():
         return jsonify(documents=[d.info() for d in store.snapshot(session["sid"]).values()],
+                       google_configured=google_search.configured(),
                        ocr=ocr_ready(), ttl=store.ttl)
 
     @app.post("/api/documents")
@@ -150,10 +152,14 @@ def create_app(store=None, *, llm=None):
         if mode not in ("document", "general", "web"):
             abort(400, "Geçersiz yanıt modu.")
         topic = body.get("web_topic")
+        provider = body.get("web_provider", "wikipedia")
+        key_override = request.headers.get("X-Izlek-Search-Key")
         if mode == "web":
             if not isinstance(topic, str) or not topic.strip() or body.get("web_confirmed") is not True:
-                abort(400, "Önce Vikipedi’ye gönderilecek arama ifadesini onaylayın.")
-        elif "web_topic" in body or "web_confirmed" in body:
+                abort(400, "Önce arama ifadesini onaylayın.")
+            if provider not in research.PROVIDERS or (key_override and provider != "google"):
+                abort(400, "Geçersiz arama kaynağı.")
+        elif any(k in body for k in ("web_topic", "web_confirmed", "web_provider")) or key_override:
             abort(400, "Web araması yalnızca web modunda yapılabilir.")
         docs = store.snapshot(session["sid"])
         key = body.get("document_id")
@@ -177,7 +183,8 @@ def create_app(store=None, *, llm=None):
         if mode == "document":
             result = answer(llm, question, chunks, history)
         else:
-            result = explain(llm, question, chunks, history, web_topic=topic)
+            result = explain(llm, question, chunks, history, web_topic=topic,
+                             provider=provider, api_key=key_override)
         return jsonify(**result, mode=mode, engine="ollama", model=llm.model,
                        elapsed_ms=round((perf_counter() - started) * 1000))
 

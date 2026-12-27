@@ -145,11 +145,12 @@ function isLocked() {
   return state.asking || state.uploading || state.removing;
 }
 const answerMode = $('answer-mode');
-if (new URLSearchParams(location.search).get('mode') === 'general') answerMode.value = 'general';
+const initialMode = new URLSearchParams(location.search).get('mode');
+if (['general', 'web'].includes(initialMode)) answerMode.value = initialMode;
 const modeHints = {
   document: 'Yalnızca belgeden doğrulanabilen bilgiler kullanılır.',
   general: 'Qwen, varsa belgenizi ve kendi bilgisini kullanır. İnternette arama yapılmaz.',
-  web: 'Qwen, belgenize ek olarak Vikipedi’yi kullanır. Arama öncesi size sorulur.',
+  web: 'Qwen web kaynaklarını kullanır. Göndermeden önce arama ifadesini ve kaynağı seçersiniz.',
 };
 function changeMode() {
   resetContext();
@@ -370,6 +371,7 @@ async function refresh() {
   if (state.docs.some((old) => !info.documents.some((d) => d.id === old.id))) clearChat();
   else if (state.docs.length !== info.documents.length) resetContext();
   state.docs = info.documents;
+  state.googleConfigured = info.google_configured === true;
   $('ocr-state').textContent = info.ocr
     ? 'Türkçe ve İngilizce OCR hazır.'
     : 'OCR bulunamadı. Yalnızca metin katmanlı PDF yükleyebilirsiniz.';
@@ -625,11 +627,14 @@ function renderTurn(question) {
   logo.alt = '';
   logo.src = '/static/mark.svg';
   who.prepend(logo);
-  const progress = answerMode.value === 'web' ? 'Vikipedi’de aranıyor ve yanıt hazırlanıyor…'
+  const progress = answerMode.value === 'web' ? 'Web kaynakları inceleniyor ve yanıt hazırlanıyor…'
     : answerMode.value === 'general' ? 'Qwen açıklamayı hazırlıyor…' : 'Kaynaklar inceleniyor ve yanıt hazırlanıyor…';
   article.append(who, el('p', progress, 'thinking'));
   $('chat').append(article);
   return article;
+}
+function webSources(t) {
+  return t.references || (t.reference ? [t.reference] : []);
 }
 function format(t) {
   return [
@@ -637,7 +642,7 @@ function format(t) {
     '',
     ...(t.engine === 'ollama' && t.model ? ['Ollama · ' + t.model, ''] : []),
     ...(t.mode === 'general' ? ['Qwen · Genel bilgi · Belgeyle doğrulanmadı', ''] : []),
-    ...(t.reference ? ['Web + Qwen · ' + t.reference.title + ' · ' + t.reference.url, ''] : []),
+    ...webSources(t).map((r) => 'Web + Qwen · ' + (r.engine || 'Vikipedi') + ' · ' + r.title + ' · ' + r.url),
     t.answer,
     '',
     ...(t.original ? ['Qwen · İngilizce açıklama', t.original, ''] : []),
@@ -659,7 +664,7 @@ function showAnswer(article, turn) {
   if (turn.sources.length === 1 && turn.sources[0].kind === 'digit')
     article.append(el('small', 'Görselde okunan rakam'));
   if (open) {
-    article.append(el('p', turn.reference ? 'Web + Qwen · Model açıklaması' :
+    article.append(el('p', turn.search_only ? 'Web · Yalnızca arama sonuçları' : turn.reference ? 'Web + Qwen · Model açıklaması' :
       'Genel bilgi · Belgeyle doğrulanmadı', 'origin'));
   }
   article.append(el('p', turn.answer, 'response' + (turn.supported || open ? '' : ' unsupported')));
@@ -670,14 +675,23 @@ function showAnswer(article, turn) {
     original.append(el('summary', 'Qwen’in İngilizce açıklaması'), english);
     article.append(original);
   }
-  if (turn.reference) {
-    const label = turn.reference.section || turn.reference.title;
-    const link = el('a', 'Vikipedi · ' + label, 'reference-link');
-    link.href = turn.reference.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.append(icon('link'));
-    article.append(link);
+  const refs = webSources(turn);
+  if (refs.length) {
+    const group = el('div', '', 'web-references');
+    const kinds = {page:'Sayfa metni', snippet:'Arama özeti', headline:'Haber başlığı'};
+    refs.forEach((ref, i) => {
+      if (!/^https:\/\//i.test(ref.url)) return;
+      const link = el('a', '', 'reference-link');
+      link.href = ref.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      const site = ref.publisher || link.hostname.replace(/^www\./, '');
+      const meta = [kinds[ref.kind] || 'Sayfa metni', ref.date].filter(Boolean).join(' · ');
+      link.title = ref.title;
+      link.append(el('small', (i + 1) + ' · ' + site), el('strong', ref.section || ref.title), el('small', meta));
+      group.append(link);
+    });
+    article.append(el('h3', 'Web kaynakları · ' + (refs[0].engine || 'Vikipedi'), 'source-heading'), group);
   }
   if (!turn.supported && !open) {
     const retry = button('Genel bilgiye geç', 'book', () => {
@@ -736,24 +750,62 @@ function showAnswer(article, turn) {
   );
   article.append(copy);
 }
-function scrollEnd() {
-  requestAnimationFrame(() => ($('flow').scrollTop = $('flow').scrollHeight));
+function scrollEnd(article) {
+  requestAnimationFrame(() => {
+    const flow = $('flow');
+    flow.scrollTop = flow.scrollHeight;
+    const heading = article?.isConnected && article.querySelector('.speaker');
+    if (heading) {
+      // Tall replies should start at the answer, not below it at the last link.
+      const top = heading.getBoundingClientRect().top - flow.getBoundingClientRect().top;
+      if (top < 10) flow.scrollTop += top - 10;
+    }
+  });
 }
 let webQuestion = '';
+const provider = $('web-provider');
+const searchKey = $('search-key');
+const providerInfo = {
+  wide: 'DuckDuckGo’da aranır. İlgili sonuç bulunmazsa Google Haberler ve Vikipedi denenir. En fazla üç siteden metin okunur.',
+  google: 'Google sonuçları SerpApi üzerinden alınır. En fazla üç site okunur. Bu arama SerpApi kotanızdan düşebilir.',
+  news: 'Google Haberler’de farklı yayınların başlıkları ve tarihleri aranır. Haberlerin tam metni okunmaz.',
+  wikipedia: 'Yalnızca Türkçe ve İngilizce Vikipedi’de aranır. Yazım düzeltmesi yapılabilir.',
+};
+function showProvider() {
+  $('web-info').textContent = providerInfo[provider.value];
+  const needsKey = provider.value === 'google' && !state.googleConfigured;
+  $('search-key-wrap').hidden = searchKey.disabled = !needsKey;
+  searchKey.required = needsKey;
+  searchKey.value = '';
+}
+function googleLink() {
+  const query = $('web-topic').value.trim();
+  const link = $('google-open');
+  link.hidden = query.length < 2;
+  if (link.hidden) link.removeAttribute('href');
+  else link.href = 'https://www.google.com/search?q=' + encodeURIComponent(query);
+}
+provider.onchange = showProvider;
+$('web-topic').oninput = googleLink;
+$('web-dialog').onclose = () => { searchKey.value = ''; };
 $('web-form').onsubmit = (event) => {
   event.preventDefault();
   const topic = $('web-topic').value.trim();
   if (topic.length < 2) return;
+  const key = searchKey.disabled ? '' : searchKey.value.trim();
+  searchKey.value = '';
   $('web-dialog').close();
-  submit(webQuestion, topic);
+  submit(webQuestion, topic, key);
 };
-async function submit(q, topic = '') {
+async function submit(q, topic = '', key = '') {
   const question = q.trim();
   const currentMode = answerMode.value;
   if (isLocked() || (!state.docs.length && currentMode === 'document') || question.length < 2) return;
   if (currentMode === 'web' && !topic) {
     webQuestion = question;
     $('web-topic').value = question.length <= 160 ? question.replace(/\s+nedir[?!.]*$/i, '') : '';
+    showProvider();
+    googleLink();
     $('web-dialog').showModal();
     $('web-topic').focus();
     return;
@@ -773,14 +825,15 @@ async function submit(q, topic = '') {
       'ask',
       'POST',
       JSON.stringify({ question, mode: currentMode, document_id: $('scope').value || null,
-        history: state.history, ...(currentMode === 'web' ? {web_topic: topic, web_confirmed: true} : {}) }),
-      { 'Content-Type': 'application/json' }
+          history: state.history, ...(currentMode === 'web' ? {web_topic: topic, web_confirmed: true,
+            web_provider: provider.value} : {}) }),
+        { 'Content-Type': 'application/json', ...(key ? {'X-Izlek-Search-Key': key} : {}) }
     );
     const turn = { ...result, question };
     showAnswer(article, turn);
     article.querySelectorAll('.attachment').forEach((tile) => state.sent.add(tile.dataset.id));
     state.turns.push(turn);
-    if ((turn.supported && turn.sources.length) || turn.mode === 'general' || turn.mode === 'web') {
+    if ((turn.supported && turn.sources.length) || turn.mode === 'general' || (turn.mode === 'web' && !turn.search_only)) {
       state.history.push({ question, answer: turn.answer.slice(0, 700) });
       state.history = state.history.slice(-2);
     }
@@ -795,7 +848,7 @@ async function submit(q, topic = '') {
     clearTimeout(progress);
     state.asking = false;
     mode();
-    scrollEnd();
+    scrollEnd(article);
     if (innerWidth > 850) $('question').focus();
   }
 }

@@ -206,7 +206,7 @@
           <b>Bir belge seçin veya tümüne sorun.</b>
           <p>
             Yalnız belge modunda yanıt, seçili belgelerle doğrulanır. Genel bilgi modunda
-            Qwen kendi bilgisini de kullanır. Web + Qwen ile Vikipedi'den ek bilgi arayabilirsiniz.
+            Qwen kendi bilgisini de kullanır. Web + Qwen ile farklı sitelerden kaynak arayabilirsiniz.
             Belge veya mod değiştiğinde önceki yanıtlar yeni soruya aktarılmaz.
           </p>
         </li>
@@ -219,7 +219,8 @@
         </li>
       </ol>
       <p class="fine">
-        Web modunda onayladığınız arama ifadesi Vikipedi’ye gönderilir. Dosyalar yerel kalır.
+        Web modunda onayladığınız ifade seçilen arama hizmetine gönderilir. İlgili sitelerden
+        metin okunabilir. Dosyalar ve sohbet geçmişi yerel kalır.
         Sayfayı yenilemek sohbeti temizler.
         Belgeler bir saat işlem yapılmayınca ya da sunucu kapandığında bellekten silinir.
       </p>
@@ -227,14 +228,28 @@
     <dialog id="web-dialog" class="box" aria-labelledby="web-title">
       <form id="web-form">
         <header>
-          <h2 id="web-title">Vikipedi’de ara</h2>
+          <h2 id="web-title">Web’de araştır</h2>
           <button type="button" data-close data-icon="x" aria-label="Aramayı kapat"></button>
         </header>
-        <p id="web-info">Yalnızca aşağıdaki ifade Türkçe veya İngilizce Vikipedi’de aranır. Yazım düzeltmesi yapılabilir. Dosya ve sohbet geçmişi gönderilmez.</p>
+        <p id="web-tip">Dosyanız ve sohbet geçmişiniz paylaşılmaz. Arama ifadesinden kişisel bilgileri çıkarın.</p>
         <label for="web-topic">Arama ifadesi</label>
         <input id="web-topic" type="text" required minlength="2" maxlength="160" autocomplete="off"
           placeholder="Aranacak konuyu yazın" aria-describedby="web-info web-tip" />
-        <p id="web-tip">Kişisel veya gizli bilgileri çıkarın.</p>
+        <a id="google-open" target="_blank" rel="noopener noreferrer" hidden>Google’da aç ↗</a>
+        <label for="web-provider">Arama kaynağı</label>
+        <select id="web-provider" aria-describedby="web-info">
+          <option value="wide">Geniş web araması</option>
+          <option value="google">Google · SerpApi</option>
+          <option value="news">Google Haberler</option>
+          <option value="wikipedia">Vikipedi</option>
+        </select>
+        <p id="web-info"></p>
+        <div id="search-key-wrap" hidden>
+          <label for="search-key">SerpApi anahtarı</label>
+          <input id="search-key" type="password" autocomplete="off" maxlength="256"
+                 pattern="[a-zA-Z0-9]+" placeholder="Yalnızca bu aramada kullanılır" disabled />
+          <p>Anahtarınız yoksa geniş web aramasını seçin.</p>
+        </div>
         <div class="buttons">
           <button type="button" class="secondary" data-close>Vazgeç</button>
           <button type="submit" class="primary">Ara ve yanıtla</button>

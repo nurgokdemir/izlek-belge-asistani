@@ -121,3 +121,11 @@ Bir ders slaydında algoritmanın adını ve adımlarını okuyabildik. Qwen'in 
 Web erişimi için kapsamı iki Vikipedi sürümüyle sınırladık. Arama öncesinde kullanıcı gönderilecek ifadeyi görüp değiştirebiliyor. Kullanıcı onay vermedikçe ağ araması yapılmıyor. Bir kavram başka bir maddenin alt başlığında kalabildiği için yalnızca sayfanın girişini incelemek yeterli olmadı. Başlık eşleşmesi, bölüm bağlantısı ve yan yana iki harfin yer değiştirdiği yazım hataları için sınırlı bir ikinci arama ekledik.
 
 İngilizce kaynaktan doğrudan Türkçe yanıt üretirken modelin teknik terimleri kaybettiğini gördük. Kısa tanımlarda önce İngilizce bir cümle ürettirip sonra çevirdik. Türkçe ifade hâlâ sorunlu olabildiği için İngilizce model yanıtını ve kaynağın bağlantısını ayrı gösterdik. Tarayıcıda mod değiştirirken eski yanıtların yeni sorulara bağlam olarak taşınmadığını da sınadık.
+
+## Birden fazla sitede araştırma
+
+Vikipedi dışına çıkmak için birkaç hizmeti aynı açık konuyla denedik. Bazıları ilgisiz sonuçlar döndürdü, bazıları da sorguyu sınırladı. DuckDuckGo'nun sade sonuç sayfası aynı teknik kavramı açıklayan farklı sitelere ulaştı. Arama kutusunda hangi servisin kullanılacağını görünür hale getirdik. Google Haberler'i başlıklar için ekledik. Normal Google sonuçlarını almak için isteğe bağlı SerpApi bağlantısı ve tarayıcıda doğrudan arama bağlantısı ekledik.
+
+Sayfa okuyucusu yalnızca sonuçlardan gelen, genel IP adreslerine çözümlenen HTTPS bağlantılarını açıyor. DNS ve yanıt boyutu sınırlarını çevrimdışı sınadık. Arama sırasında bazı sayfalardan sadece menü veya atıf satırı geldi. Paragraf seçiminde açıklayıcı metni öne aldık. Sayfaya erişilemediğinde arama özetini ayrıca etiketledik.
+
+Üç kaynak bulunmasına rağmen uzun model yanıtı yüzünden bir soru hata verdi. Arama sonucu ile model metnini ayırdık. Kaynaklar artık model tamamlayamasa da incelenebiliyor. Küçük ekranda kartlar açıklamayı yukarı ittiği için kaydırmayı yanıtın başlangıcına göre düzenledik.

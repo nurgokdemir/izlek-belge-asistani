@@ -23,4 +23,6 @@
 
 Demo gerçek uygulama üzerinde kaydedilmiş tarayıcı akışlarından oluşur. Türkçe anlatım için Windows'un Microsoft Tolga yapay sesi kullanıldı. Video ve altyazılar FFmpeg ile birleştirildi. Bu araçlar uygulamayı çalıştırmak için gerekmez.
 
-İsteğe bağlı Web + Qwen modunda [Türkçe Vikipedi](https://tr.wikipedia.org/) ve [İngilizce Vikipedi](https://en.wikipedia.org/) yazarlarının makaleleri sorgulanır. İlgili makalenin bağlantısı yanıtla birlikte gösterilir. Makalelerin yazarları sayfanın geçmişinde listelenir. Metinlerin genel lisansı [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) olup ilgili sayfadaki koşullar geçerlidir. Yerel modelin ürettiği açıklama ve çeviriler değişiklik içerebilir. Makale metinleri dağıtım paketinde yer almaz.
+Web + Qwen, seçime göre [DuckDuckGo](https://lite.duckduckgo.com/), [Google Haberler](https://news.google.com/), [SerpApi üzerinden Google](https://serpapi.com/search-api) veya Vikipedi kullanır. Bunlar harici hizmetlerdir. Sonuçların ve sayfaların kullanım koşulları ilgili sağlayıcılara ve yayıncılara aittir. Sayfa metinleri ve API anahtarları dağıtım paketinde yer almaz.
+
+[Türkçe Vikipedi](https://tr.wikipedia.org/) ve [İngilizce Vikipedi](https://en.wikipedia.org/) kaynaklı sonuçlarda ilgili makalenin bağlantısı yanıtla birlikte gösterilir. Makalelerin yazarları sayfanın geçmişinde listelenir. Metinlerin genel lisansı [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) olup ilgili sayfadaki koşullar geçerlidir. Yerel modelin ürettiği açıklama ve çeviriler değişiklik içerebilir.
