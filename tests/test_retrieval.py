@@ -102,6 +102,13 @@ class RetrievalTests(unittest.TestCase):
         self.assertEqual(len({(x["document_id"], x["page"]) for x in hits}), 3)
         self.assertLessEqual(sum(len(x["quote"]) for x in hits), 2500)
 
+    def test_topic_includes_opening_and_drops_unrelated_history(self):
+        doc = self.doc("report", "Başlık\n" + "Giriş paragrafı. " * 98, "admission £55")
+        hits = retrieve("Bu belge neyle alakalı?", {doc.id: doc}, self.embed, limit=1,
+                        history=[dict(question="admission", answer="£55")])
+        self.assertTrue(hits[0]["quote"].startswith("Başlık"))
+        self.assertNotIn("admission", self.embed.calls[-1][0])
+
     def test_table_cell_and_page_survive_clipping(self):
         row = "Çilekli | Bireysel | 37 TL"
         text = "Ürün | Tip | Fiyat\n" + "Portakal | Standart | 28 TL\n" * 18 + row

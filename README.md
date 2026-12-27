@@ -77,12 +77,13 @@ Tarayıcı yalnızca İzlek sunucusuyla konuşur. Sunucu varsayılan olarak `htt
 
 ## Geliştirme ve test
 
-Etkin sanal ortamda aşağıdaki komutları çalıştırın. Son komut için site ve Ollama açık olmalı.
+Etkin sanal ortamda aşağıdaki komutları çalıştırın. Son iki komut için site ve Ollama açık olmalı.
 
 ```sh
 python -m pip install -r requirements-dev.txt
 python -m unittest discover -s tests -v
 python scripts/live_ollama.py --port 8765
+python scripts/live_topics.py --port 8765
 ```
 
 [Web uçları](izlek/web.py) → [okuma](izlek/extract.py) → [arama](izlek/retrieval.py) → [Ollama bağlantısı](izlek/ollama.py) → [kanıt denetimi](izlek/grounded.py). Önceki sürümün `qa.py`, `semantic.py`, `reading.py` ve `spelling.py` modülleri eski testlerin tekrarı için kaynak depoda tutulur. Canlı sunucu bunları kullanmaz. Eski MiniLM bağımlılıkları kurulum için gerekmez.

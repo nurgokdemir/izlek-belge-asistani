@@ -176,6 +176,7 @@ function suggestions() {
       'Atölye koordinatörü kim?'
     );
   else if (docs.length) {
+    if (docs.length === 1) qs.push('Bu belge neyle alakalı?');
     if (docs.length === 1 && docs[0].ocr_pages) qs.push('Görselde ne yazıyor?');
     qs.push(docs.length === 1 ? 'Belgeyi özetle' : 'Belgeleri özetle');
   }

@@ -1,6 +1,14 @@
 # İzlek · Test ve doğrulama
 
-**27 Aralık 2026 · Windows x64, Python 3.12, yerel Ollama, işlemci modu.** Son turda 40 canlı soru kabul ölçütlerini karşıladı. Bu sonuç seçilen örnekleri kapsar. Genel doğruluğu ya da her cümlenin kusursuz olduğunu göstermez. 92 otomatik test ayrı bir ölçümdür.
+## Konu sorularının doğrulanması
+
+27 Aralık güncellemesinde [97 otomatik test](docs/results/ollama-topics-unit.txt) ve [6 canlı soru](docs/results/ollama-topics.txt) geçti. Örnek PDF, taranmış PDF, JPG ve PNG üzerinde beş genel soruya kaynaklı başlık verildi. Belirli bir bütçeye ilişkin kanıtsız soru reddedildi. Bu koşular aşağıdaki önceki ölçümden ayrı yapıldı. Tekrar için sunucu açıkken `python scripts/live_topics.py` çalıştırın.
+
+Ayrıca daha önce reddedilen “Bu belge neyle alakalı” sorusu, iki kelimelik başlığı olan gerçek bir ders görseliyle tarayıcıda tekrarlandı. Son denemede yanıt 6,2 saniyede geldi ve iki ayrı satırı kaynak gösterdi. Özel görsel pakete eklenmedi. Küçük modelin ifadeleri tekrarlarda değişebilir. Konu denetimi bazı ifadeleri tanımayabilir ve kaynakta karşılığı olmayan kelimeler hâlâ retle sonuçlanabilir.
+
+## Önceki kapsamlı ölçüm
+
+**27 Aralık 2026 · Windows x64, Python 3.12, yerel Ollama, işlemci modu.** İlk kapsamlı turda 40 canlı soru kabul ölçütlerini karşıladı. Bu sonuç seçilen örnekleri kapsar. Genel doğruluğu ya da her cümlenin kusursuz olduğunu göstermez. 92 otomatik test ayrı bir ölçümdür.
 
 ## Canlı yanıtlar
 

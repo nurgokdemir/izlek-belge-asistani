@@ -101,3 +101,9 @@ Model listesinde iki ad görünürken bile bir çıkarım isteği 500 hatası ve
 Zamanın en büyük kısmı yerel model çıktılarının tekrarlanmasına, hatalı ve eksik yanıtların ayrıştırılmasına ve tarayıcı denemelerine gitti. Demo, örnekler ve arayüz çalışmaları bununla paralel ilerledi. Windows paketinden eski MiniLM bağımlılıklarını çıkardık. Arşivi yeni bir klasöre açarak kendi Python ortamı, model isteği ve OCR ile kontrol ettik. Ölçümler [test raporunda](TESTING.md).
 
 Bugün yeniden başlasak ilk adımda gerçek belge, farklı ifade biçimleri ve “sorunun yanıtı yok” örneklerinden bir kabul kümesi oluştururduk. Modelin döndürdüğü metni, gösterilen kanıtı ve yanıt süresini ilk sürümden itibaren ayrı ölçerdik. Özellikle fotoğraftaki rakamı okumak, kullanıcının ne sorduğunu anlamak ve doğrulanmış bir yanıt vermek farklı aşamalar.
+
+## 27 Aralık 2026 · Genel konu sorularının hatalı reddi
+
+Açık oturumdaki görselle okunan metni karşılaştırdık. OCR başlığı doğru okumuştu. Aynı dosyada Qwen'in döndürdüğü yanıt ile ekranda görünen sonucu karşılaştırınca sorudaki “neyle alakalı” sözcükleri kanıtta geçmediği için doğru başlığın reddedildiğini gördük. Önceki 40 soruda bu ifade yoktu.
+
+Arama ve doğrulama için ortak bir genel konu denetimi ekledik. Bu sorularda önceki soru aramayı yönlendirmiyor, ilk sayfanın açılışı korunuyor ve önerilen konu doğrudan kaynakla karşılaştırılıyor. Bir teslim fişi denemesinde modelin gereksiz ödeme iddiası eklediğini gördük. Böyle durumlarda yalnızca modelin seçtiği ve içerikle eşleşen başlığı gösterebiliyoruz. Numaralı maddede alıntının ilk “1.” işaretinde kesilmesi için ayrıca bir test ekledik.

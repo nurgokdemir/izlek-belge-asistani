@@ -1,0 +1,8 @@
+{'compose': False, 'embedding': 'nomic-embed-text', 'message': 'Ollama bağlı. İki model de kurulu.', 'model': 'qwen2.5:1.5b', 'ready': True}
+OK .pdf Bu belge neyle alakalı => Bu belge Kıyı Atölyesi hakkında. (13728 ms)
+OK .pdf Bu belgenin ana konusu nedir? => Bu belge Kıyı Atölyesi hakkında. (4323 ms)
+OK .pdf Bu belge proje bütçesiyle mi alakalı? => Seçili belgelerde bu soruyu yanıtlamak için yeterli bilgi bulamadım. (4500 ms)
+OK .png What is this document about? => The document is about Coastal Survey.  “Field notes The collection point is Pier 7, North Gate.” (5781 ms)
+OK .jpg Yüklediğim bu resim neyi anlatıyor? => Bu belge Ekipman teslim fişi hakkında.  “Teslim edilen ekipman dijital mikroskoptur.” (13397 ms)
+OK .pdf Belgenin konusu nedir? => Bu belge Archive access hakkında. (6432 ms)
+Total 6/6 · Positive 5/5 · Refusals 1/1 · Exact sources 5/5

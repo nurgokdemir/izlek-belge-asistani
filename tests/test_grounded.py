@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 from izlek.grounded import answer
 from izlek.ollama import ModelError, Ollama
+from izlek.questions import is_topic
 
 
 def source(text, **extras):
@@ -12,6 +13,40 @@ def source(text, **extras):
 
 
 class GroundedTests(unittest.TestCase):
+    def test_topic_quote_does_not_end_at_an_ocr_list_marker(self):
+        content = "Yürüyüş Rehberi\nPatika boyunca şu adımları izleyin,\n1. Sarı işaretten sağa dönün."
+        r = self.ask("Bu belge neyle alakalı?", content, "Yürüyüş Rehberi", (1, 2, 3))
+        self.assertIn("sağa dönün.", r["answer"])
+        self.assertEqual(r["sources"][0]["quote"], content)
+
+    def test_topic_in_both_languages_without_keyword_overlap(self):
+        content = "Kıyı Haritaları\nKıyı şeridinin yıllara göre değişimi gösteriliyor."
+        for question in ["Bu belge neyle alakalı", "Bu belge ne ile ilgili?", "Neyle alakalı bu PDF?",
+                         "Bu metinde neyden bahsediliyor?", "Yüklediğim görsel ne anlatıyor?",
+                         "Bu dosyanın ana konusu nedir?", "Belgenin içeriği ne?",
+                         "What is this document about?", "What's the main topic?", "What does this file cover?"]:
+            with self.subTest(question=question):
+                self.assertTrue(is_topic(question))
+                result = self.ask(question, content, "Kıyı Haritaları", (1, 2))
+                self.assertIn("Kıyı Haritaları", result["answer"])
+                self.assertEqual(result["sources"][0]["quote"], content)
+
+    def test_topic_cannot_invent_new_facts_or_swallow_specific_questions(self):
+        for question in ["Bu belge bütçeyle mi alakalı?", "Projenin bütçesini özetle",
+                         "Bu konuyu kim yazmış?", "What does this document say about the price?",
+                         "Hangi tarihler anlatılıyor?", "Bu belge 2022 ile ilgili mi?"]:
+            self.assertFalse(is_topic(question))
+        for q in ["Bu belge neyle alakalı", "Bu belge bütçeyle mi alakalı?", "Bütçeyi anlat"]:
+            self.assertFalse(self.ask(q, "Kıyı Haritaları", "Bütçe tahminleri")["supported"])
+        self.assertFalse(self.ask("Bu belge neyle alakalı?", "Bilim", "Bilim 2098")["supported"])
+        self.assertFalse(self.ask("What is this about?", "School report", "School report", [7])["supported"])
+
+    def test_topic_only_recovers_a_cited_heading_not_the_invented_detail(self):
+        result = self.ask("Bu belge ne anlatıyor?", "Seyahat başvuru formu\nAd soyad",
+                          "Seyahat başvuru formu ve ödeme koşulları")
+        self.assertIn("Seyahat başvuru formu", result["answer"])
+        self.assertNotIn("ödeme", result["answer"])
+
     def test_summary_only_uses_rows_selected_by_the_model(self):
         document = "PROGRAM\nTören 18 Mart günü yapılacak.\nKatılım için kayıt gerekir."
         r = self.ask("Belgeyi özetle", document, "Wrong date 2021", (2, 1, 2))

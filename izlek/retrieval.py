@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import math
 import re
-import unicodedata
 from collections import Counter
 from dataclasses import dataclass, field
 
 import numpy as np
+
+from .questions import fold as _fold, is_topic
 
 
 CHUNK_SIZE = 700
@@ -115,11 +116,6 @@ _BROAD = re.compile(r"\b(?:ozet\w*|ana fikir|karsilastir\w*|farklari|summari[sz]
 _DIGIT = re.compile(r"\b(?:rakam\w*|sayi\w*|digits?|numbers?)\b")
 
 
-def _fold(text):
-    decomposed = unicodedata.normalize("NFKD", text.casefold().replace("ı", "i"))
-    return "".join(c for c in decomposed if not unicodedata.combining(c))
-
-
 def _terms(text):
     return set(re.findall(r"[^\W_]+", _fold(text))) - _STOP
 
@@ -177,7 +173,8 @@ def retrieve(question: str, docs: dict, embed, *, history: list[dict] | None = N
     # Resolve short follow-ups with the topic of the previous turn. The history
     # can affect ranking, but only document text can enter the returned evidence.
     previous = ""
-    if history and len(question.split()) <= 7:
+    topic = is_topic(question)
+    if history and not topic and len(question.split()) <= 7:
         previous = history[-1].get("question", "")[:250]
     text = question + ("\n" + previous if previous else "")
     vector = _unit_vectors(embed, ["search_query: " + text])[0]
@@ -197,7 +194,13 @@ def retrieve(question: str, docs: dict, embed, *, history: list[dict] | None = N
             scores[i] += .4
         if digit_request and page.get("kind") == "digit":
             scores[i] += .35
-    order = sorted(range(len(entries)), key=lambda i: -scores[i])
+    # A generic topic query has no useful terms in common with a title.
+    # Preserve the opening of each document, even when a later chunk ranks higher.
+    def opening(i):
+        doc, _, chunk = entries[i]
+        return topic and chunk == doc.index.chunks[0]
+
+    order = sorted(range(len(entries)), key=lambda i: (not opening(i), -scores[i]))
 
     # Small inputs need no lossy pruning. Merge overlapping passages back into
     # each original page and order the most relevant page first.
@@ -208,7 +211,7 @@ def retrieve(question: str, docs: dict, embed, *, history: list[dict] | None = N
     if len(pages) <= limit and sum(len(p["text"]) for _, p in pages.values()) <= budget:
         return [_source(d, p, p["text"]) for d, p in pages.values()]
 
-    broad = bool(_BROAD.search(folded))
+    broad = topic or bool(_BROAD.search(folded))
     selected, sources = [], []
     seen_docs, seen_pages = set(), set()
     while order and len(sources) < limit and budget > 0:
@@ -220,7 +223,7 @@ def retrieve(question: str, docs: dict, embed, *, history: list[dict] | None = N
             fresh_page = (d.id, p["page"]) not in seen_pages
             bonus = .045 * fresh_doc + .025 * fresh_page
             redundancy = max((float(matrix[i] @ matrix[j]) for j in selected), default=0)
-            return broad and fresh_doc, broad and fresh_page, scores[i] + bonus - .12 * max(0, redundancy)
+            return broad and fresh_doc, opening(i), broad and fresh_page, scores[i] + bonus - .12 * max(0, redundancy)
 
         best = max(order, key=priority)
         doc, page, _ = entries[best]
