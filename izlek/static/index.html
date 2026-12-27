@@ -115,6 +115,13 @@
               aria-label="Belge ekle"
               data-icon="plus"
             ></button>
+            <label for="answer-mode" id="mode-control" class="scope">
+              <select id="answer-mode" aria-label="Yanıt modu">
+                <option value="document">Yalnız belge</option>
+                <option value="general">Genel bilgi</option>
+                <option value="web">Web + Qwen</option>
+              </select><span data-icon="down"></span>
+            </label>
             <label for="scope" class="scope" data-icon="layers"
               ><select id="scope" aria-label="Aranacak belge">
                 <option value="">Tüm belgeler</option></select
@@ -198,8 +205,9 @@
         <li>
           <b>Bir belge seçin veya tümüne sorun.</b>
           <p>
-            Yerel dil modeli sorunuzla ilgili bölümlerden bir yanıt oluşturur. Takip soruları için
-            son iki kaynaklı yanıt ve soru kullanılır. Belge listesi veya seçim değiştiğinde bu bağlam sıfırlanır.
+            Yalnız belge modunda yanıt, seçili belgelerle doğrulanır. Genel bilgi modunda
+            Qwen kendi bilgisini de kullanır. Web + Qwen ile Vikipedi'den ek bilgi arayabilirsiniz.
+            Belge veya mod değiştiğinde önceki yanıtlar yeni soruya aktarılmaz.
           </p>
         </li>
         <li>
@@ -211,9 +219,27 @@
         </li>
       </ol>
       <p class="fine">
-        Belge içerikleri ve sorular yerel olarak işlenir. Sayfayı yenilemek sohbeti temizler.
+        Web modunda onayladığınız arama ifadesi Vikipedi’ye gönderilir. Dosyalar yerel kalır.
+        Sayfayı yenilemek sohbeti temizler.
         Belgeler bir saat işlem yapılmayınca ya da sunucu kapandığında bellekten silinir.
       </p>
+    </dialog>
+    <dialog id="web-dialog" class="box" aria-labelledby="web-title">
+      <form id="web-form">
+        <header>
+          <h2 id="web-title">Vikipedi’de ara</h2>
+          <button type="button" data-close data-icon="x" aria-label="Aramayı kapat"></button>
+        </header>
+        <p id="web-info">Yalnızca aşağıdaki ifade Türkçe veya İngilizce Vikipedi’de aranır. Yazım düzeltmesi yapılabilir. Dosya ve sohbet geçmişi gönderilmez.</p>
+        <label for="web-topic">Arama ifadesi</label>
+        <input id="web-topic" type="text" required minlength="2" maxlength="160" autocomplete="off"
+          placeholder="Aranacak konuyu yazın" aria-describedby="web-info web-tip" />
+        <p id="web-tip">Kişisel veya gizli bilgileri çıkarın.</p>
+        <div class="buttons">
+          <button type="button" class="secondary" data-close>Vazgeç</button>
+          <button type="submit" class="primary">Ara ve yanıtla</button>
+        </div>
+      </form>
     </dialog>
     <dialog id="confirm" class="box">
       <header>

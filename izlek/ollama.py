@@ -78,12 +78,32 @@ class Ollama:
             raise ModelError("Ollama geçerli belge vektörleri üretmedi.")
         return rows
 
-    def generate(self, system, prompt, schema):
-        response = self._call("chat", {
-            "model": self.model, "stream": False, "format": schema, "keep_alive": "10m",
+    def _chat(self, system, prompt, schema=None):
+        body = {
+            "model": self.model, "stream": False, "keep_alive": "10m",
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
             "options": {**self.options, "temperature": 0, "seed": 42, "num_ctx": 4096, "num_predict": 240},
-        }, timeout=150)
+        }
+        if schema is not None:
+            body["format"] = schema
+        return self._call("chat", body, timeout=150)
+
+    def chat(self, system, prompt):
+        """Free-form local chat. Keep only complete sentences if the model hits its limit."""
+        response = self._chat(system, prompt)
+        message = response.get("message")
+        text = message.get("content") if isinstance(message, dict) else None
+        if not isinstance(text, str) or not text.strip():
+            raise ModelError("Model bir açıklama üretmedi. Soruyu farklı bir şekilde yazın.")
+        if response.get("done_reason") == "length":
+            ends = list(re.finditer(r"(?<!\d)[.!?](?=\s|$)", text))
+            if not ends:
+                raise ModelError("Yanıt çok uzun. Konuyu daraltıp tekrar deneyin.")
+            text = text[:ends[-1].end()]
+        return text.strip()
+
+    def generate(self, system, prompt, schema):
+        response = self._chat(system, prompt, schema)
         try:
             if response.get("done_reason") == "length":
                 raise ModelError("Yanıt uzunluk sınırını aştı. Daha kısa bir soru deneyin.")

@@ -22,3 +22,5 @@
 | tur.traineddata | `7393381111e1152420fc4092cb44eef4237580d21b92bf30d7d221aad192c6b7` |
 
 Demo gerçek uygulama üzerinde kaydedilmiş tarayıcı akışlarından oluşur. Türkçe anlatım için Windows'un Microsoft Tolga yapay sesi kullanıldı. Video ve altyazılar FFmpeg ile birleştirildi. Bu araçlar uygulamayı çalıştırmak için gerekmez.
+
+İsteğe bağlı Web + Qwen modunda [Türkçe Vikipedi](https://tr.wikipedia.org/) ve [İngilizce Vikipedi](https://en.wikipedia.org/) yazarlarının makaleleri sorgulanır. İlgili makalenin bağlantısı yanıtla birlikte gösterilir. Makalelerin yazarları sayfanın geçmişinde listelenir. Metinlerin genel lisansı [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) olup ilgili sayfadaki koşullar geçerlidir. Yerel modelin ürettiği açıklama ve çeviriler değişiklik içerebilir. Makale metinleri dağıtım paketinde yer almaz.

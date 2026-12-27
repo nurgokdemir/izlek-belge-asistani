@@ -113,3 +113,11 @@ Arama ve doğrulama için ortak bir genel konu denetimi ekledik. Bu sorularda ö
 Dosya adları küçük ekranda birbirine benziyordu. Mesaj kutusuna artı düğmesi ve köşesinde kaldırma düğmesi olan küçük önizlemeler ekledik. Dosya seçildiğinde tarayıcıdaki geçici görüntü hemen gösteriliyor. Yükleme bitince sunucudaki ilk sayfa önizlemesi kullanılıyor. PDF'lerde ayrıca dosya türü görünüyor.
 
 Belge listesindeki eski silme işlemi sohbeti de temizliyordu. Gönderilmemiş bir eki kaldırırken yazılan soruyu ve önceki yanıtları tutan ayrı bir işlem oluşturduk. Başarısız gönderimde ek mesaj kutusuna dönüyor. Art arda yüklenen dosyalarda önceki seçimin kaybolmasını önlemek için yapıştırma ve sürüklemeyi tek testte peş peşe denedik.
+
+## Belge dışı bir konuda açıklama denemesi
+
+Bir ders slaydında algoritmanın adını ve adımlarını okuyabildik. Qwen'in ham yanıtı ile kullanıcının gördüğü mesajı karşılaştırınca modelin yanıt ürettiğini, sunucunun ise kanıt denetiminde bunu reddettiğini gördük. Denetimi kaldırdığımız ilk denemelerde küçük modelin konuyu karıştırdığını da gözledik. Belgeye bağlı değerlendirmeyi varsayılan bıraktık. Genel bilgi modunda çıkarılmış metni bağlam olarak verdik ve dosyasız sohbeti açtık.
+
+Web erişimi için kapsamı iki Vikipedi sürümüyle sınırladık. Arama öncesinde kullanıcı gönderilecek ifadeyi görüp değiştirebiliyor. Kullanıcı onay vermedikçe ağ araması yapılmıyor. Bir kavram başka bir maddenin alt başlığında kalabildiği için yalnızca sayfanın girişini incelemek yeterli olmadı. Başlık eşleşmesi, bölüm bağlantısı ve yan yana iki harfin yer değiştirdiği yazım hataları için sınırlı bir ikinci arama ekledik.
+
+İngilizce kaynaktan doğrudan Türkçe yanıt üretirken modelin teknik terimleri kaybettiğini gördük. Kısa tanımlarda önce İngilizce bir cümle ürettirip sonra çevirdik. Türkçe ifade hâlâ sorunlu olabildiği için İngilizce model yanıtını ve kaynağın bağlantısını ayrı gösterdik. Tarayıcıda mod değiştirirken eski yanıtların yeni sorulara bağlam olarak taşınmadığını da sınadık.

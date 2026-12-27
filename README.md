@@ -4,6 +4,20 @@ Türkçe veya İngilizce bir PDF, JPG ya da PNG yükleyin. Sorunuzu sorun ve yan
 
 [4 dakika 11 saniyelik demo](docs/izlek-demo.mp4) · [Türkçe altyazı](docs/izlek-demo.srt) · [Test sonuçları](TESTING.md) · [Geliştirme günlüğü](DEVLOG.md) · [Bileşenler ve lisanslar](THIRD_PARTY.md)
 
+## Yanıt modları
+
+Mesaj kutusunda **+** düğmesinin yanındaki menüden seçim yapın.
+
+| Seçenek | Qwen hangi bilgiyi kullanır? | İnternet |
+| --- | --- | --- |
+| **Yalnız belge** (varsayılan) | Yüklenen belgeler. Sunucu destek bulamazsa yanıtı reddeder. | Kapalı |
+| [**Genel bilgi**](http://localhost:8765/?mode=general) | Qwen kendi bilgisiyle yanıt verir. Seçili dosyalar varsa ilgili bölümler bağlam olarak kullanılır. Dosyasız da çalışır. | Kapalı |
+| **Web + Qwen** | Vikipedi'de bir madde veya bölüm bulunur. Yerel Qwen açıklama yapar. Kaynağa tıklayıp denetleyebilirsiniz. | Her soru için ayrı onay |
+
+Web modunda gönder düğmesi düzenlenebilir bir arama kutusu açar. Yalnızca paylaşmak istediğiniz konuyu bırakın. **Ara ve yanıtla** ile Türkçe veya İngilizce Vikipedi'ye arama yapılır. Sunucu yazım varyasyonları ve bulunan makale başlığını da sorgulayabilir. Dosya, çıkarılan metin ve sohbet geçmişi otomatik olarak dışarı gönderilmez. Vikipedi erişilemezse hata gösterilir. Başka bir siteye geçilmez.
+
+Genel bilgi ve Web + Qwen açıklamalarında belgedeki satırlara dayalı doğrulama yapılmaz. Model yanlış bilgi verebilir. İngilizce bir madde veya bölümle eşleşen kısa Türkçe tanım sorularında Qwen önce kaynaktan İngilizce bir tanım çıkarır, ardından Türkçeye çevirir. Bu durumda yalnızca bulunan madde kullanılır. Açılır alandaki İngilizce metin de model üretimidir. Mod değiştirince önceki mesajlar görünür kalır, yeni moda bağlam olarak aktarılmaz.
+
 ![İzlek çalışma alanı](docs/izlek.png)
 
 ## İlk kurulum
@@ -55,7 +69,7 @@ docker compose exec ollama ollama pull nomic-embed-text
 3. [Örneklerden](examples) `Field-Notes.png` dosyasını ekleyin. Belgeyi seçip “Where is the collection point?” diye sorun. Doğru nokta Pier 7, North Gate.
 4. Mesaj kutusundaki **+** ile fotoğraf veya PDF ekleyin. Önizlemeyi açıp **Okunan metin** ile görseli karşılaştırın. Göndermeden önce **×** ile eki çalışma alanından kaldırabilirsiniz. Bilgisayardaki asıl dosya korunur. Gönderilen ekler ilgili sorunun üstünde görünür. Birden fazla dosyada arama kapsamını seçebilirsiniz.
 
-## Bir soru nasıl yanıtlanır?
+## Yalnız belge modunda bir soru nasıl yanıtlanır?
 
 | Adım | Davranış |
 | --- | --- |
@@ -66,6 +80,8 @@ docker compose exec ollama ollama pull nomic-embed-text
 | Denetim | Sunucu kaynakları gerçek sayfa metninden seçer. Sayıları, birimleri ve bazı alan türlerini kontrol eder. Açık adet ve tek anlamlı birim fiyat varsa çarpımı kod hesaplar. Yeterli destek yoksa yanıtı reddeder. Model servis hatası ayrıca görünür. |
 
 Tarayıcı yalnızca İzlek sunucusuyla konuşur. Sunucu varsayılan olarak `http://127.0.0.1:11434/api/tags` üzerinden kurulumu denetler. Vektörler için `POST /api/embed`, yanıt için `POST /api/chat` kullanır. Compose içinde aynı yollar `ollama:11434` üzerindedir. Modele çıkarılan metin gönderilir. Fotoğraf piksellerini Qwen görmez.
+
+`POST /api/ask` için `mode` alanı verilmezse `document` seçilir. Diğer seçenekler `general` ve `web`. Yalnızca `web` isteği `web_topic` ve `web_confirmed: true` gerektirir. [Arama istemcisi](izlek/reference.py) HTTPS ile `tr.wikipedia.org/w/api.php` ve `en.wikipedia.org/w/api.php` adreslerini kullanır. [Serbest açıklamalar](izlek/knowledge.py) her zaman `supported=false`, `sources=[]` döner. Vikipedi bağlantısı ayrıca `reference` alanındadır.
 
 ## Sınırlar ve sorun giderme
 

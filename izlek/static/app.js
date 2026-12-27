@@ -144,16 +144,32 @@ $('model-refresh').onclick = checkModel;
 function isLocked() {
   return state.asking || state.uploading || state.removing;
 }
+const answerMode = $('answer-mode');
+if (new URLSearchParams(location.search).get('mode') === 'general') answerMode.value = 'general';
+const modeHints = {
+  document: 'Yalnızca belgeden doğrulanabilen bilgiler kullanılır.',
+  general: 'Qwen, varsa belgenizi ve kendi bilgisini kullanır. İnternette arama yapılmaz.',
+  web: 'Qwen, belgenize ek olarak Vikipedi’yi kullanır. Arama öncesi size sorulur.',
+};
+function changeMode() {
+  resetContext();
+  mode();
+}
+answerMode.onchange = changeMode;
 function controls() {
   const locked = isLocked(),
-    n = state.docs.length;
+    n = state.docs.length,
+    strict = answerMode.value === 'document';
+  answerMode.disabled = locked;
+  $('mode-control').dataset.mode = answerMode.value;
+  $('hint').textContent = modeHints[answerMode.value];
   for (const key of ['begin', 'sample', 'upload', 'attach', 'reset', 'clear']) $(key).disabled = locked;
   $('question').disabled = state.asking;
-  $('question').placeholder = n || state.uploading ? 'Belgeleriniz hakkında bir soru sorun…' : 'Bir dosya ekleyin ve sorunuzu yazın…';
+  $('question').placeholder = !strict ? 'Sorunuzu yazın…' : n || state.uploading ? 'Belgeleriniz hakkında bir soru sorun…' : 'Bir dosya ekleyin ve sorunuzu yazın…';
   $('scope').disabled = !n || locked;
   $('scope').parentElement.hidden = n < 2;
-  $('send').disabled = $('ask-retry').disabled = !n || locked || $('question').value.trim().length < 2;
-  document.querySelectorAll('.remove,#suggestions button,#attachments .ready .detach')
+  $('send').disabled = $('ask-retry').disabled = (!n && strict) || locked || $('question').value.trim().length < 2;
+  document.querySelectorAll('.remove,#suggestions button,#attachments .ready .detach,.general-retry')
     .forEach((b) => (b.disabled = locked));
   document.querySelector('.length').textContent =
     $('question').value.length >= 425 ? $('question').value.length + '/500' : '';
@@ -204,6 +220,9 @@ function mode() {
       $('headline').textContent = 'Okunan rakam ' + state.docs[0].digit_value;
       $('intro').textContent = 'El yazısı modeli tek bir rakam okudu. Belge adına tıklayarak fotoğrafla karşılaştırabilirsiniz.';
     }
+  } else if (answerMode.value !== 'document') {
+    $('headline').textContent = answerMode.value === 'web' ? 'Web’den destek alın.' : 'Qwen’e sorun.';
+    $('intro').textContent = 'Bir konu hakkında soru sorun veya açıklama için bir belge ekleyin.';
   } else {
     $('headline').textContent = 'Belgelerinize sorun.';
     $('intro').replaceChildren(
@@ -606,7 +625,9 @@ function renderTurn(question) {
   logo.alt = '';
   logo.src = '/static/mark.svg';
   who.prepend(logo);
-  article.append(who, el('p', 'Kaynaklar inceleniyor ve yanıt hazırlanıyor…', 'thinking'));
+  const progress = answerMode.value === 'web' ? 'Vikipedi’de aranıyor ve yanıt hazırlanıyor…'
+    : answerMode.value === 'general' ? 'Qwen açıklamayı hazırlıyor…' : 'Kaynaklar inceleniyor ve yanıt hazırlanıyor…';
+  article.append(who, el('p', progress, 'thinking'));
   $('chat').append(article);
   return article;
 }
@@ -615,13 +636,17 @@ function format(t) {
     '## ' + t.question,
     '',
     ...(t.engine === 'ollama' && t.model ? ['Ollama · ' + t.model, ''] : []),
+    ...(t.mode === 'general' ? ['Qwen · Genel bilgi · Belgeyle doğrulanmadı', ''] : []),
+    ...(t.reference ? ['Web + Qwen · ' + t.reference.title + ' · ' + t.reference.url, ''] : []),
     t.answer,
     '',
+    ...(t.original ? ['Qwen · İngilizce açıklama', t.original, ''] : []),
     ...t.sources.map((s) => '- ' + s.name + ' · s. ' + s.page + ' — “' + s.quote + '”'),
   ].join('\n');
 }
 function showAnswer(article, turn) {
   article.querySelector('.thinking').remove();
+  const open = turn.mode === 'general' || turn.mode === 'web';
   const details = [];
   if (turn.extractive) details.push('Belgeden seçilen satırlar');
   if (turn.calculated) details.push('Birim fiyattan hesaplandı');
@@ -633,8 +658,37 @@ function showAnswer(article, turn) {
   if (details.length) article.querySelector('.speaker').append(el('small', details.join(' · '), 'answer-meta'));
   if (turn.sources.length === 1 && turn.sources[0].kind === 'digit')
     article.append(el('small', 'Görselde okunan rakam'));
-  article.append(el('p', turn.answer, 'response' + (turn.supported ? '' : ' unsupported')));
-  if (!turn.supported) {
+  if (open) {
+    article.append(el('p', turn.reference ? 'Web + Qwen · Model açıklaması' :
+      'Genel bilgi · Belgeyle doğrulanmadı', 'origin'));
+  }
+  article.append(el('p', turn.answer, 'response' + (turn.supported || open ? '' : ' unsupported')));
+  if (turn.original) {
+    const original = el('details', '', 'original');
+    const english = el('p', turn.original);
+    english.lang = 'en';
+    original.append(el('summary', 'Qwen’in İngilizce açıklaması'), english);
+    article.append(original);
+  }
+  if (turn.reference) {
+    const label = turn.reference.section || turn.reference.title;
+    const link = el('a', 'Vikipedi · ' + label, 'reference-link');
+    link.href = turn.reference.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.append(icon('link'));
+    article.append(link);
+  }
+  if (!turn.supported && !open) {
+    const retry = button('Genel bilgiye geç', 'book', () => {
+      if (isLocked()) return;
+      answerMode.value = 'general';
+      changeMode();
+      if (!$('question').value.trim()) $('question').value = turn.question;
+      controls();
+      $('question').focus();
+    }, 'general-retry');
+    article.append(retry);
     const selected = state.docs.filter((d) => !$('scope').value || d.id === $('scope').value);
     if (selected.length === 1) {
       const doc = selected[0];
@@ -685,9 +739,25 @@ function showAnswer(article, turn) {
 function scrollEnd() {
   requestAnimationFrame(() => ($('flow').scrollTop = $('flow').scrollHeight));
 }
-async function submit(q) {
+let webQuestion = '';
+$('web-form').onsubmit = (event) => {
+  event.preventDefault();
+  const topic = $('web-topic').value.trim();
+  if (topic.length < 2) return;
+  $('web-dialog').close();
+  submit(webQuestion, topic);
+};
+async function submit(q, topic = '') {
   const question = q.trim();
-  if (isLocked() || !state.docs.length || question.length < 2) return;
+  const currentMode = answerMode.value;
+  if (isLocked() || (!state.docs.length && currentMode === 'document') || question.length < 2) return;
+  if (currentMode === 'web' && !topic) {
+    webQuestion = question;
+    $('web-topic').value = question.length <= 160 ? question.replace(/\s+nedir[?!.]*$/i, '') : '';
+    $('web-dialog').showModal();
+    $('web-topic').focus();
+    return;
+  }
   state.asking = true;
   $('ask-error').hidden = true;
   mode();
@@ -702,14 +772,15 @@ async function submit(q) {
     const result = await api(
       'ask',
       'POST',
-      JSON.stringify({ question, document_id: $('scope').value || null, history: state.history }),
+      JSON.stringify({ question, mode: currentMode, document_id: $('scope').value || null,
+        history: state.history, ...(currentMode === 'web' ? {web_topic: topic, web_confirmed: true} : {}) }),
       { 'Content-Type': 'application/json' }
     );
     const turn = { ...result, question };
     showAnswer(article, turn);
     article.querySelectorAll('.attachment').forEach((tile) => state.sent.add(tile.dataset.id));
     state.turns.push(turn);
-    if (turn.supported && turn.sources.length) {
+    if ((turn.supported && turn.sources.length) || turn.mode === 'general' || turn.mode === 'web') {
       state.history.push({ question, answer: turn.answer.slice(0, 700) });
       state.history = state.history.slice(-2);
     }

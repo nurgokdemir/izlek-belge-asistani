@@ -13,6 +13,8 @@ from werkzeug.exceptions import HTTPException
 from . import ROOT
 from .extract import ExtractionError, MAX_BYTES, extract, ocr_ready, preview
 from .grounded import answer
+from .knowledge import explain
+from .reference import ReferenceError
 from .ollama import ModelError, Ollama
 from .retrieval import build_index, retrieve
 from .store import CapacityError, Store
@@ -87,6 +89,10 @@ def create_app(store=None, *, llm=None):
     def model_error(error):
         return jsonify(error=str(error)), 503
 
+    @app.errorhandler(ReferenceError)
+    def reference_error(error):
+        return jsonify(error=str(error)), 422
+
     @app.get("/api/documents")
     def documents():
         return jsonify(documents=[d.info() for d in store.snapshot(session["sid"]).values()],
@@ -140,13 +146,22 @@ def create_app(store=None, *, llm=None):
         question = body["question"].strip()
         if not 2 <= len(question) <= 500:
             abort(400, "Soru 2 ile 500 karakter arasında olmalı.")
+        mode = body.get("mode", "document")
+        if mode not in ("document", "general", "web"):
+            abort(400, "Geçersiz yanıt modu.")
+        topic = body.get("web_topic")
+        if mode == "web":
+            if not isinstance(topic, str) or not topic.strip() or body.get("web_confirmed") is not True:
+                abort(400, "Önce Vikipedi’ye gönderilecek arama ifadesini onaylayın.")
+        elif "web_topic" in body or "web_confirmed" in body:
+            abort(400, "Web araması yalnızca web modunda yapılabilir.")
         docs = store.snapshot(session["sid"])
         key = body.get("document_id")
         if key is not None:
             if not isinstance(key, str) or key not in docs:
                 abort(404)
             docs = {key: docs[key]}
-        if not docs:
+        if not docs and mode == "document":
             abort(409, "Önce bir belge yükleyin. Oturumunuz sona ermiş olabilir.")
         history = body.get("history", [])
         if not isinstance(history, list) or len(history) > 2 or any(
@@ -159,8 +174,11 @@ def create_app(store=None, *, llm=None):
             chunks = retrieve(question, docs, llm.embed, history=history)
         except ValueError as exc:
             raise ModelError("Ollama sorgu vektörünü oluşturamadı.") from exc
-        result = answer(llm, question, chunks, history)
-        return jsonify(**result, engine="ollama", model=llm.model,
+        if mode == "document":
+            result = answer(llm, question, chunks, history)
+        else:
+            result = explain(llm, question, chunks, history, web_topic=topic)
+        return jsonify(**result, mode=mode, engine="ollama", model=llm.model,
                        elapsed_ms=round((perf_counter() - started) * 1000))
 
     return app

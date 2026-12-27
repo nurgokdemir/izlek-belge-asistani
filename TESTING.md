@@ -1,5 +1,21 @@
 # İzlek · Test ve doğrulama
 
+## Belge, genel bilgi ve web modları
+
+[117 otomatik test geçti](docs/results/ollama-modes-unit.txt). Bu koşuda web servisi ve serbest sohbet için test yanıtları kullanıldı. [Tarayıcı senaryosu](scripts/modes.cjs) da test yanıtlarıyla [geçti](docs/results/modes-ui.txt). 360, 390 ve 1440 piksel genişlikte iki belge seçimi ve araçların ekrana sığması denetlendi. Varsayılan mod, dosyasız genel sohbet, arama iptali, düzenleme, her soru için yeni onay, modlar arası geçmiş ayrımı, İngilizce açıklama ve bağlantı kontrol edildi. Tekrar için Playwright kurulu bir Node ortamında yerel site açıkken `node scripts/modes.cjs http://localhost:8765/` çalıştırın. Varsayılan tarayıcı Edge, `IZLEK_BROWSER` ile Chromium çalıştırılabilir dosyası da belirtilebilir.
+
+**Canlı denemeler** Windows paketinin sunucusu, gerçek OCR, yerel Ollama ve web modunda gerçek Vikipedi ile yapıldı. Bu sonuçlar otomatik test sayısına dahil değildir.
+
+| Deneme | Gözlem |
+| --- | --- |
+| Ders görseliyle “Fluery Algoritması nedir?” | Önceki belge denetimi üretilen metni reddetti. Genel bilgi modunda 12,6 saniyede yanıt geldi fakat algoritmanın amacını doğru açıklayamadı. |
+| Aynı soru, web, arama ifadesi “Fleury algorithm” | 11,1 saniyede [Fleury's algorithm](https://en.wikipedia.org/wiki/Eulerian_path#Fleury's_algorithm) bölümü bulundu. Türkçede “circuiti” gibi hatalı ifadeler kullanıldı. |
+| Dosyasız web, “Fluery Algoritması” araması | Yazım hatasına rağmen aynı bölüm bulundu. İngilizce model yanıtı “Fleury's algorithm is an algorithm for finding an Eulerian path or circuit in a graph.” oldu. Türkçe çeviri terimleri doğru aktaramadı. Bir önceki denemede ağ hatası da gözlendi. |
+| Dosyasız genel bilgi, “Türkiye'nin başkenti neresidir?” | “Türkiye'nin başkenti Ankara'dır.” |
+| Onaysız web isteği | Sunucu HTTP 400 ile reddetti. |
+
+Arama sonucunun bulunması, açıklamanın doğruluğunu kanıtlamaz. Bu iki isteğe bağlı modda sonuçlar belgeyle doğrulanmış olarak işaretlenmez. Web kapsamı Türkçe ve İngilizce Vikipedi ile sınırlı. İlgili başlık bulunamazsa farklı veya İngilizce bir arama ifadesi deneyebilirsiniz.
+
 ## Mesaj kutusunda dosya ekleme
 
 [Tarayıcı testi](scripts/attachments.cjs) ayrı bir Chromium oturumunda 390×844, 1440×900 ve 360×640 görünümlerini kullandı. [Kontroller geçti](docs/results/attachments.txt). **+** ile dosya seçimi, görüntünün büyütülmesi, **×** ile kaldırma, sıradaki dosyayı iptal etme, JPG ve PDF'yi birlikte ekleme, yapıştırma ve sürükleyip bırakma sınandı. İlk soru isteğinde deneme amacıyla HTTP 400 döndürüldü. İkinci denemede gerçek modelden yanıt alındı. Yeni eki kaldırınca yazılı soru, eski mesaj ve gönderilen görüntü korundu. Demo kaydı bu arayüz güncellemesinden öncedir.
