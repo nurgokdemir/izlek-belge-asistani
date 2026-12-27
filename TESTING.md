@@ -49,6 +49,7 @@ Olumsuz Türkçe soruda standart yanıt “Seçili belgelerde bu soruyu yanıtla
 ## Diğer doğrulamalar
 
 - [92 testin tam çıktısı](docs/results/ollama-unit.txt) dosya ayrıştırma, OCR, sayfa önizlemesi, oturum ayrımı, girdi sınırları, vektörler, kaynaklar, geçersiz model çıktıları ve önceki sürümün karşılaştırma testlerini içerir. HTTP sözleşme testleri kontrollü model yanıtları kullanır. Bunlar canlı soru sayısına eklenmedi.
+- [Temiz arşiv tekrarı](docs/results/ollama-clean.txt) ayrı klasörde, eski MiniLM ve ONNX Runtime olmadan yapıldı. 90 test geçti. Yalnızca eski arama motoruna ait iki isteğe bağlı test atlandı. Standart kurulumda bu beklenen sonuçtur.
 - [Chromium tarayıcı testi](docs/results/ollama-browser.txt) 1440×900, 390×844 ve 360×640 boyutlarında geçti. Her boyutta örnek belge açma, tablo vurgusu, özgün sayfa, çoklu yükleme, tek belge ve tüm belgeler, olumsuz yanıt, dışa aktarma, sohbet sıfırlama, yardım ve belgeleri temizleme kontrol edildi. Telefon boyutları tarayıcı görünümüdür.
 - Windows ZIP'i ayrı bir dizine açıldı. Kendi Python ortamıyla model durumu, PDF yükleme (201), ikinci sayfadan 250 TL ve PNG üzerinde bir OCR sayfası doğrulandı. Uygulama ve model veri dosyaları kaynaklarıyla karşılaştırıldı.
 - [4 dakika 11 saniyelik tanıtım](docs/izlek-demo.mp4), yerel önizleme sunucusundaki gerçek arayüz ve dokuz Ollama yanıtıyla hazırlandı. Bekleme süreleri kısaltıldı. Türkçe seslendirme sentetik. Kayıt son doğrulama ve işlemci ayarından önce yapıldı. Videodaki süreler performans ölçümü olarak kullanılmamalı.
